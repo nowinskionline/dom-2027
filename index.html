@@ -707,6 +707,28 @@
         }
       }
     @media(min-width:1001px){aside button{gap:6px;padding-inline:7px;white-space:normal;text-align:left}aside button .count{flex-shrink:0}aside button{justify-content:flex-start}}
+[hidden]{display:none!important}
+.project{display:flex;align-items:center;gap:8px;color:#dae3f7;padding:13px 9px;border-radius:9px;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap;margin-bottom:4px}
+.project:hover{background:#243858}.project[aria-current]{background:#4553d9;color:white}
+.project svg{width:18px;height:18px;flex-shrink:0}
+body.reading #nav button.on{background:transparent;color:#dae3f7}
+.reader{max-width:970px;margin:0 auto 36px;background:white;border:1px solid #dfe5ee;border-radius:17px;padding:clamp(16px,4vw,48px);font:16px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
+.reader h1{font-size:clamp(30px,4vw,42px);margin:7px 0 12px;line-height:1.15}
+.reader h2{font-size:22px;line-height:1.25;margin:35px 0 15px;scroll-margin:20px}
+.reader h3{font-size:18px}.reader a{color:#3444c0;text-decoration:none;font-weight:bold}.reader a:hover{text-decoration:underline}
+.reader nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:7px;margin:28px 0}
+.reader nav a{padding:10px 12px;background:#eff2ff;font-size:14px;border-radius:8px}
+.reader figure{overflow:auto;background:#f6fafb;border-radius:12px;margin:15px 0}
+.reader figure svg{display:block;width:100%;height:auto;max-height:510px;min-width:560px}
+.reader pre{white-space:pre-wrap;background:#142442;color:white;padding:15px;border-radius:8px}
+.reader code{overflow-wrap:anywhere;font-size:.92em}.reader blockquote{margin:18px 0;background:#fff7e5;padding:12px 18px;border-left:3px solid #e8ad41;border-radius:6px}.reader blockquote p{margin:0}
+.reader table{width:100%;min-width:0;table-layout:auto;font-size:14px;border-collapse:collapse;white-space:normal}
+.reader table :is(td,th){background:white;color:#243452;white-space:normal;position:static;width:auto;min-width:0;max-width:none;padding:10px 8px;line-height:1.45;vertical-align:top;text-align:left;border-bottom:1px solid #e2e8ef;text-transform:none;font-size:inherit}
+.reader table th{background:#edf1fb}.reader .state,.reader .eyebrow{letter-spacing:1px;font-size:11px;font-weight:700;color:#4452bf;text-transform:uppercase}.reader .state{display:inline-block;background:#eff1ff;border-radius:6px;padding:3px 8px}.reader .current{color:#076b54;background:#dcf6ec}
+.reader .intro{color:#54627b;font-size:18px;max-width:690px}
+.steps section{display:grid;grid-template-columns:58px 1fr;gap:20px;border-top:1px solid #dde4ee;padding:26px 0 12px}.steps h2{margin:10px 0}
+.steps .tag{background:#142442;color:white;font-size:20px;font-weight:bold;border-radius:14px;text-align:center;line-height:52px;height:52px}
+@media(max-width:1000px){.project{margin:0}.reader{font-size:15px}.steps section{grid-template-columns:1fr;gap:8px}.steps .tag{width:48px;line-height:36px;height:36px;font-size:16px}.reader table{font-size:12px}.reader table :is(td,th){padding:7px 4px}aside{max-width:100vw;overflow-x:auto}}
 </style>
   </head>
   <body>
@@ -719,7 +741,9 @@
       </div>
       <small>WARSZAWA</small>
       <nav id="nav" style="display: contents"></nav>
-      <div class="bottom">
+      <small>PROJEKT</small>
+<a class="project" href="#dokumentacja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg>Dokumentacja</a>
+<a class="project" href="#wizja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6Z"/></svg>Wizja</a><div class="bottom">
         <svg
           class="city"
           viewBox="0 0 410 100"
@@ -739,7 +763,7 @@
         ><br />Aktualizacja danych<br /><b id="date"></b>
       </div>
     </aside>
-    <main>
+    <main><div id="listings">
       <header>
         <div>
           <h1 id="title"></h1>
@@ -803,12 +827,870 @@
         ><input type="number" id="unit" placeholder="Maks. zł/m²" />
       </div>
       <div id="content"></div>
-    </main>
+    </div><div class="reader" id="dokumentacja" hidden><h1>Dokumentacja</h1><details><summary style="cursor:pointer;color:#3444c0;font-weight:bold">Cztery rozmowy i komentarze</summary><p>Dot prowadzi wyszukiwanie. W osobnych rozmowach używaj <code>$dom-analizator</code> do ocen, <code>$dom-portal</code> do zmian strony i <code>$dom-komentator</code> do uwag przy ID. Aktualizację <code>$dom-update</code> można zlecić w dowolnej z tych rozmów z dostępem do plików DOM.</p><p>Komentarze zapisane w user_comments są widoczne w szczegółach lokalu i w TOP 10. Po podmianie publicznego HTML-a zobaczy je każdy z dostępem do strony. Nie umieszczaj tu danych poufnych.</p></details>
+<p>Instrukcja obsługi i architektura projektu • 13 grudnia 2026</p><nav><a href="#dokumentacja-s1">01 · Co zrobić po dodaniu maili</a><a href="#dokumentacja-s2">02 · Cały system</a><a href="#dokumentacja-s3">03 · Źródła i Gmail</a><a href="#dokumentacja-s4">04 · Import i jakość danych</a><a href="#dokumentacja-s5">05 · Analizator rodzina-2</a><a href="#dokumentacja-s6">06 · Kiedy zmienia się ranking</a><a href="#dokumentacja-s7">07 · Pliki, portal i publikacja</a><a href="#dokumentacja-s8">08 · Gdy coś się nie zgadza</a></nav>
+<h2 id="dokumentacja-s1">01 · Co zrobić po dodaniu maili</h2>
+<p><strong>Jeśli alerty są już w dedykowanej skrzynce Gmail DOM, wpisz w ChatGPT jedno polecenie.</strong> Możesz wcześniej otworzyć wiadomości. Import uwzględnia też przeczytane.</p>
+<pre class="text"><code>$dom-update uwzględnij Gmail DOM i przygotuj też index.html</code></pre>
+<ol type="1">
+<li><strong>Sprawdź podsumowanie.</strong> Odszukaj liczbę przetworzonych alertów, nowych mieszkań, ocen i błędów. Pominięcie Gmaila to inna sytuacja niż odczyt skrzynki bez nowych ofert.</li>
+<li><strong>Otwórz wynik.</strong> Na swoim urządzeniu przeciągnij DOM-dane.json na portal lub kliknij „Wczytaj JSON”. Jeśli pobierzesz świeży index.html, dane są już w środku.</li>
+<li><strong>Przejrzyj TOP 10 i „Do weryfikacji”.</strong> Przy interesującym lokalu sprawdź pytania do właściciela.</li>
+<li><strong>Jeśli oboje chcecie widzieć tę samą bazę</strong>, podmień index.html w miejscu publikacji GitHub Pages. Otwórz stronę w oknie prywatnym i sprawdź datę danych.</li>
+</ol>
+<blockquote>
+<p><strong>Pierwszy import Gmaila obejmuje 7 dni.</strong> Jeśli przekazałeś dziś starsze alerty, liczy się ich dotarcie do skrzynki DOM. Jeśli chcesz objąć również starsze wiadomości już leżące w skrzynce, wskaż zakres wprost.</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>Potrzeba</th>
+<th>Polecenie w ChatGPT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tylko odświeżenie danych</td>
+<td><code>$dom-update</code></td>
+</tr>
+<tr class="even">
+<td>Sprawdzenie odczytu bez zapisu</td>
+<td><code>$dom-update przetestuj ostatni alert Otodom z Gmail DOM bez zapisu</code></td>
+</tr>
+<tr class="odd">
+<td>Jednorazowe uzupełnienie historii</td>
+<td><code>$dom-update uwzględnij ostatnie 50 maili z Otodom w Gmail DOM, pomiń domy i Pruszków, przygotuj też index.html</code></td>
+</tr>
+<tr class="even">
+<td>Pojedyncza oferta</td>
+<td><code>$dom-update</code> oraz link do mieszkania lub załączony plik EML</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dokumentacja-s2">02 · Cały system</h2>
+<figure><svg width="735pt" height="353pt"
+ viewBox="0.00 0.00 734.60 352.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(10.8 341.8)">
+<title>G</title>
+<!-- D -->
+<g class="node">
+<title>D</title>
+<path fill="#183957" stroke="#183957" d="M142,-331C142,-331 12,-331 12,-331 6,-331 0,-325 0,-319 0,-319 0,-307 0,-307 0,-301 6,-295 12,-295 12,-295 142,-295 142,-295 148,-295 154,-301 154,-307 154,-307 154,-319 154,-319 154,-325 148,-331 142,-331"/>
+<text text-anchor="middle" x="77" y="-309.9" font-family="DejaVu Sans" font-size="12.00" fill="white">Dot • mieszkania.json</text>
+</g>
+<!-- U -->
+<g class="node">
+<title>U</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M418.5,-272C418.5,-272 231.5,-272 231.5,-272 225.5,-272 219.5,-266 219.5,-260 219.5,-260 219.5,-248 219.5,-248 219.5,-242 225.5,-236 231.5,-236 231.5,-236 418.5,-236 418.5,-236 424.5,-236 430.5,-242 430.5,-248 430.5,-248 430.5,-260 430.5,-260 430.5,-266 424.5,-272 418.5,-272"/>
+<text text-anchor="middle" x="325" y="-250.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">dom&#45;update • import i scalenie</text>
+</g>
+<!-- D&#45;&gt;U -->
+<g class="edge">
+<title>D&#45;&gt;U</title>
+<path fill="none" stroke="#597689" d="M151.07,-294.98C180.52,-288.21 214.48,-280.4 244.53,-273.49"/>
+<polygon fill="#597689" stroke="#597689" points="245.06,-275.71 250.88,-272.04 244.04,-271.27 245.06,-275.71"/>
+</g>
+<!-- A -->
+<g class="node">
+<title>A</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M341,-213C341,-213 199,-213 199,-213 193,-213 187,-207 187,-201 187,-201 187,-189 187,-189 187,-183 193,-177 199,-177 199,-177 341,-177 341,-177 347,-177 353,-183 353,-189 353,-189 353,-201 353,-201 353,-207 347,-213 341,-213"/>
+<text text-anchor="middle" x="270" y="-191.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">dom&#45;analizator • ocena</text>
+</g>
+<!-- U&#45;&gt;A -->
+<g class="edge">
+<title>U&#45;&gt;A</title>
+<path fill="none" stroke="#597689" d="M308.5,-235.9C303.06,-230.26 296.93,-223.91 291.2,-217.97"/>
+<polygon fill="#597689" stroke="#597689" points="292.64,-216.19 286.49,-213.09 289.37,-219.35 292.64,-216.19"/>
+</g>
+<!-- J -->
+<g class="node">
+<title>J</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M389.5,-154C389.5,-154 260.5,-154 260.5,-154 254.5,-154 248.5,-148 248.5,-142 248.5,-142 248.5,-130 248.5,-130 248.5,-124 254.5,-118 260.5,-118 260.5,-118 389.5,-118 389.5,-118 395.5,-118 401.5,-124 401.5,-130 401.5,-130 401.5,-142 401.5,-142 401.5,-148 395.5,-154 389.5,-154"/>
+<text text-anchor="middle" x="325" y="-132.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Nowy DOM&#45;dane.json</text>
+</g>
+<!-- U&#45;&gt;J -->
+<g class="edge">
+<title>U&#45;&gt;J</title>
+<path fill="none" stroke="#597689" d="M346.02,-235.96C352.41,-229.52 358.62,-221.63 362,-213 367.83,-198.1 367.83,-191.9 362,-177 359.46,-170.53 355.34,-164.47 350.74,-159.13"/>
+<polygon fill="#597689" stroke="#597689" points="352.11,-157.26 346.02,-154.04 348.77,-160.35 352.11,-157.26"/>
+</g>
+<!-- G -->
+<g class="node">
+<title>G</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M301.5,-331C301.5,-331 184.5,-331 184.5,-331 178.5,-331 172.5,-325 172.5,-319 172.5,-319 172.5,-307 172.5,-307 172.5,-301 178.5,-295 184.5,-295 184.5,-295 301.5,-295 301.5,-295 307.5,-295 313.5,-301 313.5,-307 313.5,-307 313.5,-319 313.5,-319 313.5,-325 307.5,-331 301.5,-331"/>
+<text text-anchor="middle" x="243" y="-309.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Gmail DOM • alerty</text>
+</g>
+<!-- G&#45;&gt;U -->
+<g class="edge">
+<title>G&#45;&gt;U</title>
+<path fill="none" stroke="#597689" d="M267.6,-294.9C276.2,-288.92 285.94,-282.15 294.93,-275.9"/>
+<polygon fill="#597689" stroke="#597689" points="296.38,-277.67 300.41,-272.09 293.78,-273.93 296.38,-277.67"/>
+</g>
+<!-- R -->
+<g class="node">
+<title>R</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M470.5,-331C470.5,-331 343.5,-331 343.5,-331 337.5,-331 331.5,-325 331.5,-319 331.5,-319 331.5,-307 331.5,-307 331.5,-301 337.5,-295 343.5,-295 343.5,-295 470.5,-295 470.5,-295 476.5,-295 482.5,-301 482.5,-307 482.5,-307 482.5,-319 482.5,-319 482.5,-325 476.5,-331 470.5,-331"/>
+<text text-anchor="middle" x="407" y="-309.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Linki, EML, inbox.json</text>
+</g>
+<!-- R&#45;&gt;U -->
+<g class="edge">
+<title>R&#45;&gt;U</title>
+<path fill="none" stroke="#597689" d="M382.4,-294.9C373.8,-288.92 364.06,-282.15 355.07,-275.9"/>
+<polygon fill="#597689" stroke="#597689" points="356.22,-273.93 349.59,-272.09 353.62,-277.67 356.22,-273.93"/>
+</g>
+<!-- B -->
+<g class="node">
+<title>B</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M701,-331C701,-331 513,-331 513,-331 507,-331 501,-325 501,-319 501,-319 501,-307 501,-307 501,-301 507,-295 513,-295 513,-295 701,-295 701,-295 707,-295 713,-301 713,-307 713,-307 713,-319 713,-319 713,-325 707,-331 701,-331"/>
+<text text-anchor="middle" x="607" y="-309.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Dotychczasowy DOM&#45;dane.json</text>
+</g>
+<!-- B&#45;&gt;U -->
+<g class="edge">
+<title>B&#45;&gt;U</title>
+<path fill="none" stroke="#597689" d="M522.77,-294.98C489.15,-288.18 450.35,-280.34 416.07,-273.41"/>
+<polygon fill="#597689" stroke="#597689" points="416.1,-271.09 409.28,-272.04 415.2,-275.55 416.1,-271.09"/>
+</g>
+<!-- A&#45;&gt;J -->
+<g class="edge">
+<title>A&#45;&gt;J</title>
+<path fill="none" stroke="#597689" d="M286.5,-176.9C291.94,-171.26 298.07,-164.91 303.8,-158.97"/>
+<polygon fill="#597689" stroke="#597689" points="305.63,-160.35 308.51,-154.09 302.36,-157.19 305.63,-160.35"/>
+</g>
+<!-- L -->
+<g class="node">
+<title>L</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M303.5,-95C303.5,-95 162.5,-95 162.5,-95 156.5,-95 150.5,-89 150.5,-83 150.5,-83 150.5,-71 150.5,-71 150.5,-65 156.5,-59 162.5,-59 162.5,-59 303.5,-59 303.5,-59 309.5,-59 315.5,-65 315.5,-71 315.5,-71 315.5,-83 315.5,-83 315.5,-89 309.5,-95 303.5,-95"/>
+<text text-anchor="middle" x="233" y="-73.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Wczytaj JSON • lokalnie</text>
+</g>
+<!-- J&#45;&gt;L -->
+<g class="edge">
+<title>J&#45;&gt;L</title>
+<path fill="none" stroke="#597689" d="M297.4,-117.9C287.57,-111.81 276.41,-104.89 266.16,-98.55"/>
+<polygon fill="#597689" stroke="#597689" points="267.31,-96.58 260.58,-95.09 264.91,-100.45 267.31,-96.58"/>
+</g>
+<!-- P -->
+<g class="node">
+<title>P</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M490.5,-95C490.5,-95 345.5,-95 345.5,-95 339.5,-95 333.5,-89 333.5,-83 333.5,-83 333.5,-71 333.5,-71 333.5,-65 339.5,-59 345.5,-59 345.5,-59 490.5,-59 490.5,-59 496.5,-59 502.5,-65 502.5,-71 502.5,-71 502.5,-83 502.5,-83 502.5,-89 496.5,-95 490.5,-95"/>
+<text text-anchor="middle" x="418" y="-73.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">dom&#45;portal • index.html</text>
+</g>
+<!-- J&#45;&gt;P -->
+<g class="edge">
+<title>J&#45;&gt;P</title>
+<path fill="none" stroke="#597689" d="M352.9,-117.9C362.83,-111.81 374.12,-104.89 384.48,-98.55"/>
+<polygon fill="#597689" stroke="#597689" points="385.76,-100.43 390.12,-95.09 383.39,-96.55 385.76,-100.43"/>
+</g>
+<!-- H -->
+<g class="node">
+<title>H</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M519,-36C519,-36 317,-36 317,-36 311,-36 305,-30 305,-24 305,-24 305,-12 305,-12 305,-6 311,0 317,0 317,0 519,0 519,0 525,0 531,-6 531,-12 531,-12 531,-24 531,-24 531,-30 525,-36 519,-36"/>
+<text text-anchor="middle" x="418" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Ręczna publikacja • GitHub Pages</text>
+</g>
+<!-- P&#45;&gt;H -->
+<g class="edge">
+<title>P&#45;&gt;H</title>
+<path fill="none" stroke="#597689" d="M418,-58.9C418,-53.83 418,-48.18 418,-42.76"/>
+<polygon fill="#597689" stroke="#597689" points="420.28,-42.59 418,-36.09 415.73,-42.59 420.28,-42.59"/>
+</g>
+</g>
+</svg></figure>
+
+<p><strong>DOM-dane.json jest wspólną bazą ofert i ocen.</strong> Strona wyświetla jej kopię. Nowy mail czeka w Gmailu do uruchomienia importu. Otwarcie strony nie pobiera poczty.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Warstwa</th>
+<th>Odpowiedzialność</th>
+<th>Wynik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Źródła</td>
+<td>Dot wyszukuje mieszkania. Ty wybierasz dodatkowe alerty i linki.</td>
+<td>Kandydaci do importu</td>
+</tr>
+<tr class="even">
+<td>Import</td>
+<td>dom-update sprawdza dane, scala źródła i zachowuje historię.</td>
+<td>Jedno ID na lokal</td>
+</tr>
+<tr class="odd">
+<td>Analiza</td>
+<td>dom-analizator ocenia dopasowanie do rodziny 2+2.</td>
+<td>Punkty, opinia i pytania</td>
+</tr>
+<tr class="even">
+<td>Prezentacja</td>
+<td>dom-portal przygotowuje stronę z danymi.</td>
+<td>Samodzielny index.html</td>
+</tr>
+<tr class="odd">
+<td>Publikacja</td>
+<td>Ty wybierasz moment udostępnienia wersji.</td>
+<td>Wspólna kopia na GitHub Pages</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dokumentacja-s3">03 · Źródła i Gmail</h2>
+<p><strong>Podział odpowiedzialności.</strong> Docelowo dot zapisuje fakty i historię. Starsze pola score, rank i top30 można pominąć. Ranking portalu powstaje z ocen w analyses. Po zmianie instrukcji dota sprawdź, czy następny eksport zachował identyfikatory i adresy.</p>
+<p><strong>Dot</strong> dostarcza ostatni zapisany plik mieszkania.json. Import korzysta z jego zawartości. Jeśli eksport jest stary, sprawdź datę wyszukiwania u dota. Oryginał pozostaje bez zmian.</p>
+<p><strong>Gmail DOM</strong> jest kolejką wybranych wiadomości. Kieruj tam subskrypcje bezpośrednio lub przekazuj pojedyncze alerty z prywatnego adresu. W tym wariancie Make i webhook są zbędne. Alternatywnie dołącz EML, linki lub gotowy inbox.json.</p>
+<figure><svg width="510pt" height="454pt"
+ viewBox="0.00 0.00 509.60 453.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(10.8 442.8)">
+<title>G</title>
+<!-- S -->
+<g class="node">
+<title>S</title>
+<path fill="#183957" stroke="#183957" d="M381,-432C381,-432 219,-432 219,-432 213,-432 207,-426 207,-420 207,-420 207,-408 207,-408 207,-402 213,-396 219,-396 219,-396 381,-396 381,-396 387,-396 393,-402 393,-408 393,-408 393,-420 393,-420 393,-426 387,-432 381,-432"/>
+<text text-anchor="middle" x="300" y="-410.9" font-family="DejaVu Sans" font-size="12.00" fill="white">Uruchomienie dom&#45;update</text>
+</g>
+<!-- C -->
+<g class="node">
+<title>C</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M387.5,-371C387.5,-371 212.5,-371 212.5,-371 206.5,-371 200.5,-365 200.5,-359 200.5,-359 200.5,-347 200.5,-347 200.5,-341 206.5,-335 212.5,-335 212.5,-335 387.5,-335 387.5,-335 393.5,-335 399.5,-341 399.5,-347 399.5,-347 399.5,-359 399.5,-359 399.5,-365 393.5,-371 387.5,-371"/>
+<text text-anchor="middle" x="300" y="-349.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Potwierdzona skrzynka DOM?</text>
+</g>
+<!-- S&#45;&gt;C -->
+<g class="edge">
+<title>S&#45;&gt;C</title>
+<path fill="none" stroke="#597689" d="M300,-395.93C300,-390.36 300,-384.05 300,-378.06"/>
+<polygon fill="#597689" stroke="#597689" points="302.28,-377.73 300,-371.23 297.73,-377.73 302.28,-377.73"/>
+</g>
+<!-- W -->
+<g class="node">
+<title>W</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M273.5,-300C273.5,-300 134.5,-300 134.5,-300 128.5,-300 122.5,-294 122.5,-288 122.5,-288 122.5,-276 122.5,-276 122.5,-270 128.5,-264 134.5,-264 134.5,-264 273.5,-264 273.5,-264 279.5,-264 285.5,-270 285.5,-276 285.5,-276 285.5,-288 285.5,-288 285.5,-294 279.5,-300 273.5,-300"/>
+<text text-anchor="middle" x="204" y="-278.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Jest gmail_checked_at?</text>
+</g>
+<!-- C&#45;&gt;W -->
+<g class="edge">
+<title>C&#45;&gt;W</title>
+<path fill="none" stroke="#597689" d="M276.27,-334.94C263.23,-325.57 246.95,-313.87 233.14,-303.95"/>
+<polygon fill="#597689" stroke="#597689" points="234.4,-302.05 227.79,-300.1 231.74,-305.74 234.4,-302.05"/>
+<text text-anchor="middle" x="266.5" y="-315" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- P -->
+<g class="node">
+<title>P</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M476,-300C476,-300 316,-300 316,-300 310,-300 304,-294 304,-288 304,-288 304,-276 304,-276 304,-270 310,-264 316,-264 316,-264 476,-264 476,-264 482,-264 488,-270 488,-276 488,-276 488,-288 488,-288 488,-294 482,-300 476,-300"/>
+<text text-anchor="middle" x="396" y="-278.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Pomiń Gmail i zgłoś powód</text>
+</g>
+<!-- C&#45;&gt;P -->
+<g class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#597689" d="M323.73,-334.94C336.77,-325.57 353.05,-313.87 366.86,-303.95"/>
+<polygon fill="#597689" stroke="#597689" points="368.26,-305.74 372.21,-300.1 365.6,-302.05 368.26,-305.74"/>
+<text text-anchor="middle" x="362.5" y="-315" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- F -->
+<g class="node">
+<title>F</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M153,-229C153,-229 69,-229 69,-229 63,-229 57,-223 57,-217 57,-217 57,-205 57,-205 57,-199 63,-193 69,-193 69,-193 153,-193 153,-193 159,-193 165,-199 165,-205 165,-205 165,-217 165,-217 165,-223 159,-229 153,-229"/>
+<text text-anchor="middle" x="111" y="-207.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Ostatnie 7 dni</text>
+</g>
+<!-- W&#45;&gt;F -->
+<g class="edge">
+<title>W&#45;&gt;F</title>
+<path fill="none" stroke="#597689" d="M181.01,-263.94C168.49,-254.66 152.89,-243.08 139.59,-233.21"/>
+<polygon fill="#597689" stroke="#597689" points="140.62,-231.15 134.05,-229.1 137.91,-234.8 140.62,-231.15"/>
+<text text-anchor="middle" x="172.5" y="-244" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- N -->
+<g class="node">
+<title>N</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M400.5,-229C400.5,-229 195.5,-229 195.5,-229 189.5,-229 183.5,-223 183.5,-217 183.5,-217 183.5,-205 183.5,-205 183.5,-199 189.5,-193 195.5,-193 195.5,-193 400.5,-193 400.5,-193 406.5,-193 412.5,-199 412.5,-205 412.5,-205 412.5,-217 412.5,-217 412.5,-223 406.5,-229 400.5,-229"/>
+<text text-anchor="middle" x="298" y="-207.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Od ostatniego odczytu minus 24 h</text>
+</g>
+<!-- W&#45;&gt;N -->
+<g class="edge">
+<title>W&#45;&gt;N</title>
+<path fill="none" stroke="#597689" d="M227.24,-263.94C240,-254.57 255.94,-242.87 269.46,-232.95"/>
+<polygon fill="#597689" stroke="#597689" points="270.81,-234.78 274.71,-229.1 268.12,-231.11 270.81,-234.78"/>
+<text text-anchor="middle" x="265.5" y="-244" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- M -->
+<g class="node">
+<title>M</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M305,-168C305,-168 103,-168 103,-168 97,-168 91,-162 91,-156 91,-156 91,-144 91,-144 91,-138 97,-132 103,-132 103,-132 305,-132 305,-132 311,-132 317,-138 317,-144 317,-144 317,-156 317,-156 317,-162 311,-168 305,-168"/>
+<text text-anchor="middle" x="204" y="-146.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Odczytaj wszystkie strony alertów</text>
+</g>
+<!-- F&#45;&gt;M -->
+<g class="edge">
+<title>F&#45;&gt;M</title>
+<path fill="none" stroke="#597689" d="M137.9,-192.93C148.41,-186.27 160.55,-178.57 171.54,-171.6"/>
+<polygon fill="#597689" stroke="#597689" points="172.89,-173.43 177.16,-168.03 170.45,-169.59 172.89,-173.43"/>
+</g>
+<!-- N&#45;&gt;M -->
+<g class="edge">
+<title>N&#45;&gt;M</title>
+<path fill="none" stroke="#597689" d="M270.81,-192.93C260.19,-186.27 247.92,-178.57 236.81,-171.6"/>
+<polygon fill="#597689" stroke="#597689" points="237.84,-169.56 231.13,-168.03 235.42,-173.41 237.84,-169.56"/>
+</g>
+<!-- K -->
+<g class="node">
+<title>K</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M245,-107C245,-107 163,-107 163,-107 157,-107 151,-101 151,-95 151,-95 151,-83 151,-83 151,-77 157,-71 163,-71 163,-71 245,-71 245,-71 251,-71 257,-77 257,-83 257,-83 257,-95 257,-95 257,-101 251,-107 245,-107"/>
+<text text-anchor="middle" x="204" y="-85.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Pełny odczyt?</text>
+</g>
+<!-- M&#45;&gt;K -->
+<g class="edge">
+<title>M&#45;&gt;K</title>
+<path fill="none" stroke="#597689" d="M204,-131.93C204,-126.36 204,-120.05 204,-114.06"/>
+<polygon fill="#597689" stroke="#597689" points="206.28,-113.73 204,-107.23 201.73,-113.73 206.28,-113.73"/>
+</g>
+<!-- T -->
+<g class="node">
+<title>T</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M166,-36C166,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 166,0 166,0 172,0 178,-6 178,-12 178,-12 178,-24 178,-24 178,-30 172,-36 166,-36"/>
+<text text-anchor="middle" x="89" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Zapisz nowy czas odczytu</text>
+</g>
+<!-- K&#45;&gt;T -->
+<g class="edge">
+<title>K&#45;&gt;T</title>
+<path fill="none" stroke="#597689" d="M175.57,-70.94C159.82,-61.49 140.11,-49.66 123.47,-39.68"/>
+<polygon fill="#597689" stroke="#597689" points="124.24,-37.49 117.5,-36.1 121.9,-41.39 124.24,-37.49"/>
+<text text-anchor="middle" x="162.5" y="-51" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- E -->
+<g class="node">
+<title>E</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M431.5,-36C431.5,-36 208.5,-36 208.5,-36 202.5,-36 196.5,-30 196.5,-24 196.5,-24 196.5,-12 196.5,-12 196.5,-6 202.5,0 208.5,0 208.5,0 431.5,0 431.5,0 437.5,0 443.5,-6 443.5,-12 443.5,-12 443.5,-24 443.5,-24 443.5,-30 437.5,-36 431.5,-36"/>
+<text text-anchor="middle" x="320" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Zachowaj poprzedni czas i zgłoś błąd</text>
+</g>
+<!-- K&#45;&gt;E -->
+<g class="edge">
+<title>K&#45;&gt;E</title>
+<path fill="none" stroke="#597689" d="M232.67,-70.94C248.57,-61.49 268.45,-49.66 285.23,-39.68"/>
+<polygon fill="#597689" stroke="#597689" points="286.83,-41.38 291.25,-36.1 284.5,-37.47 286.83,-41.38"/>
+<text text-anchor="middle" x="277.5" y="-51" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+</g>
+</svg></figure>
+
+<p>Doba nakładki pomaga wychwycić spóźnione wiadomości. Powtórki usuwa importer. Każdy alert może zawierać kilka mieszkań. Liczba maili, liczba ogłoszeń i liczba nowych lokali zwykle się różnią.</p>
+<p><strong>Prywatność.</strong> Importer korzysta wyłącznie z potwierdzonej, oddzielnej skrzynki DOM. Ograniczenie do alertów jest zasadą działania importera. Nie ogranicza technicznych uprawnień połączenia Gmail. Importer nie oznacza wiadomości jako przeczytanych, nie wysyła poczty i nie tworzy filtrów. Do wyników nie trafiają surowe maile, nagłówki ani prywatne odnośniki.</p>
+<h2 id="dokumentacja-s4">04 · Import i jakość danych</h2>
+<figure><svg width="494pt" height="393pt"
+ viewBox="0.00 0.00 494.10 392.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(10.8 381.8)">
+<title>G</title>
+<!-- O -->
+<g class="node">
+<title>O</title>
+<path fill="#183957" stroke="#183957" d="M176,-371C176,-371 41,-371 41,-371 35,-371 29,-365 29,-359 29,-359 29,-347 29,-347 29,-341 35,-335 41,-335 41,-335 176,-335 176,-335 182,-335 188,-341 188,-347 188,-347 188,-359 188,-359 188,-365 182,-371 176,-371"/>
+<text text-anchor="middle" x="108.5" y="-349.9" font-family="DejaVu Sans" font-size="12.00" fill="white">Pojedyncze ogłoszenie</text>
+</g>
+<!-- F -->
+<g class="node">
+<title>F</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M198.5,-310C198.5,-310 18.5,-310 18.5,-310 12.5,-310 6.5,-304 6.5,-298 6.5,-298 6.5,-286 6.5,-286 6.5,-280 12.5,-274 18.5,-274 18.5,-274 198.5,-274 198.5,-274 204.5,-274 210.5,-280 210.5,-286 210.5,-286 210.5,-298 210.5,-298 210.5,-304 204.5,-310 198.5,-310"/>
+<text text-anchor="middle" x="108.5" y="-288.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Spełnia podstawowe kryteria?</text>
+</g>
+<!-- O&#45;&gt;F -->
+<g class="edge">
+<title>O&#45;&gt;F</title>
+<path fill="none" stroke="#597689" d="M108.5,-334.93C108.5,-329.36 108.5,-323.05 108.5,-317.06"/>
+<polygon fill="#597689" stroke="#597689" points="110.78,-316.73 108.5,-310.23 106.23,-316.73 110.78,-316.73"/>
+</g>
+<!-- X -->
+<g class="node">
+<title>X</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M145.5,-239C145.5,-239 31.5,-239 31.5,-239 25.5,-239 19.5,-233 19.5,-227 19.5,-227 19.5,-215 19.5,-215 19.5,-209 25.5,-203 31.5,-203 31.5,-203 145.5,-203 145.5,-203 151.5,-203 157.5,-209 157.5,-215 157.5,-215 157.5,-227 157.5,-227 157.5,-233 151.5,-239 145.5,-239"/>
+<text text-anchor="middle" x="88.5" y="-217.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Pomiń nową ofertę</text>
+</g>
+<!-- F&#45;&gt;X -->
+<g class="edge">
+<title>F&#45;&gt;X</title>
+<path fill="none" stroke="#597689" d="M103.56,-273.94C101.1,-265.47 98.09,-255.08 95.41,-245.83"/>
+<polygon fill="#597689" stroke="#597689" points="97.52,-244.95 93.53,-239.34 93.15,-246.22 97.52,-244.95"/>
+<text text-anchor="middle" x="109" y="-254" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- I -->
+<g class="node">
+<title>I</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M341,-239C341,-239 188,-239 188,-239 182,-239 176,-233 176,-227 176,-227 176,-215 176,-215 176,-209 182,-203 188,-203 188,-203 341,-203 341,-203 347,-203 353,-209 353,-215 353,-215 353,-227 353,-227 353,-233 347,-239 341,-239"/>
+<text text-anchor="middle" x="264.5" y="-217.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Czy lokal jest już w bazie?</text>
+</g>
+<!-- F&#45;&gt;I -->
+<g class="edge">
+<title>F&#45;&gt;I</title>
+<path fill="none" stroke="#597689" d="M147.06,-273.94C169.09,-264.2 196.82,-251.93 219.8,-241.77"/>
+<polygon fill="#597689" stroke="#597689" points="220.82,-243.81 225.84,-239.1 218.98,-239.65 220.82,-243.81"/>
+<text text-anchor="middle" x="245.5" y="-254" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak lub brak danych</text>
+</g>
+<!-- A -->
+<g class="node">
+<title>A</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M236.5,-168C236.5,-168 106.5,-168 106.5,-168 100.5,-168 94.5,-162 94.5,-156 94.5,-156 94.5,-144 94.5,-144 94.5,-138 100.5,-132 106.5,-132 106.5,-132 236.5,-132 236.5,-132 242.5,-132 248.5,-138 248.5,-144 248.5,-144 248.5,-156 248.5,-156 248.5,-162 242.5,-168 236.5,-168"/>
+<text text-anchor="middle" x="171.5" y="-146.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Zachowaj ID i historię</text>
+</g>
+<!-- I&#45;&gt;A -->
+<g class="edge">
+<title>I&#45;&gt;A</title>
+<path fill="none" stroke="#597689" d="M241.51,-202.94C228.99,-193.66 213.39,-182.08 200.09,-172.21"/>
+<polygon fill="#597689" stroke="#597689" points="201.12,-170.15 194.55,-168.1 198.41,-173.8 201.12,-170.15"/>
+<text text-anchor="middle" x="233" y="-183" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- B -->
+<g class="node">
+<title>B</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M380.5,-168C380.5,-168 278.5,-168 278.5,-168 272.5,-168 266.5,-162 266.5,-156 266.5,-156 266.5,-144 266.5,-144 266.5,-138 272.5,-132 278.5,-132 278.5,-132 380.5,-132 380.5,-132 386.5,-132 392.5,-138 392.5,-144 392.5,-144 392.5,-156 392.5,-156 392.5,-162 386.5,-168 380.5,-168"/>
+<text text-anchor="middle" x="329.5" y="-146.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Nadaj stabilne ID</text>
+</g>
+<!-- I&#45;&gt;B -->
+<g class="edge">
+<title>I&#45;&gt;B</title>
+<path fill="none" stroke="#597689" d="M280.57,-202.94C289.02,-193.97 299.48,-182.86 308.56,-173.23"/>
+<polygon fill="#597689" stroke="#597689" points="310.36,-174.63 313.17,-168.34 307.05,-171.51 310.36,-174.63"/>
+<text text-anchor="middle" x="309" y="-183" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- V -->
+<g class="node">
+<title>V</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M353,-107C353,-107 146,-107 146,-107 140,-107 134,-101 134,-95 134,-95 134,-83 134,-83 134,-77 140,-71 146,-71 146,-71 353,-71 353,-71 359,-71 365,-77 365,-83 365,-83 365,-95 365,-95 365,-101 359,-107 353,-107"/>
+<text text-anchor="middle" x="249.5" y="-85.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Dane kompletne i oferta aktywna?</text>
+</g>
+<!-- A&#45;&gt;V -->
+<g class="edge">
+<title>A&#45;&gt;V</title>
+<path fill="none" stroke="#597689" d="M194.06,-131.93C202.71,-125.39 212.68,-117.85 221.76,-110.98"/>
+<polygon fill="#597689" stroke="#597689" points="223.18,-112.76 226.99,-107.03 220.43,-109.13 223.18,-112.76"/>
+</g>
+<!-- B&#45;&gt;V -->
+<g class="edge">
+<title>B&#45;&gt;V</title>
+<path fill="none" stroke="#597689" d="M306.36,-131.93C297.49,-125.39 287.26,-117.85 277.95,-110.98"/>
+<polygon fill="#597689" stroke="#597689" points="279.17,-109.05 272.59,-107.03 276.47,-112.72 279.17,-109.05"/>
+</g>
+<!-- Y -->
+<g class="node">
+<title>Y</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M165,-36C165,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 165,0 165,0 171,0 177,-6 177,-12 177,-12 177,-24 177,-24 177,-30 171,-36 165,-36"/>
+<text text-anchor="middle" x="88.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Aktywne • kolejka analizy</text>
+</g>
+<!-- V&#45;&gt;Y -->
+<g class="edge">
+<title>V&#45;&gt;Y</title>
+<path fill="none" stroke="#597689" d="M209.7,-70.94C186.96,-61.2 158.35,-48.93 134.63,-38.77"/>
+<polygon fill="#597689" stroke="#597689" points="135.27,-36.57 128.4,-36.1 133.48,-40.75 135.27,-36.57"/>
+<text text-anchor="middle" x="188" y="-51" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- U -->
+<g class="node">
+<title>U</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M292,-36C292,-36 207,-36 207,-36 201,-36 195,-30 195,-24 195,-24 195,-12 195,-12 195,-6 201,0 207,0 207,0 292,0 292,0 298,0 304,-6 304,-12 304,-12 304,-24 304,-24 304,-30 298,-36 292,-36"/>
+<text text-anchor="middle" x="249.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Do weryfikacji</text>
+</g>
+<!-- V&#45;&gt;U -->
+<g class="edge">
+<title>V&#45;&gt;U</title>
+<path fill="none" stroke="#597689" d="M249.5,-70.94C249.5,-62.55 249.5,-52.28 249.5,-43.1"/>
+<polygon fill="#597689" stroke="#597689" points="251.78,-42.84 249.5,-36.34 247.23,-42.84 251.78,-42.84"/>
+<text text-anchor="middle" x="262.5" y="-51" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Braki</text>
+</g>
+<!-- Z -->
+<g class="node">
+<title>Z</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M460.5,-36C460.5,-36 334.5,-36 334.5,-36 328.5,-36 322.5,-30 322.5,-24 322.5,-24 322.5,-12 322.5,-12 322.5,-6 328.5,0 334.5,0 334.5,0 460.5,0 460.5,0 466.5,0 472.5,-6 472.5,-12 472.5,-12 472.5,-24 472.5,-24 472.5,-30 466.5,-36 460.5,-36"/>
+<text text-anchor="middle" x="397.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Historia poza TOP 10</text>
+</g>
+<!-- V&#45;&gt;Z -->
+<g class="edge">
+<title>V&#45;&gt;Z</title>
+<path fill="none" stroke="#597689" d="M286.08,-70.94C306.9,-61.24 333.07,-49.04 354.82,-38.9"/>
+<polygon fill="#597689" stroke="#597689" points="355.89,-40.91 360.82,-36.1 353.97,-36.78 355.89,-40.91"/>
+<text text-anchor="middle" x="395.5" y="-51" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Rezerwacja lub wycofanie</text>
+</g>
+</g>
+</svg></figure>
+
+<ul>
+<li><strong>Zakres.</strong> Mieszkania w lewobrzeżnej Warszawie, od 90 m², do 2 100 000 zł ceny ofertowej włącznie. Odpadają m.in. domy, łanówki i Pruszków. Każdy lokal z maila przechodzi selekcję osobno.</li>
+<li><strong>Tożsamość.</strong> Importer porównuje stałe ID, identyfikator portalu i oczyszczony URL. Dla kilku lokali w jednej inwestycji uwzględnia numer mieszkania i rzut. Sama ulica i cena nie wystarczą. Nowe oferty spoza dota otrzymują ID z prefiksem EXT-.</li>
+<li><strong>Weryfikacja.</strong> Do statusu active potrzebne są dodatnia cena i powierzchnia, adres ogłoszenia, ulica oraz dzielnica. Gdy mail ma wyłącznie link śledzący, importer szuka publicznej oferty po tytule, cenie i metrażu. Brak potwierdzenia oznacza unverified.</li>
+<li><strong>Historia.</strong> Starszy mail nie nadpisuje nowszej weryfikacji. Zniknięcie z eksportu dota nie wystarcza do usunięcia rekordu. Konflikt ID wymaga sprawdzenia.</li>
+</ul>
+<p><strong>Przykład.</strong> Alert zawiera pięć ogłoszeń. Jedno to dom, dwa są już znane, jedno mieszkanie jest nowe i kompletne, a ostatnie nie ma potwierdzonej ulicy. Wynik to jeden nowy kandydat do oceny i jeden wpis do weryfikacji.</p>
+<h2 id="dokumentacja-s5">05 · Analizator rodzina-2</h2>
+<p><strong>Standard Plus</strong> sprawdza treść ogłoszenia, dostępne zdjęcia i rzut. Jeśli adres jest dostatecznie dokładny, szuka najbliższego metra, kolei, tramwaju, szkoły, przedszkola i parku. Podaje podstawę oceny i zaznacza niepewność.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Obszar</th>
+<th style="text-align: right;">Maks.</th>
+<th>Co wpływa na ocenę</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Układ</td>
+<td style="text-align: right;">25</td>
+<td>Metraż, pokoje, łazienki, praca zdalna, przechowywanie</td>
+</tr>
+<tr class="even">
+<td>Okolica</td>
+<td style="text-align: right;">20</td>
+<td>Usługi, zieleń, pies, życie po 16, chodniki i hałas</td>
+</tr>
+<tr class="odd">
+<td>Koszt</td>
+<td style="text-align: right;">20</td>
+<td>Dopłaty, czynsz, prace, ceny porównawcze, płynność</td>
+</tr>
+<tr class="even">
+<td>Transport</td>
+<td style="text-align: right;">15</td>
+<td>Szyny, dojście i podróż do Warszawy Centralnej</td>
+</tr>
+<tr class="odd">
+<td>Dzieci</td>
+<td style="text-align: right;">10</td>
+<td>Szkoła, przedszkole, żłobek, bezpieczna droga, zajęcia</td>
+</tr>
+<tr class="even">
+<td>Budynek</td>
+<td style="text-align: right;">10</td>
+<td>Winda, parking, stan, bariery i ryzyka</td>
+</tr>
+</tbody>
+</table>
+<h3 id="co-decyduje-o-kwalifikacji">Co decyduje o kwalifikacji</h3>
+<ul>
+<li>Minimum cztery pokoje. Przy trzech rzut musi potwierdzić możliwość wydzielenia czwartego z pełnym oknem. Do tego czasu lokal pozostaje poza rankingiem.</li>
+<li>Dwie łazienki lub wykonalny prysznic w WC. Winda powyżej parteru. Parking może być wynajmowany. Metro do 1 km może zastąpić tramwaj.</li>
+<li>Cel całkowity to 1,8 mln zł. Zwykła granica wynosi 2 mln zł, dla wyjątkowego gotowego lokalu 2,1 mln zł. Do ceny doliczamy obowiązkowe dodatki, prace i transakcję. Nie zakładamy rabatu.</li>
+</ul>
+<h3 id="jak-czytać-punkty">Jak czytać punkty</h3>
+<p>Jeśli potwierdzone cechy dają 74 punkty, a brakuje informacji o kryteriach wartych 16 punktów, wynik wynosi <strong>82/100</strong>, zakres <strong>74–90</strong>, pokrycie <strong>84%</strong>. Każdy brak wnosi połowę swojej wagi do wyniku i obniża pokrycie. Potwierdzony brak wymaganej cechy może wykluczyć lokal niezależnie od punktów.</p>
+<p><strong>„Do sprawdzenia”</strong> zawiera do trzech pytań o istotne luki, np. „Czy 50 tys. zł za garaż to obowiązkowa dopłata?”. <strong>„Do weryfikacji”</strong> to osobna lista ofert o niepotwierdzonych danych podstawowych.</p>
+<h2 id="dokumentacja-s6">06 · Kiedy zmienia się ranking</h2>
+<figure><svg width="602pt" height="418pt"
+ viewBox="0.00 0.00 601.51 417.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(10.8 406.8)">
+<title>G</title>
+<!-- A -->
+<g class="node">
+<title>A</title>
+<path fill="#183957" stroke="#183957" d="M294.41,-396C294.41,-396 172.41,-396 172.41,-396 166.41,-396 160.41,-390 160.41,-384 160.41,-384 160.41,-372 160.41,-372 160.41,-366 166.41,-360 172.41,-360 172.41,-360 294.41,-360 294.41,-360 300.41,-360 306.41,-366 306.41,-372 306.41,-372 306.41,-384 306.41,-384 306.41,-390 300.41,-396 294.41,-396"/>
+<text text-anchor="middle" x="233.41" y="-374.9" font-family="DejaVu Sans" font-size="12.00" fill="white">Aktywne mieszkanie</text>
+</g>
+<!-- D -->
+<g class="node">
+<title>D</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M293.41,-335C293.41,-335 173.41,-335 173.41,-335 167.41,-335 161.41,-329 161.41,-323 161.41,-323 161.41,-311 161.41,-311 161.41,-305 167.41,-299 173.41,-299 173.41,-299 293.41,-299 293.41,-299 299.41,-299 305.41,-305 305.41,-311 305.41,-311 305.41,-323 305.41,-323 305.41,-329 299.41,-335 293.41,-335"/>
+<text text-anchor="middle" x="233.41" y="-313.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Zlecono Deep Dive?</text>
+</g>
+<!-- A&#45;&gt;D -->
+<g class="edge">
+<title>A&#45;&gt;D</title>
+<path fill="none" stroke="#597689" d="M233.41,-359.93C233.41,-354.36 233.41,-348.05 233.41,-342.06"/>
+<polygon fill="#597689" stroke="#597689" points="235.68,-341.73 233.41,-335.23 231.13,-341.73 235.68,-341.73"/>
+</g>
+<!-- H -->
+<g class="node">
+<title>H</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M239.41,-264C239.41,-264 41.41,-264 41.41,-264 35.41,-264 29.41,-258 29.41,-252 29.41,-252 29.41,-240 29.41,-240 29.41,-234 35.41,-228 41.41,-228 41.41,-228 239.41,-228 239.41,-228 245.41,-228 251.41,-234 251.41,-240 251.41,-240 251.41,-252 251.41,-252 251.41,-258 245.41,-264 239.41,-264"/>
+<text text-anchor="middle" x="140.41" y="-242.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Pogłębiona analiza wybranych ID</text>
+</g>
+<!-- D&#45;&gt;H -->
+<g class="edge">
+<title>D&#45;&gt;H</title>
+<path fill="none" stroke="#597689" d="M210.42,-298.94C197.9,-289.66 182.3,-278.08 169,-268.21"/>
+<polygon fill="#597689" stroke="#597689" points="170.03,-266.15 163.46,-264.1 167.32,-269.8 170.03,-266.15"/>
+<text text-anchor="middle" x="200.91" y="-279" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- Q -->
+<g class="node">
+<title>Q</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M371.41,-264C371.41,-264 281.41,-264 281.41,-264 275.41,-264 269.41,-258 269.41,-252 269.41,-252 269.41,-240 269.41,-240 269.41,-234 275.41,-228 281.41,-228 281.41,-228 371.41,-228 371.41,-228 377.41,-228 383.41,-234 383.41,-240 383.41,-240 383.41,-252 383.41,-252 383.41,-258 377.41,-264 371.41,-264"/>
+<text text-anchor="middle" x="326.41" y="-242.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Istnieje ocena?</text>
+</g>
+<!-- D&#45;&gt;Q -->
+<g class="edge">
+<title>D&#45;&gt;Q</title>
+<path fill="none" stroke="#597689" d="M256.4,-298.94C268.92,-289.66 284.52,-278.08 297.82,-268.21"/>
+<polygon fill="#597689" stroke="#597689" points="299.5,-269.8 303.36,-264.1 296.79,-266.15 299.5,-269.8"/>
+<text text-anchor="middle" x="293.91" y="-279" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- T -->
+<g class="node">
+<title>T</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M329.41,-36C329.41,-36 139.41,-36 139.41,-36 133.41,-36 127.41,-30 127.41,-24 127.41,-24 127.41,-12 127.41,-12 127.41,-6 133.41,0 139.41,0 139.41,0 329.41,0 329.41,0 335.41,0 341.41,-6 341.41,-12 341.41,-12 341.41,-24 341.41,-24 341.41,-30 335.41,-36 329.41,-36"/>
+<text text-anchor="middle" x="234.41" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Sprawdź kwalifikację do TOP 10</text>
+</g>
+<!-- H&#45;&gt;T -->
+<g class="edge">
+<title>H&#45;&gt;T</title>
+<path fill="none" stroke="#597689" d="M52.44,-227.98C34.35,-220.3 17.48,-209.16 6.41,-193 -2.63,-179.8 -1.45,-170.94 6.41,-157 41.08,-95.48 115.45,-58.27 169.86,-38.24"/>
+<polygon fill="#597689" stroke="#597689" points="170.71,-40.35 176.05,-36 169.17,-36.07 170.71,-40.35"/>
+<text text-anchor="middle" x="61.91" y="-124.5" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Sukces</text>
+</g>
+<!-- B -->
+<g class="node">
+<title>B</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M274.91,-193C274.91,-193 27.91,-193 27.91,-193 21.91,-193 15.91,-187 15.91,-181 15.91,-181 15.91,-169 15.91,-169 15.91,-163 21.91,-157 27.91,-157 27.91,-157 274.91,-157 274.91,-157 280.91,-157 286.91,-163 286.91,-169 286.91,-169 286.91,-181 286.91,-181 286.91,-187 280.91,-193 274.91,-193"/>
+<text text-anchor="middle" x="151.41" y="-171.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Zachowaj wcześniejszy wynik i zgłoś błąd</text>
+</g>
+<!-- H&#45;&gt;B -->
+<g class="edge">
+<title>H&#45;&gt;B</title>
+<path fill="none" stroke="#597689" d="M143.13,-227.94C144.48,-219.47 146.14,-209.08 147.61,-199.83"/>
+<polygon fill="#597689" stroke="#597689" points="149.87,-200.12 148.65,-193.34 145.38,-199.4 149.87,-200.12"/>
+<text text-anchor="middle" x="158.41" y="-208" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Błąd</text>
+</g>
+<!-- S -->
+<g class="node">
+<title>S</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M295.41,-145C295.41,-145 213.41,-145 213.41,-145 207.41,-145 201.41,-139 201.41,-133 201.41,-133 201.41,-121 201.41,-121 201.41,-115 207.41,-109 213.41,-109 213.41,-109 295.41,-109 295.41,-109 301.41,-109 307.41,-115 307.41,-121 307.41,-121 307.41,-133 307.41,-133 307.41,-139 301.41,-145 295.41,-145"/>
+<text text-anchor="middle" x="254.41" y="-123.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Standard Plus</text>
+</g>
+<!-- Q&#45;&gt;S -->
+<g class="edge">
+<title>Q&#45;&gt;S</title>
+<path fill="none" stroke="#597689" d="M323.89,-227.94C320.39,-209.03 312.57,-178.37 296.41,-157 294.44,-154.4 292.17,-151.95 289.73,-149.65"/>
+<polygon fill="#597689" stroke="#597689" points="290.92,-147.68 284.5,-145.17 287.96,-151.13 290.92,-147.68"/>
+<text text-anchor="middle" x="328.91" y="-208" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- C -->
+<g class="node">
+<title>C</title>
+<path fill="#ffedc8" stroke="#e2bb70" d="M448.91,-193C448.91,-193 355.91,-193 355.91,-193 349.91,-193 343.91,-187 343.91,-181 343.91,-181 343.91,-169 343.91,-169 343.91,-163 349.91,-157 355.91,-157 355.91,-157 448.91,-157 448.91,-157 454.91,-157 460.91,-163 460.91,-169 460.91,-169 460.91,-181 460.91,-181 460.91,-187 454.91,-193 448.91,-193"/>
+<text text-anchor="middle" x="402.41" y="-171.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Cena aktualna?</text>
+</g>
+<!-- Q&#45;&gt;C -->
+<g class="edge">
+<title>Q&#45;&gt;C</title>
+<path fill="none" stroke="#597689" d="M345.2,-227.94C355.34,-218.74 367.95,-207.28 378.75,-197.48"/>
+<polygon fill="#597689" stroke="#597689" points="380.29,-199.15 383.58,-193.1 377.23,-195.78 380.29,-199.15"/>
+<text text-anchor="middle" x="376.91" y="-208" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- S&#45;&gt;T -->
+<g class="edge">
+<title>S&#45;&gt;T</title>
+<path fill="none" stroke="#597689" d="M251.2,-108.81C247.84,-90.87 242.56,-62.62 238.82,-42.6"/>
+<polygon fill="#597689" stroke="#597689" points="241.05,-42.12 237.61,-36.15 236.57,-42.96 241.05,-42.12"/>
+</g>
+<!-- W -->
+<g class="node">
+<title>W</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M426.41,-97C426.41,-97 274.41,-97 274.41,-97 268.41,-97 262.41,-91 262.41,-85 262.41,-85 262.41,-73 262.41,-73 262.41,-67 268.41,-61 274.41,-61 274.41,-61 426.41,-61 426.41,-61 432.41,-61 438.41,-67 438.41,-73 438.41,-73 438.41,-85 438.41,-85 438.41,-91 432.41,-97 426.41,-97"/>
+<text text-anchor="middle" x="350.41" y="-75.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Poza TOP do odświeżenia</text>
+</g>
+<!-- C&#45;&gt;W -->
+<g class="edge">
+<title>C&#45;&gt;W</title>
+<path fill="none" stroke="#597689" d="M392.87,-156.76C384.52,-141.65 372.31,-119.58 363.12,-102.98"/>
+<polygon fill="#597689" stroke="#597689" points="365.02,-101.72 359.89,-97.13 361.04,-103.92 365.02,-101.72"/>
+<text text-anchor="middle" x="393.91" y="-124.5" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Nie</text>
+</g>
+<!-- K -->
+<g class="node">
+<title>K</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M567.91,-97C567.91,-97 468.91,-97 468.91,-97 462.91,-97 456.91,-91 456.91,-85 456.91,-85 456.91,-73 456.91,-73 456.91,-67 462.91,-61 468.91,-61 468.91,-61 567.91,-61 567.91,-61 573.91,-61 579.91,-67 579.91,-73 579.91,-73 579.91,-85 579.91,-85 579.91,-91 573.91,-97 567.91,-97"/>
+<text text-anchor="middle" x="518.41" y="-75.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Zachowaj ocenę</text>
+</g>
+<!-- C&#45;&gt;K -->
+<g class="edge">
+<title>C&#45;&gt;K</title>
+<path fill="none" stroke="#597689" d="M423.42,-156.98C442.68,-141.37 471.28,-118.19 492.06,-101.35"/>
+<polygon fill="#597689" stroke="#597689" points="493.55,-103.07 497.17,-97.21 490.68,-99.54 493.55,-103.07"/>
+<text text-anchor="middle" x="488.91" y="-124.5" font-family="DejaVu Sans" font-size="10.00" fill="#254253">Tak</text>
+</g>
+<!-- K&#45;&gt;T -->
+<g class="edge">
+<title>K&#45;&gt;T</title>
+<path fill="none" stroke="#597689" d="M456.87,-63.1C453.67,-62.38 450.51,-61.68 447.41,-61 409.71,-52.77 368.1,-44.41 331.73,-37.33"/>
+<polygon fill="#597689" stroke="#597689" points="331.82,-35.03 325,-36.03 330.95,-39.5 331.82,-35.03"/>
+</g>
+</g>
+</svg></figure>
+
+<p><strong>Przejście na sześć kryteriów zakończone.</strong> 12 grudnia 2026 przeliczono 17 wcześniejszych i 11 nowych aktywnych ofert. Kolejne importy oceniają nowe aktywne ID bez analizy. Jeśli zmieni się model punktacji, oceny z różnych wersji trzeba rozdzielić do czasu zakończenia przeliczenia.</p>
+<p><strong>Zmiana ceny.</strong> Poprzednia opinia pozostaje w historii. Aby przywrócić lokal do oceny, wpisz np. <code>$dom-update odśwież ocenę DOM-0001</code>.</p>
+<p><strong>Deep Dive na żądanie.</strong> Wpisz <code>$dom-analizator deep dive DOM-0001, DOM-0005</code> albo <code>$dom-analizator deep dive TOP 3</code>. Przy lokalnych ukryciach wybierz konkretne ID, bo zapisana lista może różnić się od tej w przeglądarce.</p>
+<p>Pogłębiona analiza obejmuje m.in. realne dojścia, poranny dojazd do Warszawy Centralnej, hałas, dostępne transakcje, trzy warianty kosztów oraz pytania na oględziny. Udane wyniki zastępują wcześniejsze oceny wybranych lokali w JSON i odświeżonym HTML. Publikacja pozostaje ręczna.</p>
+<h2 id="dokumentacja-s7">07 · Pliki, portal i publikacja</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Plik</th>
+<th>Rola</th>
+<th>Co robisz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mieszkania.json</td>
+<td>Eksport dota</td>
+<td>Zostawiasz bez zmian</td>
+</tr>
+<tr class="even">
+<td>DOM-dane.json</td>
+<td>Połączone dane, historia i oceny</td>
+<td>Wczytujesz lokalnie</td>
+</tr>
+<tr class="odd">
+<td>DOM-2027.html</td>
+<td>Wersja robocza portalu</td>
+<td>Zachowujesz do dalszych zmian</td>
+</tr>
+<tr class="even">
+<td>index.html</td>
+<td>Wersja do publikacji z osadzonymi danymi</td>
+<td>Podmieniasz na GitHub Pages</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wewnątrz JSON.</strong> Pole schema_version opisuje format, updated_at określa aktualność zestawu, a gmail_checked_at ostatni pełny odczyt poczty. Listy offers i analyses łączy pole id. Przed zapisem importer sprawdza identyfikatory, powiązania ocen, liczby i poprawność JSON.</p>
+<figure><svg width="464pt" height="235pt"
+ viewBox="0.00 0.00 463.60 234.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(10.8 223.8)">
+<title>G</title>
+<!-- J -->
+<g class="node">
+<title>J</title>
+<path fill="#183957" stroke="#183957" d="M272,-213C272,-213 180,-213 180,-213 174,-213 168,-207 168,-201 168,-201 168,-189 168,-189 168,-183 174,-177 180,-177 180,-177 272,-177 272,-177 278,-177 284,-183 284,-189 284,-189 284,-201 284,-201 284,-207 278,-213 272,-213"/>
+<text text-anchor="middle" x="226" y="-191.9" font-family="DejaVu Sans" font-size="12.00" fill="white">DOM&#45;dane.json</text>
+</g>
+<!-- L -->
+<g class="node">
+<title>L</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M209,-154C209,-154 33,-154 33,-154 27,-154 21,-148 21,-142 21,-142 21,-130 21,-130 21,-124 27,-118 33,-118 33,-118 209,-118 209,-118 215,-118 221,-124 221,-130 221,-130 221,-142 221,-142 221,-148 215,-154 209,-154"/>
+<text text-anchor="middle" x="121" y="-132.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Wczytaj JSON w przeglądarce</text>
+</g>
+<!-- J&#45;&gt;L -->
+<g class="edge">
+<title>J&#45;&gt;L</title>
+<path fill="none" stroke="#597689" d="M194.5,-176.9C183.08,-170.7 170.07,-163.64 158.2,-157.2"/>
+<polygon fill="#597689" stroke="#597689" points="159.28,-155.19 152.48,-154.09 157.11,-159.19 159.28,-155.19"/>
+</g>
+<!-- H -->
+<g class="node">
+<title>H</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M392,-154C392,-154 270,-154 270,-154 264,-154 258,-148 258,-142 258,-142 258,-130 258,-130 258,-124 264,-118 270,-118 270,-118 392,-118 392,-118 398,-118 404,-124 404,-130 404,-130 404,-142 404,-142 404,-148 398,-154 392,-154"/>
+<text text-anchor="middle" x="331" y="-132.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Przygotuj index.html</text>
+</g>
+<!-- J&#45;&gt;H -->
+<g class="edge">
+<title>J&#45;&gt;H</title>
+<path fill="none" stroke="#597689" d="M257.5,-176.9C268.92,-170.7 281.93,-163.64 293.8,-157.2"/>
+<polygon fill="#597689" stroke="#597689" points="294.89,-159.19 299.52,-154.09 292.72,-155.19 294.89,-159.19"/>
+</g>
+<!-- O -->
+<g class="node">
+<title>O</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M210,-95C210,-95 12,-95 12,-95 6,-95 0,-89 0,-83 0,-83 0,-71 0,-71 0,-65 6,-59 12,-59 12,-59 210,-59 210,-59 216,-59 222,-65 222,-71 222,-71 222,-83 222,-83 222,-89 216,-95 210,-95"/>
+<text text-anchor="middle" x="111" y="-73.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Lokalna kopia na tym urządzeniu</text>
+</g>
+<!-- L&#45;&gt;O -->
+<g class="edge">
+<title>L&#45;&gt;O</title>
+<path fill="none" stroke="#597689" d="M118,-117.9C117.11,-112.83 116.12,-107.18 115.17,-101.76"/>
+<polygon fill="#597689" stroke="#597689" points="117.36,-101.1 114,-95.09 112.88,-101.89 117.36,-101.1"/>
+</g>
+<!-- G -->
+<g class="node">
+<title>G</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M430,-95C430,-95 252,-95 252,-95 246,-95 240,-89 240,-83 240,-83 240,-71 240,-71 240,-65 246,-59 252,-59 252,-59 430,-59 430,-59 436,-59 442,-65 442,-71 442,-71 442,-83 442,-83 442,-89 436,-95 430,-95"/>
+<text text-anchor="middle" x="341" y="-73.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Podmień plik na GitHub Pages</text>
+</g>
+<!-- H&#45;&gt;G -->
+<g class="edge">
+<title>H&#45;&gt;G</title>
+<path fill="none" stroke="#597689" d="M334,-117.9C334.89,-112.83 335.88,-107.18 336.83,-101.76"/>
+<polygon fill="#597689" stroke="#597689" points="339.12,-101.89 338,-95.09 334.64,-101.1 339.12,-101.89"/>
+</g>
+<!-- S -->
+<g class="node">
+<title>S</title>
+<path fill="#e1f3ef" stroke="#9abdb9" d="M408.5,-36C408.5,-36 273.5,-36 273.5,-36 267.5,-36 261.5,-30 261.5,-24 261.5,-24 261.5,-12 261.5,-12 261.5,-6 267.5,0 273.5,0 273.5,0 408.5,0 408.5,0 414.5,0 420.5,-6 420.5,-12 420.5,-12 420.5,-24 420.5,-24 420.5,-30 414.5,-36 408.5,-36"/>
+<text text-anchor="middle" x="341" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Wspólna wersja strony</text>
+</g>
+<!-- G&#45;&gt;S -->
+<g class="edge">
+<title>G&#45;&gt;S</title>
+<path fill="none" stroke="#597689" d="M341,-58.9C341,-53.83 341,-48.18 341,-42.76"/>
+<polygon fill="#597689" stroke="#597689" points="343.28,-42.59 341,-36.09 338.73,-42.59 343.28,-42.59"/>
+</g>
+</g>
+</svg></figure>
+
+<p><strong>Portal.</strong> TOP 10 pokazuje do dziesięciu aktywnych, widocznych lokali z aktualną oceną. Pomija odrzucone, rank_eligible=false i ceny ponad 2,1 mln zł. Przy remisie wygrywa niższa cena. „Wszystkie mieszkania” pozwalają filtrować m.in. windę i rynek. Mapa służy do przeglądu dzielnic. Brakujące zdjęcie ma oznaczone zastępstwo.</p>
+<p><strong>Publikacja.</strong> Wystarczy jeden index.html. W menu są też „Dokumentacja” i „Wizja”. Ich bezpośrednie adresy kończą się na #dokumentacja oraz #wizja. Obie podstrony są osadzone w pliku i działają offline. Sam import JSON nie aktualizuje ich treści. Nie trzeba wrzucać osobnego JSON-a ani maili. Publiczny HTML ujawnia kryteria, dokumentację i osadzone dane, w tym historię cen i opinie. Ukrycie karty nie usuwa jej z pliku. Obserwowane i ukryte zależą od przeglądarki.</p>
+<h2 id="dokumentacja-s8">08 · Gdy coś się nie zgadza</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Objaw</th>
+<th>Co sprawdzić</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gmail pominięty</td>
+<td>Sprawdź, czy podłączona jest potwierdzona skrzynka DOM. Awaryjnie dołącz wybrane EML.</td>
+</tr>
+<tr class="even">
+<td>Alertów jest więcej niż mieszkań</td>
+<td>Porównaj duplikaty, kryteria i zakładkę „Do weryfikacji”.</td>
+</tr>
+<tr class="odd">
+<td>Brakuje starszego alertu</td>
+<td>Podaj zakres dat lub zleć import ostatnich 50 wiadomości z Otodom.</td>
+</tr>
+<tr class="even">
+<td>Import przerwał się</td>
+<td>Uruchom ponownie. Niepełny odczyt Gmaila nie przesuwa znacznika.</td>
+</tr>
+<tr class="odd">
+<td>Mieszkanie zniknęło z TOP</td>
+<td>Sprawdź status, cenę, ukrycie, wynik kwalifikacji i aktualność oceny.</td>
+</tr>
+<tr class="even">
+<td>Po wczytaniu zniknęły oferty z maili</td>
+<td>Upewnij się, że wybrałeś DOM-dane.json. Sam plik dota zastępuje widoczną listę własnym eksportem.</td>
+</tr>
+<tr class="odd">
+<td>Na dwóch urządzeniach widać różne wyniki</td>
+<td>Porównaj datę i lokalne ukrycia. Kopia w przeglądarce z taką samą lub nowszą datą ma pierwszeństwo. Sprawdź stronę w oknie prywatnym.</td>
+</tr>
+<tr class="even">
+<td>Na stronie wciąż jest stara wersja</td>
+<td>Lokalny import nie zmienia GitHub Pages. Podmień index.html z aktualnie osadzonymi danymi.</td>
+</tr>
+</tbody>
+</table>
+</div><div class="reader" id="wizja" hidden><div class="eyebrow">DOM 2027 &nbsp; / &nbsp; KIERUNEK ROZWOJU</div>
+<h1>Wizja</h1>
+<p class="intro">Pięć minut dziennie na wybór mieszkań. W pierwszej kolejności poprawiamy dane, które decydują o tym, czy warto zadzwonić.</p>
+<div class="steps">
+<section><div class="tag">1.0</div><div><b class="state current">Działa</b>
+<h2>Od ogłoszenia do TOP 10</h2>
+<p>Dot dostarcza oferty. Na polecenie dom-update importer łączy je z alertami Gmail DOM, plikami EML i wklejonymi linkami. Zachowuje historię cen i usuwa potwierdzone duplikaty.</p>
+<p>Standard Plus ocenia sześć obszarów, pokazuje pokrycie danych i podpowiada pytania. Deep Dive pogłębia analizę wybranych mieszkań. W portalu są ranking, tabela, mapa dzielnic i lista do weryfikacji.</p>
+<p><strong>Obsługa</strong> · Jeden HTML do publikacji. Komentator dopisuje uwagi z rozmowy po ID mieszkania. Obserwowane i ukryte zostają w przeglądarce. <a href="#dokumentacja">Otwórz instrukcję →</a></p></div></section>
+<section><div class="tag">1.1</div><div><b class="state">Plan · wstrzymany</b>
+<h2>Uzupełnianie danych i notatek</h2>
+<p>Osobny pomocnik sprawdzałby najpierw obiecujące mieszkania z brakami, które mogą zmienić decyzję. Szukałby rzutu, ulicy, windy, drugiego prysznica i obowiązkowych dopłat w publicznych kartach tego samego lokalu.</p>
+<p>W notatce zapisałby źródło, datę, wcześniejszą wartość i zmianę. Sprzeczne dane trafiałyby do sprawdzenia. Uwagi domowników pozostawałyby oddzielone od notatek pomocnika. Analizator przeliczałby tylko oferty, których istotne dane się zmieniły.</p>
+<blockquote><strong>Przykład</strong> · Biuro potwierdza w opisie wejście na czwarte piętro bez windy. Pomocnik aktualizuje notatkę, a analizator wyklucza lokal z TOP 10.</blockquote></div></section>
+<section><div class="tag">2.0</div><div><b class="state">Propozycja</b>
+<h2>Porównanie finalistów i plan oględzin</h2>
+<p>Wybieracie od dwóch do pięciu ofert. W jednej tabeli widzicie pełny koszt, układ dla 2+2, dojazd do Centralnej, okolicę po 16 i najważniejsze niewiadome. Przy każdej różnicy widać źródło albo informację, że wymaga potwierdzenia.</p>
+<p>Na końcu dostajecie kolejność telefonów, po trzy pytania i krótką kartę na oględziny do wydruku. Taki widok można zbudować w HTML z obecnego JSON-a, bez kont i stałej obsługi serwera.</p></div></section>
+<section><div class="tag">X</div><div><b class="state">Opcja niezależna od 2.0</b>
+<h2>Wspólna, prywatna baza danych</h2>
+<p>Warto do niej wrócić, gdy oboje będziecie chcieli zapisywać status kontaktu, komentarze lub wyniki oględzin na różnych urządzeniach. Zarządzana baza przechowywałaby oferty, historię zmian i oceny powiązane stałym ID.</p>
+<p>Logowanie ograniczałoby dostęp do domowników. Notatki i klucze dostępu pozostawałyby poza publicznym HTML-em. Eksport JSON służyłby jako kopia do odtworzenia danych.</p>
+<p><strong>Warunek wdrożenia</strong> · Najpierw sprawdzić koszt, możliwość odzyskania danych i ilość pracy przy utrzymaniu. Dziś wystarcza ręczna podmiana jednego pliku.</p></div></section>
+</div></div></main>
     <dialog id="panel"></dialog>
     <div id="notice" role="status" hidden></div>
     <script id="data" type="application/json">{
   "schema_version": "1.0",
-  "updated_at": "2026-12-12T21:59:39+00:00",
+  "updated_at": "2026-12-13T07:46:51+00:00",
   "offers": [
     {
       "id": "DOM-0001",
@@ -859,7 +1741,7 @@
       "image_url": "https://img1.staticmorizon.com.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvZGMvNTQvNDk4MjM3NjVfMTY3NjkxMjczMV9taWVzemthbmllLXdhcnN6YXdhLWJlbW93by11bC1rc2llY2lhLWJvbGVzbGF3YS5qcGc=/3x2_xs:fill_and_crop/mieszkanie-na-sprzedaz-121-m.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-09",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-09",
@@ -921,7 +1803,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -976,7 +1858,7 @@
       "image_url": null,
       "floorplan_url": "https://develia.pl/wp-content/uploads/2026/03/B20.L1.pdf",
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1031,7 +1913,7 @@
       "image_url": "https://img2.domy.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEveW91cnBvaW50LzAveW91cnBvaW50X21zXzEyMzMxJTI1MkYxOTk4JTI1MkZPTVNfMS5qcGcjdj0xXzQyMDYwNjg4NjM=/490/360/2/thumbnail.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1086,7 +1968,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1143,7 +2025,7 @@
       "image_url": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6IjJueGJkMTU2b2Nxbi1FQ09TWVNURU0iLCJ3IjpbeyJmbiI6ImVudmZxcWUxYXk0azEtQVBMIiwicyI6IjE2IiwiYSI6IjAiLCJwIjoiMTAsLTEwIn1dfQ.rGZRWo2XpJ4kAVKfPzK8q-HuipO0HsK90eSCIPoCG6M/image;s=2048x1536;q=80",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1201,7 +2083,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/16/d9/a7/a7d966079d0bc4bb801b41713683fa538be953fd/sprzedam-mieszkanie-warszawa-srodmiescie.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1260,7 +2142,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/15/88/6f/6f88ef6469c9e26a733cd51900862f1aa4c83825/sprzedam-mieszkanie-warszawa-bielany.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1285,7 +2167,7 @@
       "longitude": null,
       "area_m2": 98.98,
       "price_pln": 1999000,
-      "price_per_m2": 20196,
+      "price_per_m2": 20196.0,
       "parking_price_pln": 64000,
       "monthly_fee_pln": null,
       "rooms": 4,
@@ -1319,7 +2201,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1393,23 +2275,23 @@
       "id": "DOM-0011",
       "title": "Mokotów, Domaniewska",
       "district": "Mokotów",
-      "neighborhood": null,
+      "neighborhood": "Służew",
       "street": "Domaniewska",
-      "building_number": null,
-      "address": "Domaniewska, Warszawa",
+      "building_number": "41A",
+      "address": "Domaniewska 41A, Warszawa",
       "latitude": null,
       "longitude": null,
       "area_m2": 92.43,
-      "price_pln": 1899000,
-      "price_per_m2": 20545.28,
+      "price_pln": 1799000,
+      "price_per_m2": 19463.38,
       "parking_price_pln": null,
-      "monthly_fee_pln": 1400,
+      "monthly_fee_pln": 1749,
       "rooms": 4,
       "bathrooms": 2,
       "second_bathroom_possible": null,
       "floor": 4,
       "total_floors": 9,
-      "year_built": null,
+      "year_built": 2025,
       "elevator": true,
       "parking": true,
       "balcony": true,
@@ -1433,18 +2315,23 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
           "price_pln": 1899000
+        },
+        {
+          "date": "2026-12-13",
+          "price_pln": 1799000
         }
       ],
       "advantages": [],
       "risks": [
-        "Potwierdzić drugi prysznic na rzucie i negocjować cenę co najmniej o koszty zakupu i prac minus 1 tys. zł."
+        "Druga łazienka 2,84 m²: brak potwierdzenia prysznica na rzucie.",
+        "Garaż z komórką kosztują łącznie 100 000 zł; osobna cena garażu niepodana."
       ],
-      "comment": "Dwa źródła tej samej oferty. Garaż i komórka łącznie 100 000 zł. Odległości deklarowane w ogłoszeniu."
+      "comment": "Obniżka o 100 000 zł (5,3%) na tej samej karcie; aktualnie 1 799 000 zł + 100 000 zł za garaż i komórkę = 1 899 000 zł przed kosztami i ewentualnymi pracami. Drugi prysznic do potwierdzenia."
     },
     {
       "id": "DOM-0012",
@@ -1481,17 +2368,18 @@
       "school_m": null,
       "kindergarten_m": null,
       "park_m": null,
-      "status": "unverified",
+      "status": "inactive",
       "source": "Kuźnia Nieruchomości",
       "url": "https://www.kuznianieruchomosci.pl/oferta/2_2029729483-2-1/warszawa-boleslawa-limanowskiego-widok-na-dwie-strony-swiata-przestronne-wnetrza",
       "additional_urls": [
         "https://okeask.com/nieruchomosci/35361-widok-na-dwie-strony-swiata-przestronne-wnetrza",
-        "https://www.joyproperties.pl/oferta/widok-na-dwie-strony-swiata-przestronne-wnetrza/85756"
+        "https://www.joyproperties.pl/oferta/widok-na-dwie-strony-swiata-przestronne-wnetrza/85756",
+        "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-mokotow-boleslawa-limanowskiego/ob/44004295"
       ],
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1500,9 +2388,10 @@
       ],
       "advantages": [],
       "risks": [
-        "Potwierdzić windę i drugą pełną łazienkę. Do zwykłego limitu minimum 75 tys. zł obniżki plus koszty."
+        "Potwierdzić windę i drugą pełną łazienkę. Do zwykłego limitu minimum 75 tys. zł obniżki plus koszty.",
+        "Weryfikacja 13.12: Okeask potwierdza usunięcie ze swojej oferty, Gratka i Domiporta oznaczają ogłoszenia jako nieaktualne; Kuźnia 404."
       ],
-      "comment": "Cel negocjacyjny. 4 pokoje, 2 łazienki w opisie Potwierdzić windę i drugą pełną łazienkę. Do zwykłego limitu minimum 75 tys. zł obniżki plus koszty."
+      "comment": "Ogłoszenie zostało usunięte. Nie potwierdzono sprzedaży."
     },
     {
       "id": "DOM-0013",
@@ -1548,7 +2437,7 @@
       "image_url": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6Ims5enQ3cHczZDF6cjEtRUNPU1lTVEVNIiwidyI6W3siZm4iOiJlbnZmcXFlMWF5NGsxLUFQTCIsInMiOiIxNiIsImEiOiIwIiwicCI6IjEwLC0xMCJ9XX0.YUDBQV7Pf78VsAipPnpvebBFfArCRsHSLA8Il-exhlI/image;s=2048x1536;q=80",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1603,7 +2492,7 @@
       "image_url": "https://thumbs.cdngr.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvYTkvNWEvNDkzNzc5MTdfMTY1OTM2NjEyOV9taWVzemthbmllLXdhcnN6YXdhLXdsb2NoeS11bC1wcnplcndhbmEuanBn/3x2_xs:fill_and_crop/mieszkanie-na-sprzedaz-110-m.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1658,7 +2547,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/11/a5/83/83a5a2a889e6eda250196b57bb50e29a3fbf5fcf/sprzedam-mieszkanie-warszawa-ochota.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1713,7 +2602,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1768,7 +2657,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/14/22/05/0522d8f7c53d32b4c20d2c3a2306719df51e1485/sprzedam-mieszkanie-warszawa-srodmiescie.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1912,47 +2801,61 @@
       "parking_price_pln": 80000,
       "monthly_fee_pln": null,
       "rooms": 4,
-      "bathrooms": null,
+      "bathrooms": 2,
       "second_bathroom_possible": null,
-      "floor": null,
+      "floor": 1,
       "total_floors": null,
-      "year_built": null,
+      "year_built": 2001,
       "elevator": true,
       "parking": true,
-      "balcony": null,
+      "balcony": true,
       "terrace": null,
       "garden": null,
       "market": "wtórny",
-      "condition": null,
-      "metro_m": null,
+      "condition": "do odświeżenia",
+      "metro_m": 600,
       "tram_m": null,
       "train_m": null,
-      "nearest_station": null,
+      "nearest_station": "Metro Kabaty",
       "school_m": null,
       "kindergarten_m": null,
       "park_m": null,
-      "status": "inactive",
-      "source": "Morizon",
-      "url": "https://www.morizon.pl/oferta/sprzedaz-mieszkanie-warszawa-ursynow-przy-bazantarni-113m2-mzn2048450057",
+      "status": "active",
+      "source": "Gratka",
+      "url": "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/50024187",
       "additional_urls": [
         "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/49842571",
-        "https://www.oferty.net/mieszkanie-na-sprzedaz-przy-baantarni-warszawa-ursynow-113m2-4-pokoje-1899000-pln-ba%2C1543409552"
+        "https://www.oferty.net/mieszkanie-na-sprzedaz-przy-baantarni-warszawa-ursynow-113m2-4-pokoje-1899000-pln-ba%2C1543409552",
+        "https://www.morizon.pl/oferta/sprzedaz-mieszkanie-warszawa-ursynow-przy-bazantarni-113m2-mzn2048450057",
+        "https://www.otodom.pl/pl/oferta/powrot-do-sprzedazy-winda-2-garaze-aleja-kasztanowa-ID4EnVV",
+        "https://www.otodom.pl/pl/oferta/winda-miejsce-dla-2-aut-aleja-kasztanowa-ID4EbLl"
       ],
-      "image_url": null,
+      "image_url": "https://thumbs.cdngr.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvN2IvMTkvNTAwMjQxODdfMTY5Njk1MzM3M19taWVzemthbmllLXdhcnN6YXdhLWthYmF0eS11bC1wcnp5LWJhemFudGFybmkuanBn/3x2_l:fill_and_crop/mieszkanie-na-sprzedaz-113-m.jpg",
       "floorplan_url": null,
-      "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-12-13",
       "price_history": [
+        {
+          "date": "2026-11-28",
+          "price_pln": 1899000
+        },
         {
           "date": "2026-12-10",
           "price_pln": 1899000
         }
       ],
-      "advantages": [],
-      "risks": [
-        "Karty N+477056 za 1,899 mln są nieaktualne. Starsza karta za 1,949 mln może dotyczyć tego samego lokalu; nie połączono bez potwierdzenia."
+      "advantages": [
+        "Trzy sypialnie na jednym poziomie, wanna i prysznic w dwóch łazienkach, osobna pralnia",
+        "Las Kabacki blisko; metro ok. 600 m według ogłoszenia, niezweryfikowana trasa"
       ],
-      "comment": "Karty N+477056 za 1,899 mln są nieaktualne. Starsza karta za 1,949 mln może dotyczyć tego samego lokalu; nie połączono bez potwierdzenia."
+      "risks": [
+        "1 979 000 zł z podwójnym garażem, tylko 21 000 zł na zakup i odświeżenie do limitu. Sprawdzić obowiązkowość garażu i koszt prac.",
+        "Spółdzielcze własnościowe z KW; stare i nowe ogłoszenie podają różną liczbę pięter."
+      ],
+      "comment": "Oferta wróciła 12 grudnia (N+868675 zamiast N+477056); cena bez zmian. Piwnica w cenie, podwójny garaż +80 000 zł. Nie połączono starszej karty za 1,949 mln bez potwierdzenia.",
+      "aliases": [
+        "EXT-f708d7e5be"
+      ]
     },
     {
       "id": "DOM-0021",
@@ -1998,7 +2901,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-11",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-11",
@@ -2054,7 +2957,7 @@
       "image_url": null,
       "floorplan_url": "https://novaradiowa.pl/files/B06.pdf",
       "first_seen": "2026-12-11",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-11",
@@ -2112,7 +3015,7 @@
       "image_url": null,
       "floorplan_url": "https://novaradiowa.pl/files/B01.pdf",
       "first_seen": "2026-12-11",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-11",
@@ -2611,59 +3514,6 @@
       "advantages": [],
       "risks": [],
       "comment": "Dwa ogłoszenia tej samej agencji, 91 m² i piąte piętro. Możliwa powtórka. Potwierdź numer lokalu i cenę. Rynek według pola na portalu. Potwierdź sprzedawcę, standard i koszty wykończenia."
-    },
-    {
-      "id": "EXT-f708d7e5be",
-      "title": "Winda • Miejsce dla 2 aut • Aleja Kasztanowa",
-      "district": "Ursynów",
-      "neighborhood": "Kabaty",
-      "street": "Przy Bażantarni",
-      "building_number": null,
-      "address": "Przy Bażantarni, Warszawa",
-      "latitude": null,
-      "longitude": null,
-      "area_m2": 113.0,
-      "price_pln": 1899000,
-      "price_per_m2": 16805.31,
-      "parking_price_pln": null,
-      "monthly_fee_pln": null,
-      "rooms": 4,
-      "bathrooms": null,
-      "second_bathroom_possible": null,
-      "floor": null,
-      "total_floors": null,
-      "year_built": null,
-      "elevator": null,
-      "parking": null,
-      "balcony": null,
-      "terrace": null,
-      "garden": null,
-      "market": null,
-      "condition": null,
-      "metro_m": null,
-      "tram_m": null,
-      "train_m": null,
-      "nearest_station": null,
-      "school_m": null,
-      "kindergarten_m": null,
-      "park_m": null,
-      "status": "unverified",
-      "source": "Otodom",
-      "url": "https://www.otodom.pl/pl/oferta/winda-miejsce-dla-2-aut-aleja-kasztanowa-ID4EbLl",
-      "additional_urls": [],
-      "image_url": null,
-      "floorplan_url": null,
-      "first_seen": "2026-11-28",
-      "last_verified": null,
-      "price_history": [
-        {
-          "date": "2026-11-28",
-          "price_pln": 1899000
-        }
-      ],
-      "advantages": [],
-      "risks": [],
-      "comment": "Nie potwierdzono aktywności. Możliwe powiązanie z DOM-0020. Nie przywrócono starej oferty."
     },
     {
       "id": "EXT-e9f683967f",
@@ -3516,6 +4366,806 @@
       "advantages": [],
       "risks": [],
       "comment": "Dwa ogłoszenia tej samej agencji, 91 m² i piąte piętro. Możliwa powtórka. Potwierdź numer lokalu i cenę. Rynek według pola na portalu. Potwierdź sprzedawcę, standard i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0024",
+      "title": "Nova Radiowa A37",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.47,
+      "price_pln": 1732158,
+      "price_per_m2": 18531.7,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 1,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A37.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1732158
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A37 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0025",
+      "title": "Nova Radiowa A39",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1781452,
+      "price_per_m2": 18531.7,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 1,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A39.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1781452
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A39 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0026",
+      "title": "Nova Radiowa A41",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1749011,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 2,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A41.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1749011
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A41 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0027",
+      "title": "Nova Radiowa A43",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1797631,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 2,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A43.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1797631
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A43 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0028",
+      "title": "Nova Radiowa A47",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1797631,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 3,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A47.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1797631
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A47 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0029",
+      "title": "Nova Radiowa A49",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1749011,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 4,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A49.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1749011
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A49 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0030",
+      "title": "Nova Radiowa A51",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1797631,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 4,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A51.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1797631
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A51 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0031",
+      "title": "Nova Radiowa A53",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1749011,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 5,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A53.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1749011
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A53 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0032",
+      "title": "Nova Radiowa A55",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.81,
+      "price_pln": 1759510,
+      "price_per_m2": 18756.1,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 5,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A55.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1759510
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A55 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0033",
+      "title": "Nova Radiowa A60",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1761254,
+      "price_per_m2": 18830.9,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 7,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A60.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1761254
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A60 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0034",
+      "title": "Nova Radiowa B03",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 95.21,
+      "price_pln": 1789329,
+      "price_per_m2": 18793.5,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 0,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": true,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/B03.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1789329
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal B03 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0035",
+      "title": "Nova Radiowa B08",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 95.21,
+      "price_pln": 1785768,
+      "price_per_m2": 18756.1,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 1,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": true,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/B08.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1785768
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal B08 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0036",
+      "title": "Nova Radiowa B13",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 95.21,
+      "price_pln": 1785768,
+      "price_per_m2": 18756.1,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 2,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": true,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/B13.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1785768
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal B13 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "EXT-455b90ee96",
+      "title": "5 pokoi na Ursynowie!",
+      "district": "Ursynów",
+      "neighborhood": "Ursynów Północny",
+      "street": "Związku Walki Młodych",
+      "building_number": null,
+      "address": "Związku Walki Młodych, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 104.5,
+      "price_pln": 1306250,
+      "price_per_m2": 12500,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 5,
+      "bathrooms": null,
+      "second_bathroom_possible": null,
+      "floor": 8,
+      "total_floors": 8,
+      "year_built": 1982,
+      "elevator": true,
+      "parking": null,
+      "balcony": true,
+      "terrace": null,
+      "garden": null,
+      "market": "wtórny",
+      "condition": "do remontu",
+      "metro_m": null,
+      "tram_m": null,
+      "train_m": null,
+      "nearest_station": null,
+      "school_m": null,
+      "kindergarten_m": null,
+      "park_m": null,
+      "status": "active",
+      "source": "Otodom",
+      "url": "https://www.otodom.pl/pl/oferta/5-pokoi-na-ursynowie-ID4EkRy",
+      "additional_urls": [
+        "https://www.otodom.pl/pl/oferta/5-pokoi-na-ursynowie-ID4Eo9e"
+      ],
+      "image_url": null,
+      "floorplan_url": null,
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1306250
+        }
+      ],
+      "advantages": [
+        "Pięć pokoi i osobna kuchnia"
+      ],
+      "risks": [
+        "Remont, status gruntu i możliwość drugiego prysznica wymagają weryfikacji."
+      ],
+      "comment": "Royalton nr 147665. Użyto dostępnej karty o zgodnym tytule, cenie, metrażu i biurze. Drugiego adresu ogłoszenia nie potwierdzono. Czynsz 0 w ogłoszeniu traktujemy jako brak danych. Lokal wymaga remontu."
     }
   ],
   "analyses": [
@@ -5658,9 +7308,1425 @@
           "ryzyka": null
         }
       }
+    },
+    {
+      "id": "DOM-0020",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1899000,
+      "comment": "Trzy sypialnie, pralnia, wanna i prysznic. Według sprzedającego do metra Kabaty jest ok. 600 m. Z podwójnym garażem wychodzi 1 979 000 zł. Zostaje 21 tys. zł na transakcję i odświeżenie. Zacznij od potwierdzenia kosztów.",
+      "manual_checks": [
+        "Czy zakup obu miejsc za 80 tys. zł jest obowiązkowy?",
+        "Ile wynoszą czynsz i koszty prac przy podłodze i łazienkach?",
+        "Czy można zobaczyć rzut i potwierdzić piętro oraz dojście z wózkiem?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/50024187",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "park w rejonie",
+          "url": "https://zielonamapa.waw.pl/miejsce/park-przy-bazantarni/",
+          "date": "2026-12-13"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        22,
+        16.5,
+        10.0,
+        11.0,
+        5.5,
+        8.0
+      ],
+      "score": 73,
+      "coverage": 70,
+      "score_range": [
+        58.0,
+        88.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 4,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 2
+        },
+        "Okolica": {
+          "usługi": 6,
+          "zieleń": 6,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": 4,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 1,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 7,
+          "Centralna": null,
+          "dojście": 2
+        },
+        "Dzieci": {
+          "szkoła": null,
+          "opieka": null,
+          "droga": null,
+          "zajęcia": 1
+        },
+        "Budynek": {
+          "stan": 2,
+          "winda": 2,
+          "parking": 2,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0024",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1732158,
+      "comment": "A37 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 221 342 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A37 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A37",
+          "url": "https://novaradiowa.pl/files/A37.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0025",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1781452,
+      "comment": "A39 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 172 048 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A39 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A39",
+          "url": "https://novaradiowa.pl/files/A39.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0026",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1749011,
+      "comment": "A41 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 204 489 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A41 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A41",
+          "url": "https://novaradiowa.pl/files/A41.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0027",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1797631,
+      "comment": "A43 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 155 869 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A43 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A43",
+          "url": "https://novaradiowa.pl/files/A43.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0028",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1797631,
+      "comment": "A47 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 155 869 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A47 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A47",
+          "url": "https://novaradiowa.pl/files/A47.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0029",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1749011,
+      "comment": "A49 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 204 489 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A49 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A49",
+          "url": "https://novaradiowa.pl/files/A49.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0030",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1797631,
+      "comment": "A51 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 155 869 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A51 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A51",
+          "url": "https://novaradiowa.pl/files/A51.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0031",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1749011,
+      "comment": "A53 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 204 489 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A53 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A53",
+          "url": "https://novaradiowa.pl/files/A53.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0032",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1759510,
+      "comment": "A55 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 193 990 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A55 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A55",
+          "url": "https://novaradiowa.pl/files/A55.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0033",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1761254,
+      "comment": "A60 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 192 246 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A60 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A60",
+          "url": "https://novaradiowa.pl/files/A60.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0034",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1789329,
+      "comment": "B03 · Trzy pokoje od 11,63 do 14 m², salon z aneksem 26,07 m² i osobne WC. Ogródek 55,98 m² to atut dla psa. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 164 171 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do B03 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu B03",
+          "url": "https://novaradiowa.pl/files/B03.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18.0,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 60,
+      "score_range": [
+        47.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": null,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0035",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1785768,
+      "comment": "B08 · Trzy pokoje od 11,63 do 14 m², salon z aneksem 26,07 m² i osobne WC. Warto sprawdzić prywatność balkonu. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 167 732 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do B08 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu B08",
+          "url": "https://novaradiowa.pl/files/B08.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18.0,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 60,
+      "score_range": [
+        47.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": null,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0036",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1785768,
+      "comment": "B13 · Trzy pokoje od 11,63 do 14 m², salon z aneksem 26,07 m² i osobne WC. Warto sprawdzić prywatność balkonu. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 167 732 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do B13 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu B13",
+          "url": "https://novaradiowa.pl/files/B13.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18.0,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 60,
+      "score_range": [
+        47.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": null,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "EXT-455b90ee96",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1306250,
+      "comment": "Pięć pokoi za 12 500 zł/m² daje zapas na remont. Najpierw potwierdź drugi prysznic, parking i stan prawny. Brakuje numeru budynku do sprawdzenia dojść.",
+      "manual_checks": [
+        "Czy rzut z pionami pozwala zrobić drugą łazienkę?",
+        "Jaki jest dokładny adres i czy jest dostępne miejsce parkingowe?",
+        "Czy stan gruntu i dokumenty lokalu pozwalają na zakup z kredytem?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://www.otodom.pl/pl/oferta/5-pokoi-na-ursynowie-ID4EkRy",
+          "date": "2026-12-13"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        17.5,
+        10.0,
+        9.0,
+        7.5,
+        5.0,
+        6.0
+      ],
+      "score": 55,
+      "coverage": 18,
+      "score_range": [
+        14.0,
+        96.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 3,
+          "pokoje": 5,
+          "ustawność": null,
+          "łazienki": null,
+          "schowki": null,
+          "praca": 2,
+          "balkon": 2,
+          "elastyczność": null
+        },
+        "Okolica": {
+          "usługi": null,
+          "zieleń": null,
+          "popołudnia": null,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": null,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": null,
+          "opieka": null,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
     }
   ],
-  "gmail_checked_at": "2026-12-12T21:51:23Z"
+  "gmail_checked_at": "2026-12-13T07:43:00Z",
+  "user_comments": {}
 }</script>
     <script id="assets" type="application/json">
       {
@@ -5854,7 +8920,7 @@
         stale = (o) => opinion(o) && +opinion(o).price_pln !== +o.price_pln;
       const score = (o) => (stale(o) ? null : opinion(o)?.score);
       const address = (o) =>
-        o.id === "DOM-0022" || o.id === "DOM-0023"
+        /^Nova Radiowa [AB][0-9]+/.test(o.title || "")
           ? o.title
           : o.street
             ? [
@@ -5930,6 +8996,15 @@
           ) +
           "</div>"
         );
+      }
+      function commentsFor(o) {
+        const notes=db.user_comments?.[o.id];
+        return Array.isArray(notes)?notes.filter(n=>typeof n?.text==="string"):[];
+      }
+      function familyNotes(o) {
+        const notes=commentsFor(o);
+        if(!notes.length)return "";
+        return '<h3>Komentarze domowników</h3>'+notes.map(n=>'<div style="background:#edf5ff;border-radius:10px;padding:12px;margin:6px 0;overflow-wrap:anywhere"><b>'+esc(n.author||"Ja")+'</b> · '+esc(date(n.created_at))+'<div style="white-space:pre-wrap;margin-top:6px">'+esc(n.text)+'</div></div>').join("");
       }
       function badge(o) {
         const s = score(o);
@@ -6133,6 +9208,7 @@
               photo(o) +
               '<div><button class="flat">' +
               esc(address(o)) +
+              (commentsFor(o).length?" · 💬 "+commentsFor(o).length:"") +
               "</button><small>" +
               esc(o.district) +
               " · " +
@@ -6259,6 +9335,7 @@
               esc(address(o)) +
               '">' +
               esc(address(o)) +
+              (commentsFor(o).length?" · 💬 "+commentsFor(o).length:"") +
               "</button><small>" +
               esc(o.id) +
               " · " +
@@ -6359,7 +9436,7 @@
           "</span><span>Rynek · <b>" +
           marketText(o) +
           "</b></span></div>" +
-          metrics(a,o) +
+          familyNotes(o) + metrics(a,o) +
           '<p class="opinion">' +
           esc(a.comment) +
           '</p><div class="flex wrap">' +
@@ -6492,6 +9569,7 @@
                 .join("")
             : "") +
           "</div>" +
+          familyNotes(o) +
           (a
             ? "<h3>" +
               (stale(o)
@@ -6561,6 +9639,7 @@
       $("nav").onclick = (e) => {
         const btn = e.target.closest("button");
         if (btn) {
+          if(location.hash){history.pushState(null,'',location.href.split('#')[0]);showSection()}
           view = +btn.dataset.view;
           reset();
           window.scrollTo(0, 0);
@@ -6614,6 +9693,7 @@
         try {
           const d = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
           if (!d.analyses) d.analyses = db.analyses;
+          if (!d.user_comments) d.user_comments=db.user_comments || {};
           validate(d);
           if (
             Date.parse(d.updated_at) < Date.parse(db.updated_at) &&
@@ -6654,7 +9734,23 @@
         document.body.classList.remove("drag");
         load(e.dataTransfer.files[0]);
       };
+      function showSection(){
+        const hash=location.hash.slice(1);
+        const section=hash==="wizja"?"wizja":/^dokumentacja(-s[1-8])?$/.test(hash)?"dokumentacja":"";
+        $("listings").hidden=!!section;
+        document.body.classList.toggle("reading",!!section);
+        for(const name of ["wizja","dokumentacja"]){
+          $(name).hidden=section!==name;
+          const link=document.querySelector('a.project[href="#'+name+'"]');
+          if(name===section)link.setAttribute("aria-current","page");
+          else link.removeAttribute("aria-current");
+        }
+        document.title="Dom 2027 · "+(section==="wizja"?"Wizja":section?"Dokumentacja":"Warszawa");
+        if(section && hash!==section)$(hash).scrollIntoView();else window.scrollTo(0,0);
+      }
+      window.addEventListener("hashchange",showSection);
       start();
+      showSection();
     </script>
   </body>
 </html>

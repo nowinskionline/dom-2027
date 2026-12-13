@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-12T21:59:39+00:00",
+  "updated_at": "2026-12-13T07:46:51+00:00",
   "offers": [
     {
       "id": "DOM-0001",
@@ -51,7 +51,7 @@
       "image_url": "https://img1.staticmorizon.com.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvZGMvNTQvNDk4MjM3NjVfMTY3NjkxMjczMV9taWVzemthbmllLXdhcnN6YXdhLWJlbW93by11bC1rc2llY2lhLWJvbGVzbGF3YS5qcGc=/3x2_xs:fill_and_crop/mieszkanie-na-sprzedaz-121-m.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-09",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-09",
@@ -113,7 +113,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -168,7 +168,7 @@
       "image_url": null,
       "floorplan_url": "https://develia.pl/wp-content/uploads/2026/03/B20.L1.pdf",
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -223,7 +223,7 @@
       "image_url": "https://img2.domy.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEveW91cnBvaW50LzAveW91cnBvaW50X21zXzEyMzMxJTI1MkYxOTk4JTI1MkZPTVNfMS5qcGcjdj0xXzQyMDYwNjg4NjM=/490/360/2/thumbnail.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -278,7 +278,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -335,7 +335,7 @@
       "image_url": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6IjJueGJkMTU2b2Nxbi1FQ09TWVNURU0iLCJ3IjpbeyJmbiI6ImVudmZxcWUxYXk0azEtQVBMIiwicyI6IjE2IiwiYSI6IjAiLCJwIjoiMTAsLTEwIn1dfQ.rGZRWo2XpJ4kAVKfPzK8q-HuipO0HsK90eSCIPoCG6M/image;s=2048x1536;q=80",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -393,7 +393,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/16/d9/a7/a7d966079d0bc4bb801b41713683fa538be953fd/sprzedam-mieszkanie-warszawa-srodmiescie.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -452,7 +452,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/15/88/6f/6f88ef6469c9e26a733cd51900862f1aa4c83825/sprzedam-mieszkanie-warszawa-bielany.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -477,7 +477,7 @@
       "longitude": null,
       "area_m2": 98.98,
       "price_pln": 1999000,
-      "price_per_m2": 20196,
+      "price_per_m2": 20196.0,
       "parking_price_pln": 64000,
       "monthly_fee_pln": null,
       "rooms": 4,
@@ -511,7 +511,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -585,23 +585,23 @@
       "id": "DOM-0011",
       "title": "Mokotów, Domaniewska",
       "district": "Mokotów",
-      "neighborhood": null,
+      "neighborhood": "Służew",
       "street": "Domaniewska",
-      "building_number": null,
-      "address": "Domaniewska, Warszawa",
+      "building_number": "41A",
+      "address": "Domaniewska 41A, Warszawa",
       "latitude": null,
       "longitude": null,
       "area_m2": 92.43,
-      "price_pln": 1899000,
-      "price_per_m2": 20545.28,
+      "price_pln": 1799000,
+      "price_per_m2": 19463.38,
       "parking_price_pln": null,
-      "monthly_fee_pln": 1400,
+      "monthly_fee_pln": 1749,
       "rooms": 4,
       "bathrooms": 2,
       "second_bathroom_possible": null,
       "floor": 4,
       "total_floors": 9,
-      "year_built": null,
+      "year_built": 2025,
       "elevator": true,
       "parking": true,
       "balcony": true,
@@ -625,18 +625,23 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
           "price_pln": 1899000
+        },
+        {
+          "date": "2026-12-13",
+          "price_pln": 1799000
         }
       ],
       "advantages": [],
       "risks": [
-        "Potwierdzić drugi prysznic na rzucie i negocjować cenę co najmniej o koszty zakupu i prac minus 1 tys. zł."
+        "Druga łazienka 2,84 m²: brak potwierdzenia prysznica na rzucie.",
+        "Garaż z komórką kosztują łącznie 100 000 zł; osobna cena garażu niepodana."
       ],
-      "comment": "Dwa źródła tej samej oferty. Garaż i komórka łącznie 100 000 zł. Odległości deklarowane w ogłoszeniu."
+      "comment": "Obniżka o 100 000 zł (5,3%) na tej samej karcie; aktualnie 1 799 000 zł + 100 000 zł za garaż i komórkę = 1 899 000 zł przed kosztami i ewentualnymi pracami. Drugi prysznic do potwierdzenia."
     },
     {
       "id": "DOM-0012",
@@ -673,17 +678,18 @@
       "school_m": null,
       "kindergarten_m": null,
       "park_m": null,
-      "status": "unverified",
+      "status": "inactive",
       "source": "Kuźnia Nieruchomości",
       "url": "https://www.kuznianieruchomosci.pl/oferta/2_2029729483-2-1/warszawa-boleslawa-limanowskiego-widok-na-dwie-strony-swiata-przestronne-wnetrza",
       "additional_urls": [
         "https://okeask.com/nieruchomosci/35361-widok-na-dwie-strony-swiata-przestronne-wnetrza",
-        "https://www.joyproperties.pl/oferta/widok-na-dwie-strony-swiata-przestronne-wnetrza/85756"
+        "https://www.joyproperties.pl/oferta/widok-na-dwie-strony-swiata-przestronne-wnetrza/85756",
+        "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-mokotow-boleslawa-limanowskiego/ob/44004295"
       ],
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -692,9 +698,10 @@
       ],
       "advantages": [],
       "risks": [
-        "Potwierdzić windę i drugą pełną łazienkę. Do zwykłego limitu minimum 75 tys. zł obniżki plus koszty."
+        "Potwierdzić windę i drugą pełną łazienkę. Do zwykłego limitu minimum 75 tys. zł obniżki plus koszty.",
+        "Weryfikacja 13.12: Okeask potwierdza usunięcie ze swojej oferty, Gratka i Domiporta oznaczają ogłoszenia jako nieaktualne; Kuźnia 404."
       ],
-      "comment": "Cel negocjacyjny. 4 pokoje, 2 łazienki w opisie Potwierdzić windę i drugą pełną łazienkę. Do zwykłego limitu minimum 75 tys. zł obniżki plus koszty."
+      "comment": "Ogłoszenie zostało usunięte. Nie potwierdzono sprzedaży."
     },
     {
       "id": "DOM-0013",
@@ -740,7 +747,7 @@
       "image_url": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6Ims5enQ3cHczZDF6cjEtRUNPU1lTVEVNIiwidyI6W3siZm4iOiJlbnZmcXFlMWF5NGsxLUFQTCIsInMiOiIxNiIsImEiOiIwIiwicCI6IjEwLC0xMCJ9XX0.YUDBQV7Pf78VsAipPnpvebBFfArCRsHSLA8Il-exhlI/image;s=2048x1536;q=80",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -795,7 +802,7 @@
       "image_url": "https://thumbs.cdngr.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvYTkvNWEvNDkzNzc5MTdfMTY1OTM2NjEyOV9taWVzemthbmllLXdhcnN6YXdhLXdsb2NoeS11bC1wcnplcndhbmEuanBn/3x2_xs:fill_and_crop/mieszkanie-na-sprzedaz-110-m.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -850,7 +857,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/11/a5/83/83a5a2a889e6eda250196b57bb50e29a3fbf5fcf/sprzedam-mieszkanie-warszawa-ochota.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -905,7 +912,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -960,7 +967,7 @@
       "image_url": "https://galeria.domiporta.pl/pictures/big/14/22/05/0522d8f7c53d32b4c20d2c3a2306719df51e1485/sprzedam-mieszkanie-warszawa-srodmiescie.jpg",
       "floorplan_url": null,
       "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-10",
@@ -1104,47 +1111,61 @@
       "parking_price_pln": 80000,
       "monthly_fee_pln": null,
       "rooms": 4,
-      "bathrooms": null,
+      "bathrooms": 2,
       "second_bathroom_possible": null,
-      "floor": null,
+      "floor": 1,
       "total_floors": null,
-      "year_built": null,
+      "year_built": 2001,
       "elevator": true,
       "parking": true,
-      "balcony": null,
+      "balcony": true,
       "terrace": null,
       "garden": null,
       "market": "wtórny",
-      "condition": null,
-      "metro_m": null,
+      "condition": "do odświeżenia",
+      "metro_m": 600,
       "tram_m": null,
       "train_m": null,
-      "nearest_station": null,
+      "nearest_station": "Metro Kabaty",
       "school_m": null,
       "kindergarten_m": null,
       "park_m": null,
-      "status": "inactive",
-      "source": "Morizon",
-      "url": "https://www.morizon.pl/oferta/sprzedaz-mieszkanie-warszawa-ursynow-przy-bazantarni-113m2-mzn2048450057",
+      "status": "active",
+      "source": "Gratka",
+      "url": "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/50024187",
       "additional_urls": [
         "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/49842571",
-        "https://www.oferty.net/mieszkanie-na-sprzedaz-przy-baantarni-warszawa-ursynow-113m2-4-pokoje-1899000-pln-ba%2C1543409552"
+        "https://www.oferty.net/mieszkanie-na-sprzedaz-przy-baantarni-warszawa-ursynow-113m2-4-pokoje-1899000-pln-ba%2C1543409552",
+        "https://www.morizon.pl/oferta/sprzedaz-mieszkanie-warszawa-ursynow-przy-bazantarni-113m2-mzn2048450057",
+        "https://www.otodom.pl/pl/oferta/powrot-do-sprzedazy-winda-2-garaze-aleja-kasztanowa-ID4EnVV",
+        "https://www.otodom.pl/pl/oferta/winda-miejsce-dla-2-aut-aleja-kasztanowa-ID4EbLl"
       ],
-      "image_url": null,
+      "image_url": "https://thumbs.cdngr.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvN2IvMTkvNTAwMjQxODdfMTY5Njk1MzM3M19taWVzemthbmllLXdhcnN6YXdhLWthYmF0eS11bC1wcnp5LWJhemFudGFybmkuanBn/3x2_l:fill_and_crop/mieszkanie-na-sprzedaz-113-m.jpg",
       "floorplan_url": null,
-      "first_seen": "2026-12-10",
-      "last_verified": "2026-12-12",
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-12-13",
       "price_history": [
+        {
+          "date": "2026-11-28",
+          "price_pln": 1899000
+        },
         {
           "date": "2026-12-10",
           "price_pln": 1899000
         }
       ],
-      "advantages": [],
-      "risks": [
-        "Karty N+477056 za 1,899 mln są nieaktualne. Starsza karta za 1,949 mln może dotyczyć tego samego lokalu; nie połączono bez potwierdzenia."
+      "advantages": [
+        "Trzy sypialnie na jednym poziomie, wanna i prysznic w dwóch łazienkach, osobna pralnia",
+        "Las Kabacki blisko; metro ok. 600 m według ogłoszenia, niezweryfikowana trasa"
       ],
-      "comment": "Karty N+477056 za 1,899 mln są nieaktualne. Starsza karta za 1,949 mln może dotyczyć tego samego lokalu; nie połączono bez potwierdzenia."
+      "risks": [
+        "1 979 000 zł z podwójnym garażem, tylko 21 000 zł na zakup i odświeżenie do limitu. Sprawdzić obowiązkowość garażu i koszt prac.",
+        "Spółdzielcze własnościowe z KW; stare i nowe ogłoszenie podają różną liczbę pięter."
+      ],
+      "comment": "Oferta wróciła 12 grudnia (N+868675 zamiast N+477056); cena bez zmian. Piwnica w cenie, podwójny garaż +80 000 zł. Nie połączono starszej karty za 1,949 mln bez potwierdzenia.",
+      "aliases": [
+        "EXT-f708d7e5be"
+      ]
     },
     {
       "id": "DOM-0021",
@@ -1190,7 +1211,7 @@
       "image_url": null,
       "floorplan_url": null,
       "first_seen": "2026-12-11",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-11",
@@ -1246,7 +1267,7 @@
       "image_url": null,
       "floorplan_url": "https://novaradiowa.pl/files/B06.pdf",
       "first_seen": "2026-12-11",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-11",
@@ -1304,7 +1325,7 @@
       "image_url": null,
       "floorplan_url": "https://novaradiowa.pl/files/B01.pdf",
       "first_seen": "2026-12-11",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "price_history": [
         {
           "date": "2026-12-11",
@@ -1803,59 +1824,6 @@
       "advantages": [],
       "risks": [],
       "comment": "Dwa ogłoszenia tej samej agencji, 91 m² i piąte piętro. Możliwa powtórka. Potwierdź numer lokalu i cenę. Rynek według pola na portalu. Potwierdź sprzedawcę, standard i koszty wykończenia."
-    },
-    {
-      "id": "EXT-f708d7e5be",
-      "title": "Winda • Miejsce dla 2 aut • Aleja Kasztanowa",
-      "district": "Ursynów",
-      "neighborhood": "Kabaty",
-      "street": "Przy Bażantarni",
-      "building_number": null,
-      "address": "Przy Bażantarni, Warszawa",
-      "latitude": null,
-      "longitude": null,
-      "area_m2": 113.0,
-      "price_pln": 1899000,
-      "price_per_m2": 16805.31,
-      "parking_price_pln": null,
-      "monthly_fee_pln": null,
-      "rooms": 4,
-      "bathrooms": null,
-      "second_bathroom_possible": null,
-      "floor": null,
-      "total_floors": null,
-      "year_built": null,
-      "elevator": null,
-      "parking": null,
-      "balcony": null,
-      "terrace": null,
-      "garden": null,
-      "market": null,
-      "condition": null,
-      "metro_m": null,
-      "tram_m": null,
-      "train_m": null,
-      "nearest_station": null,
-      "school_m": null,
-      "kindergarten_m": null,
-      "park_m": null,
-      "status": "unverified",
-      "source": "Otodom",
-      "url": "https://www.otodom.pl/pl/oferta/winda-miejsce-dla-2-aut-aleja-kasztanowa-ID4EbLl",
-      "additional_urls": [],
-      "image_url": null,
-      "floorplan_url": null,
-      "first_seen": "2026-11-28",
-      "last_verified": null,
-      "price_history": [
-        {
-          "date": "2026-11-28",
-          "price_pln": 1899000
-        }
-      ],
-      "advantages": [],
-      "risks": [],
-      "comment": "Nie potwierdzono aktywności. Możliwe powiązanie z DOM-0020. Nie przywrócono starej oferty."
     },
     {
       "id": "EXT-e9f683967f",
@@ -2708,6 +2676,806 @@
       "advantages": [],
       "risks": [],
       "comment": "Dwa ogłoszenia tej samej agencji, 91 m² i piąte piętro. Możliwa powtórka. Potwierdź numer lokalu i cenę. Rynek według pola na portalu. Potwierdź sprzedawcę, standard i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0024",
+      "title": "Nova Radiowa A37",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.47,
+      "price_pln": 1732158,
+      "price_per_m2": 18531.7,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 1,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A37.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1732158
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A37 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0025",
+      "title": "Nova Radiowa A39",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1781452,
+      "price_per_m2": 18531.7,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 1,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A39.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1781452
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A39 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0026",
+      "title": "Nova Radiowa A41",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1749011,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 2,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A41.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1749011
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A41 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0027",
+      "title": "Nova Radiowa A43",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1797631,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 2,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A43.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1797631
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A43 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0028",
+      "title": "Nova Radiowa A47",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1797631,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 3,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A47.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1797631
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A47 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0029",
+      "title": "Nova Radiowa A49",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1749011,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 4,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A49.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1749011
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A49 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0030",
+      "title": "Nova Radiowa A51",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 96.13,
+      "price_pln": 1797631,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 4,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A51.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1797631
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A51 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0031",
+      "title": "Nova Radiowa A53",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1749011,
+      "price_per_m2": 18700.0,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 5,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A53.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1749011
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A53 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0032",
+      "title": "Nova Radiowa A55",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.81,
+      "price_pln": 1759510,
+      "price_per_m2": 18756.1,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 5,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A55.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1759510
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A55 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0033",
+      "title": "Nova Radiowa A60",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 93.53,
+      "price_pln": 1761254,
+      "price_per_m2": 18830.9,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 7,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/A60.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1761254
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal A60 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0034",
+      "title": "Nova Radiowa B03",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 95.21,
+      "price_pln": 1789329,
+      "price_per_m2": 18793.5,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 0,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": null,
+      "terrace": null,
+      "garden": true,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/B03.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1789329
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal B03 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0035",
+      "title": "Nova Radiowa B08",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 95.21,
+      "price_pln": 1785768,
+      "price_per_m2": 18756.1,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 1,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": true,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/B08.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1785768
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal B08 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "DOM-0036",
+      "title": "Nova Radiowa B13",
+      "district": "Bemowo",
+      "neighborhood": "Bemowo-Lotnisko",
+      "street": "Wrocławska róg Radiowej",
+      "building_number": null,
+      "address": "Wrocławska róg Radiowej, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 95.21,
+      "price_pln": 1785768,
+      "price_per_m2": 18756.1,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 4,
+      "bathrooms": 2,
+      "second_bathroom_possible": null,
+      "floor": 2,
+      "total_floors": null,
+      "year_built": null,
+      "elevator": true,
+      "parking": null,
+      "balcony": true,
+      "terrace": null,
+      "garden": false,
+      "market": "pierwotny",
+      "condition": "deweloperski",
+      "metro_m": null,
+      "tram_m": 120,
+      "train_m": null,
+      "nearest_station": "Orlich Gniazd 06",
+      "school_m": 350,
+      "kindergarten_m": 250,
+      "park_m": 650,
+      "status": "active",
+      "source": "SM Wola",
+      "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+      "additional_urls": [],
+      "image_url": null,
+      "floorplan_url": "https://novaradiowa.pl/files/B13.pdf",
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1785768
+        }
+      ],
+      "advantages": [
+        "Cztery pokoje na jednym poziomie; dwa pomieszczenia łazienkowe na rzucie"
+      ],
+      "risks": [
+        "Brak potwierdzonej daty wydania kluczy i przydziału miejsca postojowego"
+      ],
+      "comment": "Lokal B13 dostępny według aktualnej tabeli inwestora. Standardowe miejsce reklamowane za 46 500 zł, bez potwierdzenia przydziału. Do potwierdzenia termin kluczy, wyposażenie obu łazienek i koszty wykończenia."
+    },
+    {
+      "id": "EXT-455b90ee96",
+      "title": "5 pokoi na Ursynowie!",
+      "district": "Ursynów",
+      "neighborhood": "Ursynów Północny",
+      "street": "Związku Walki Młodych",
+      "building_number": null,
+      "address": "Związku Walki Młodych, Warszawa",
+      "latitude": null,
+      "longitude": null,
+      "area_m2": 104.5,
+      "price_pln": 1306250,
+      "price_per_m2": 12500,
+      "parking_price_pln": null,
+      "monthly_fee_pln": null,
+      "rooms": 5,
+      "bathrooms": null,
+      "second_bathroom_possible": null,
+      "floor": 8,
+      "total_floors": 8,
+      "year_built": 1982,
+      "elevator": true,
+      "parking": null,
+      "balcony": true,
+      "terrace": null,
+      "garden": null,
+      "market": "wtórny",
+      "condition": "do remontu",
+      "metro_m": null,
+      "tram_m": null,
+      "train_m": null,
+      "nearest_station": null,
+      "school_m": null,
+      "kindergarten_m": null,
+      "park_m": null,
+      "status": "active",
+      "source": "Otodom",
+      "url": "https://www.otodom.pl/pl/oferta/5-pokoi-na-ursynowie-ID4EkRy",
+      "additional_urls": [
+        "https://www.otodom.pl/pl/oferta/5-pokoi-na-ursynowie-ID4Eo9e"
+      ],
+      "image_url": null,
+      "floorplan_url": null,
+      "first_seen": "2026-12-13",
+      "last_verified": "2026-12-13",
+      "price_history": [
+        {
+          "date": "2026-12-13",
+          "price_pln": 1306250
+        }
+      ],
+      "advantages": [
+        "Pięć pokoi i osobna kuchnia"
+      ],
+      "risks": [
+        "Remont, status gruntu i możliwość drugiego prysznica wymagają weryfikacji."
+      ],
+      "comment": "Royalton nr 147665. Użyto dostępnej karty o zgodnym tytule, cenie, metrażu i biurze. Drugiego adresu ogłoszenia nie potwierdzono. Czynsz 0 w ogłoszeniu traktujemy jako brak danych. Lokal wymaga remontu."
     }
   ],
   "analyses": [
@@ -4850,7 +5618,1423 @@
           "ryzyka": null
         }
       }
+    },
+    {
+      "id": "DOM-0020",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1899000,
+      "comment": "Trzy sypialnie, pralnia, wanna i prysznic. Według sprzedającego do metra Kabaty jest ok. 600 m. Z podwójnym garażem wychodzi 1 979 000 zł. Zostaje 21 tys. zł na transakcję i odświeżenie. Zacznij od potwierdzenia kosztów.",
+      "manual_checks": [
+        "Czy zakup obu miejsc za 80 tys. zł jest obowiązkowy?",
+        "Ile wynoszą czynsz i koszty prac przy podłodze i łazienkach?",
+        "Czy można zobaczyć rzut i potwierdzić piętro oraz dojście z wózkiem?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/50024187",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "park w rejonie",
+          "url": "https://zielonamapa.waw.pl/miejsce/park-przy-bazantarni/",
+          "date": "2026-12-13"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        22,
+        16.5,
+        10.0,
+        11.0,
+        5.5,
+        8.0
+      ],
+      "score": 73,
+      "coverage": 70,
+      "score_range": [
+        58.0,
+        88.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 4,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 2
+        },
+        "Okolica": {
+          "usługi": 6,
+          "zieleń": 6,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": 4,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 1,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 7,
+          "Centralna": null,
+          "dojście": 2
+        },
+        "Dzieci": {
+          "szkoła": null,
+          "opieka": null,
+          "droga": null,
+          "zajęcia": 1
+        },
+        "Budynek": {
+          "stan": 2,
+          "winda": 2,
+          "parking": 2,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0024",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1732158,
+      "comment": "A37 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 221 342 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A37 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A37",
+          "url": "https://novaradiowa.pl/files/A37.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0025",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1781452,
+      "comment": "A39 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 172 048 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A39 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A39",
+          "url": "https://novaradiowa.pl/files/A39.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0026",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1749011,
+      "comment": "A41 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 204 489 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A41 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A41",
+          "url": "https://novaradiowa.pl/files/A41.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0027",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1797631,
+      "comment": "A43 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 155 869 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A43 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A43",
+          "url": "https://novaradiowa.pl/files/A43.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0028",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1797631,
+      "comment": "A47 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 155 869 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A47 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A47",
+          "url": "https://novaradiowa.pl/files/A47.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0029",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1749011,
+      "comment": "A49 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 204 489 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A49 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A49",
+          "url": "https://novaradiowa.pl/files/A49.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0030",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1797631,
+      "comment": "A51 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 155 869 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A51 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A51",
+          "url": "https://novaradiowa.pl/files/A51.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        19,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 68,
+      "coverage": 62,
+      "score_range": [
+        49.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0031",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1749011,
+      "comment": "A53 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 204 489 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A53 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A53",
+          "url": "https://novaradiowa.pl/files/A53.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0032",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1759510,
+      "comment": "A55 · Trzy pokoje powyżej 12 m², garderoba i oddzielna pralnia. To wygodny układ do pracy w domu. Sprawdź ustawność najmniejszej łazienki. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 193 990 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A55 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A55",
+          "url": "https://novaradiowa.pl/files/A55.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0033",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1761254,
+      "comment": "A60 · Salon z aneksem 31,38 m², garderoba i osobne WC. Dwa pokoje mają po 10,02 m². Przed decyzją sprawdź ustawienie biurek i szaf. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 192 246 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do A60 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu A60",
+          "url": "https://novaradiowa.pl/files/A60.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 62,
+      "score_range": [
+        48.0,
+        86.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 1,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": 2,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0034",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1789329,
+      "comment": "B03 · Trzy pokoje od 11,63 do 14 m², salon z aneksem 26,07 m² i osobne WC. Ogródek 55,98 m² to atut dla psa. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 164 171 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do B03 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu B03",
+          "url": "https://novaradiowa.pl/files/B03.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18.0,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 60,
+      "score_range": [
+        47.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": null,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0035",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1785768,
+      "comment": "B08 · Trzy pokoje od 11,63 do 14 m², salon z aneksem 26,07 m² i osobne WC. Warto sprawdzić prywatność balkonu. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 167 732 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do B08 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu B08",
+          "url": "https://novaradiowa.pl/files/B08.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18.0,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 60,
+      "score_range": [
+        47.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": null,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "DOM-0036",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1785768,
+      "comment": "B13 · Trzy pokoje od 11,63 do 14 m², salon z aneksem 26,07 m² i osobne WC. Warto sprawdzić prywatność balkonu. Dwie łazienki na rzucie. Po doliczeniu orientacyjnych 46 500 zł za parking do 2 mln zostaje 167 732 zł na wykończenie i transakcję.",
+      "manual_checks": [
+        "Czy do B13 przypisano miejsce za 46 500 zł i czy są inne dopłaty?",
+        "Czy w drugiej łazience będzie możliwy prysznic?",
+        "Jaki jest zakres prac i koszt wykończenia?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://novaradiowa.pl/mieszkania-w-inwestycji-nova-radiowa/",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lokalu B13",
+          "url": "https://novaradiowa.pl/files/B13.pdf",
+          "date": "2026-12-13"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://tabelaofert.pl/oferta/lokal-uzytkowy-warszawa-bemowo-bemowo-lotnisko%2C10392961",
+          "date": "2026-12-12"
+        },
+        {
+          "field": "rzut lub uzupełnienie danych",
+          "url": "https://cleanwhale.pl/budynki/warszawa/inwestycja/nova-radiowa",
+          "date": "2026-12-12"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        18.0,
+        13.5,
+        9.0,
+        12.0,
+        8.5,
+        6.0
+      ],
+      "score": 67,
+      "coverage": 60,
+      "score_range": [
+        47.0,
+        87.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 2,
+          "pokoje": 4,
+          "ustawność": 4,
+          "łazienki": 3,
+          "schowki": null,
+          "praca": 1,
+          "balkon": 2,
+          "elastyczność": 1
+        },
+        "Okolica": {
+          "usługi": 5,
+          "zieleń": 4,
+          "popołudnia": 3,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": 9,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": 4,
+          "opieka": 3,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
+    },
+    {
+      "id": "EXT-455b90ee96",
+      "model_version": "rodzina-2",
+      "mode": "standard_plus",
+      "analyzed_at": "2026-12-13T07:46:51+00:00",
+      "price_pln": 1306250,
+      "comment": "Pięć pokoi za 12 500 zł/m² daje zapas na remont. Najpierw potwierdź drugi prysznic, parking i stan prawny. Brakuje numeru budynku do sprawdzenia dojść.",
+      "manual_checks": [
+        "Czy rzut z pionami pozwala zrobić drugą łazienkę?",
+        "Jaki jest dokładny adres i czy jest dostępne miejsce parkingowe?",
+        "Czy stan gruntu i dokumenty lokalu pozwalają na zakup z kredytem?"
+      ],
+      "sources": [
+        {
+          "field": "oferta",
+          "url": "https://www.otodom.pl/pl/oferta/5-pokoi-na-ursynowie-ID4EkRy",
+          "date": "2026-12-13"
+        }
+      ],
+      "rejected": false,
+      "rank_eligible": true,
+      "preliminary": true,
+      "parts": [
+        17.5,
+        10.0,
+        9.0,
+        7.5,
+        5.0,
+        6.0
+      ],
+      "score": 55,
+      "coverage": 18,
+      "score_range": [
+        14.0,
+        96.0
+      ],
+      "breakdown": {
+        "Układ": {
+          "metraż": 3,
+          "pokoje": 5,
+          "ustawność": null,
+          "łazienki": null,
+          "schowki": null,
+          "praca": 2,
+          "balkon": 2,
+          "elastyczność": null
+        },
+        "Okolica": {
+          "usługi": null,
+          "zieleń": null,
+          "popołudnia": null,
+          "chodniki": null,
+          "hałas": null
+        },
+        "Koszt": {
+          "pakiet": null,
+          "transakcje": null,
+          "czynsz": null,
+          "prace": 0,
+          "płynność": null
+        },
+        "Transport": {
+          "szyny": null,
+          "Centralna": null,
+          "dojście": null
+        },
+        "Dzieci": {
+          "szkoła": null,
+          "opieka": null,
+          "droga": null,
+          "zajęcia": null
+        },
+        "Budynek": {
+          "stan": null,
+          "winda": 2,
+          "parking": null,
+          "ekspozycja": null,
+          "ryzyka": null
+        }
+      }
     }
   ],
-  "gmail_checked_at": "2026-12-12T21:51:23Z"
+  "gmail_checked_at": "2026-12-13T07:43:00Z",
+  "user_comments": {}
 }
