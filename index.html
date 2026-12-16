@@ -863,7 +863,7 @@ aside .bottom,aside>small{display:none}
         ><input type="number" id="unit" placeholder="Maks. zł/m²" />
       </div>
       <div id="content"></div>
-    </div><div class="reader" id="dokumentacja" hidden><h1>Dokumentacja</h1><details><summary style="cursor:pointer;color:#3444c0;font-weight:bold">Cztery rozmowy i komentarze</summary><p>Dot prowadzi wyszukiwanie. W osobnych rozmowach używaj <code>$dom-analizator</code> do ocen, <code>$dom-portal</code> do zmian strony i <code>$dom-komentator</code> do uwag przy ID. Aktualizację <code>$dom-update</code> można zlecić w dowolnej z tych rozmów z dostępem do plików DOM.</p><p>Otwórz lokalny index.html i wybierz razem pięć plików DOM przez „Wczytaj JSON”. Tylko lokalny zestaw zawiera prywatne komentarze. Pozostają w tej sesji. Notatki wpisane na stronie są lokalne.</p></details>
+    </div><div class="reader" id="dokumentacja" hidden><h1>Dokumentacja</h1><details><summary style="cursor:pointer;color:#3444c0;font-weight:bold">Cztery rozmowy i komentarze</summary><p>Dot prowadzi wyszukiwanie. W osobnych rozmowach używaj <code>$dom-analizator</code> do ocen, <code>$dom-portal</code> do zmian strony i <code>$dom-komentator</code> do uwag przy ID. Aktualizację <code>$dom-update</code> można zlecić w dowolnej z tych rozmów z dostępem do plików DOM.</p><p>Otwórz lokalny index.html i wybierz razem pięć plików DOM przez „Wczytaj JSON”. Komentarze zapisane w projekcie widać również na stronie publicznej. Notatki wpisane na stronie są lokalne.</p></details>
 <p>Instrukcja obsługi i architektura projektu • 13 grudnia 2026</p><nav><a href="#dokumentacja-s1">01 · Co zrobić po dodaniu maili</a><a href="#dokumentacja-s2">02 · Cały system</a><a href="#dokumentacja-s3">03 · Źródła i Gmail</a><a href="#dokumentacja-s4">04 · Import i jakość danych</a><a href="#dokumentacja-s5">05 · Analizator rodzina-4</a><a href="#dokumentacja-s6">06 · Kiedy zmienia się ranking</a><a href="#dokumentacja-s7">07 · Pliki, portal i publikacja</a><a href="#dokumentacja-s8">08 · Gdy coś się nie zgadza</a></nav>
 <h2 id="dokumentacja-s1">01 · Co zrobić po dodaniu maili</h2>
 <p><strong>Jeśli alerty są już w dedykowanej skrzynce Gmail DOM, wpisz w ChatGPT jedno polecenie.</strong> Możesz wcześniej otworzyć wiadomości. Import uwzględnia też przeczytane.</p>
@@ -1654,7 +1654,7 @@ aside .bottom,aside>small{display:none}
 </svg></figure>
 
 <p><strong>Portal.</strong> TOP 20 pokazuje do dwudziestu aktywnych, widocznych lokali z aktualną oceną. Pomija odrzucone, rank_eligible=false i ceny ponad 2,2 mln zł. Przy remisie decyduje niższy koszt całości, następnie ID. Wymagane pokrycie to 40%. Z jednej inwestycji mogą wejść trzy lokale, w tym jeden z każdego potwierdzonego identycznego układu. Wykluczenia adresowe obowiązują również na liście i mapie. „Wszystkie mieszkania” pozwalają filtrować m.in. windę i rynek. Mapa służy do przeglądu dzielnic. Brakujące zdjęcie ma oznaczone zastępstwo.</p>
-<p><strong>Publikacja.</strong> Udostępniaj wyłącznie zestaw publiczny z pięcioma plikami JSON. Zawiera oferty, oceny, listy wyboru, dokumentację i wizję. Prywatne komentarze domowników pozostają poza plikiem.</p>
+<p><strong>Publikacja.</strong> Udostępniaj wyłącznie zestaw publiczny z pięcioma plikami JSON. Zawiera oferty, oceny, listy wyboru, dokumentację i wizję. Komentarze domowników są publiczne.</p>
 <h2 id="dokumentacja-s8">08 · Gdy coś się nie zgadza</h2>
 <table>
 <thead>
@@ -2660,14 +2660,12 @@ aside .bottom,aside>small{display:none}
         try {
           const d = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
           if(d.user_comments && !d.offers){
-            if(location.protocol!=="file:") throw Error("Otwórz pobrany index.html lokalnie, aby wczytać prywatne komentarze.");
             if(!db.offers.length)throw Error("Otwórz index.html z ofertami.");
             db={...db,user_comments:d.user_comments};
             start();
-            notice("Wczytano prywatne komentarze do zamknięcia strony");
+            notice("Wczytano komentarze do zamknięcia strony");
             return;
           }
-          if(d.user_comments && location.protocol!=="file:")throw Error("Prywatne dane otwórz lokalnie.");
           for (const key of ["deep_reserve_ids","selection_changes","selected_offer_ids"]) d[key] ??= db[key];
           if (!d.blacklist) d.blacklist = db.blacklist || [];
           if (!d.analyses) d.analyses = db.analyses;
@@ -2742,8 +2740,8 @@ aside .bottom,aside>small{display:none}
         const applied=new Set(a.applied||[]);
         for(const e of j.updates)if(!applied.has(e.rev))rows.set(e.analysis.id,e.analysis);
         if(rows.size!==j.scores.length||j.scores.some(v=>!rows.has(v.id)||rows.get(v.id).score!==v.score||rows.get(v.id).price_pln!==v.price_pln))throw Error("Niespójne oceny");
-        const updated_at=[o,a,j,w].map(v=>v.updated_at).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
-        const d={...o,...w,updated_at,analyses:[...rows.values()],user_comments:location.protocol==='file:'?c.user_comments:{}};
+        const updated_at=[o,a,j,w,c].map(v=>v.updated_at).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
+        const d={...o,...w,updated_at,analyses:[...rows.values()],user_comments:c.user_comments||{}};
         validate(d);
         db=d;
         start();
