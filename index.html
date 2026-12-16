@@ -806,7 +806,7 @@ aside .bottom,aside>small{display:none}
         ><input id="file" multiple type="file" accept=".json,application/json" hidden />
       </header>
       <div id="export-preview" class="export-preview" hidden></div>
-      <p class="muted" id="score-help"><strong>Ocena</strong> · wynik analizatora do 100 pkt. Wyższa ocena oznacza lepsze dopasowanie do naszych kryteriów, m.in. układu, kosztu, okolicy i dojazdu. Kliknij ofertę, żeby zobaczyć składowe i uzasadnienie.</p>
+      <p class="muted" id="score-help">Rodzina 5.0 · Układ 32 · Dzieci 32 · Lokalizacja 21 · Wartość 10 · Budynek 5. Bez oceny oznacza brak pełnej weryfikacji. Po ocenionych ofertach pokazujemy kolejkę weryfikacji.</p>
       <nav id="status-filters" aria-label="Status oferty" hidden></nav>
       <div class="filters" id="filters">
         <div class="search" id="find">
@@ -1653,7 +1653,7 @@ aside .bottom,aside>small{display:none}
 </g>
 </svg></figure>
 
-<p><strong>Portal.</strong> TOP 20 pokazuje do dwudziestu aktywnych, widocznych lokali z aktualną oceną. Pomija odrzucone, rank_eligible=false i ceny ponad 2,2 mln zł. Przy remisie decyduje niższy koszt całości, następnie ID. Wymagane pokrycie to 40%. Z jednej inwestycji mogą wejść trzy lokale, w tym jeden z każdego potwierdzonego identycznego układu. Wykluczenia adresowe obowiązują również na liście i mapie. „Wszystkie mieszkania” pozwalają filtrować m.in. windę i rynek. Mapa służy do przeglądu dzielnic. Brakujące zdjęcie ma oznaczone zastępstwo.</p>
+<details><summary>Rodzina 5.0 · obowiązujące zasady analizatora</summary><p>Rodzina 5.0 • 16.12.2026</p><p>Obowiązuje analizator zamiast wcześniejszej punktacji. Źródło zasad w DOM-oferty.json, pole analyzer_rules. Połącz archiwum z updates po ID. Zachowuj historię. Nie publikuj.</p><p>Selekcja podstawowa obejmuje adres, dostępność, URL, cenę, metraż, pokoje, piętro, windę, parking, łazienki, rynek i stan. Przy brakach null. Fakty dodatkowe zachowaj bez obowiązku uzupełniania. Wybierz 29 z 113 aktywnych na start według poprzedniej oceny, po wykluczeniach. Potem aktualizuj kolejkę dla górnego kwartylu aktywnych, uwzględniając nowe obiecujące oferty. Kolejka nie jest rankingiem.</p><p>Punktuj tylko fakty ze źródłem i datą. Maksima według kolejności poniżej. Skala jakości 0, 25, 50, 75 lub 100% za udokumentowane dopasowanie od złego do pełnego, chyba że podano progi. Brak danych nie dostaje punktów neutralnych. coverage to suma wag rozstrzygniętych kryteriów. Poniżej 85 lub przy krytycznych lukach score=null, rank_eligible=false. W przeciwnym razie score to suma punktów za potwierdzone cechy, bez przeskalowania. Zachowaj części i źródła.</p><p>Układ 32. Salon z kuchnią 7 (poniżej 30 m² poza TOP, od 30/32/35 odpowiednio 4/6/7, nie doliczaj holu), trzy sypialnie 7 (dzieci min. 9 m² każda), prywatność 5, efektywność 4 (90/95/100/105+ m² daje pułap 60/80/95/100%), łazienka z osobnym WC lub dwie łazienki 3, przechowywanie 3, przestrzeń zewnętrzna 2, gabinet 1.</p><p>Dzieci 32. Bezpieczne podwórko 6, infrastruktura i kontakt z dziećmi 5, szkoła i droga 5 (dobra do 600 m bezpiecznie), życie po 16 w 500 m w tym piekarnia, kawiarnia i ryneczek 5, spacery i pies 4, samodzielność 3, przedszkole i żłobek 2, zima i deszcz 2. Równo uwzględnij etapy 0–4, 4–8, 8–15 lat. Nie zakładaj obecności rówieśników.</p><p>Lokalizacja 21. Dojście pieszo do użytecznego przystanku każdego rodzaju do 250/500/700/900 m lub dalej daje 5/4/3/1/0. Czas do Centralnego 6 (cel do 25 min), częstotliwość i niezawodność 4, dostęp do miasta 2, hałas i bariery 4. Bez kar za nazwę dzielnicy. Linia prosta nie jest trasą.</p><p>Wartość 10. Porównaj z 3–5 dostępnymi alternatywami 5, lokalnym rynkiem 2, gotowość i koszt wprowadzenia 3 (umiarkowana preferencja wtórnego, bez +50). Dla DOM-0135 próg zainteresowania 1550000 zł. Budynek 5 za dostęp z wózkiem i komfort techniczny.</p><p>TOP wymaga aktualnej ceny, aktywności, braku wykluczeń, windy lub parteru, garażu, właściwych sanitariatów i pokoi, potwierdzenia strefy dziennej, dzieci, komunikacji i kosztu całkowitego. Ustaw verified_core=true dopiero po sprawdzeniu. Pole answers zawiera trzy uzasadnienia po kolei. Jak się tu żyje rodzinie? Jak wygląda wtorek po 16? Co uzasadnia cenę wobec alternatyw? Maks. 3 pytania rozstrzygające. Nie wymagaj czynszu, rocznika, linku do rzutu przy pełnym opisie, osobnych odległości do wszystkich rodzajów transportu, osobnych pól tarasu i ogródka. Nie licz ich braków ponownie.</p></details><p><strong>Poprzednia wersja.</strong> TOP 20 pokazuje do dwudziestu aktywnych, widocznych lokali z aktualną oceną. Pomija odrzucone, rank_eligible=false i ceny ponad 2,2 mln zł. Przy remisie decyduje niższy koszt całości, następnie ID. Wymagane pokrycie to 40%. Z jednej inwestycji mogą wejść trzy lokale, w tym jeden z każdego potwierdzonego identycznego układu. Wykluczenia adresowe obowiązują również na liście i mapie. „Wszystkie mieszkania” pozwalają filtrować m.in. windę i rynek. Mapa służy do przeglądu dzielnic. Brakujące zdjęcie ma oznaczone zastępstwo.</p>
 <p><strong>Publikacja.</strong> Udostępniaj wyłącznie zestaw publiczny z pięcioma plikami JSON. Zawiera oferty, oceny, listy wyboru, dokumentację i wizję. Komentarze domowników są publiczne.</p>
 <h2 id="dokumentacja-s8">08 · Gdy coś się nie zgadza</h2>
 <table>
@@ -1863,7 +1863,7 @@ aside .bottom,aside>small{display:none}
         reviews = read("domReviews", {}),
         view = "heart",
         localNotes = read("domLocalNotes", {}),
-        sort = "area_m2",
+        sort = "score",
         direction = -1,
         opinions;
       const flag = (o) => (flags["id:" + o.id] ??= {});
@@ -1921,7 +1921,7 @@ aside .bottom,aside>small{display:none}
       }
       const opinion = (o) => opinions.get(o.id),
         stale = (o) => opinion(o) && +opinion(o).price_pln !== +o.price_pln;
-      const score = (o) => (stale(o) ? null : opinion(o)?.score);
+      const score = (o) => (stale(o) || opinion(o)?.model_version!=="rodzina-5" ? null : opinion(o)?.score);
       const points = value => Math.round(value);
       const address = (o) =>
         /^Nova Radiowa [AB][0-9]+/.test(o.title || "")
@@ -2066,7 +2066,7 @@ aside .bottom,aside>small{display:none}
           (!$("park").checked || o.parking === true) &&
           (!$("bath").checked ||
             o.bathrooms >= 2 ||
-            o.second_bathroom_possible === true) &&
+            o.separate_wc === true) &&
           (!$("number").checked || o.building_number) &&
           (!t || (dist != null && dist <= (t === "tram" ? 500 : 1000)))
         );
@@ -2096,7 +2096,7 @@ aside .bottom,aside>small{display:none}
         const x = get(a),
           y = get(b);
         if (x == null || y == null)
-          return Number(x == null) - Number(y == null);
+          return Number(x == null) - Number(y == null) || (sort==="score" ? (opinion(a)?.queue_position??999)-(opinion(b)?.queue_position??999) : 0);
         if (sort === "area_m2" || sort === "price_pln")
           return direction * (x - y);
         return (
@@ -2188,12 +2188,12 @@ aside .bottom,aside>small{display:none}
         );
       }
       function metrics(a,o) {
-        const modern = a?.parts?.length === 6;
+        const modern = a?.parts?.length === 6 || a?.parts?.length === 5;
         const checks=Array.isArray(a?.manual_checks) ? a.manual_checks.filter(x=>typeof x==="string").slice(0,3) : [];
         if(!modern && o.price_pln>2000000 && o.price_pln<=2200000 && !checks.length)
           checks.push("Czy zakup parkingu jest obowiązkowy i jaka jest łączna cena ze wszystkimi dopłatami?");
         const note = checks.length ? '<div style="background:#fff5da;color:#644818;border-radius:10px;padding:10px;margin:10px 0"><b>Do sprawdzenia</b><ul style="padding-left:18px;margin:5px 0">'+checks.map(q=>'<li>'+esc(q)+'</li>').join("")+'</ul></div>' : "";
-        const info=[a.mode==="deep_dive"?"Deep Dive":a.mode==="standard_plus"?"Standard Plus":"Ocena wstępna",
+        const info=[a.queue_position?"Kolejka weryfikacji · "+a.queue_position:"",a.mode==="deep_dive"?"Deep Dive":a.mode==="standard_plus"?"Standard Plus":"Ocena wstępna",
           Number.isFinite(a.coverage)?"Pokrycie danych "+points(a.coverage)+"%":"",
           Array.isArray(a.score_range)?"Zakres "+esc(a.score_range.map(points).join("–")):"",
           o.price_pln>2200000?"Poza limitem ceny":a.rejected?"Odrzucone":a.rank_eligible===false?"Poza rankingiem":""].filter(Boolean).join(" · ");
@@ -2201,9 +2201,9 @@ aside .bottom,aside>small{display:none}
         if(a.rejected || !Array.isArray(a.parts) || (!modern && a.parts.length!==4)) return head;
         return (head+
           '<div class="metrics">' +
-          (modern ? ["Układ","Okolica","Koszt","Transport","Dzieci","Budynek"] : ["Cena", "Układ", "Lokalizacja", "Budynek"])
+          (a.model_version==="rodzina-5"?["Układ","Dzieci","Lokalizacja","Wartość","Budynek"]:modern ? ["Układ","Okolica","Koszt","Transport","Dzieci","Budynek"] : ["Cena", "Układ", "Lokalizacja", "Budynek"])
             .map((s, i) => {
-              const max = (a.model_version === "rodzina-4" ? [28.125,22.5,10,16.875,11.25,11.25]
+              const max = (a.model_version==="rodzina-5"?[32,32,21,10,5]:a.model_version === "rodzina-4" ? [28.125,22.5,10,16.875,11.25,11.25]
                 : modern ? [25,20,20,15,10,10] : [30,25,25,20])[i],
                 n = Number(a.parts[i]);
               return (
@@ -2294,7 +2294,7 @@ aside .bottom,aside>small{display:none}
           const a = opinion(o);
           if (!a || score(o) == null || a.rejected || a.rank_eligible === false || o.price_pln > 2200000) return false;
           if (db.ranking_model && a.model_version !== db.ranking_model) return false;
-          return !["rodzina-3", "rodzina-4"].includes(a.model_version) || a.coverage >= 40;
+          return a.model_version==='rodzina-5' && a.coverage>=85 && a.verified_core===true && a.rank_eligible===true && a.answers?.length===3 && a.answers.every(s=>typeof s==='string' && s.trim());
         });
         eligible.sort((a,b) => score(b)-score(a) || total(a)-total(b) || a.id.localeCompare(b.id));
         const counts = new Map(), layouts = new Set(), result = [];
@@ -2319,7 +2319,7 @@ aside .bottom,aside>small{display:none}
         return o.area_m2 >= 90 && o.price_pln > 0 && o.price_pln <= 2200000 &&
           (o.rooms >= 4 || o.fourth_room_confirmed === true) &&
           (o.floor === 0 || o.elevator === true) && o.parking === true &&
-          (o.bathrooms >= 2 || o.second_bathroom_possible === true) &&
+          (o.bathrooms >= 2 || o.separate_wc === true) &&
           !a?.rejected;
       }
       const reviewState = o => reviews[o.id]?.state || "";
@@ -2377,14 +2377,14 @@ aside .bottom,aside>small{display:none}
         }).join("");
         const [, label, offers] = groups.find(([key]) => key === view);
         const cards = view === "heart" || view === "cup" || view === "phone";
-        const rows = cards ? offers : offers.filter(passes);
+        const rows = (cards ? offers.slice() : offers.filter(passes)).sort((a,b)=>(score(b)??-1)-(score(a)??-1)||(opinion(a)?.queue_position??999)-(opinion(b)?.queue_position??999));
         $("title").textContent = allPage() ? "Wszystkie mieszkania" : label;
         $("summary").textContent = view === "heart"
           ? "Zaznacz serce przy ofercie, aby dodać ją tutaj. Komentarze dodasz w szczegółach."
           : view === "phone"
             ? "Krótka lista ofert z pytaniami, od których zależy dalsza decyzja."
             : view === "matches"
-              ? rows.length + " ofert · winda lub parter, potwierdzony parking i dwie łazienki albo możliwy drugi prysznic"
+              ? rows.length + " ofert · winda lub parter, potwierdzony parking i dwie łazienki albo łazienka z osobnym WC"
             : view === "cup"
               ? rows.length + " z maksymalnie 20 ofert · ranking analizatora"
               : rows.length + " z " + offers.length + " ofert · Warszawa";
@@ -2394,7 +2394,7 @@ aside .bottom,aside>small{display:none}
         $("content").innerHTML = !rows.length
           ? '<div class="box empty">' + (view === "phone"
               ? "Analizator nie oznaczył jeszcze żadnej oferty do przedzwonienia."
-              : "Brak ofert w tym widoku.") + '</div>'
+              : view==="cup"?"Rodzina 5.0 · Żadna oferta nie ma jeszcze 85% pokrycia i potwierdzonych kryteriów kluczowych. Kolejkę znajdziesz we Wszystkich mieszkaniach.":"Brak ofert w tym widoku.") + '</div>'
           : cards ? '<div class="list">' + rows.map(card).join("") + '</div>' : table(rows);
       }
       function details(o) {
@@ -2475,7 +2475,7 @@ aside .bottom,aside>small{display:none}
                   ? "Wstępna opinia analizatora"
                   : "Opinia analizatora") +
               "</h3>" +
-              metrics(a,o) +
+              metrics(a,o) + (a.answers||[]).map(s=>"<p>"+esc(s)+"</p>").join("") +
               '<p class="opinion">' +
               esc(a.comment) +
               "</p>" + (Array.isArray(a.sources) ? '<div class="flex wrap">'+a.sources.slice(1).map((src,i)=>link(src.url,"Podstawa oceny "+(i+1))).join("")+'</div>':"")
@@ -2555,7 +2555,7 @@ aside .bottom,aside>small{display:none}
           el.value = "";
           el.checked = false;
         }
-        sort = "area_m2";
+        sort = "score";
         direction = -1;
         draw();
       }
@@ -2756,8 +2756,7 @@ aside .bottom,aside>small{display:none}
         }catch(e){notice(e.message)}
       }
       if(location.protocol==='file:'){
-        start();showSection();
-        $("content").textContent="Kliknij Wczytaj JSON i wybierz razem pięć plików DOM z folderu Mieszkanie 2027.";
+        start();showSection(); $("content").textContent="Wczytaj pięć plików DOM przez Wczytaj JSON.";
       }else{
         Promise.all(names.map(async name=>{
           const r=await fetch('./'+name,{cache:'no-cache'});
