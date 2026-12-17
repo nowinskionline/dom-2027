@@ -2097,7 +2097,7 @@ aside .bottom,aside>small{display:none}
           y = get(b);
         if (x == null || y == null)
           return Number(x == null) - Number(y == null) || (sort==="score" ? (opinion(a)?.queue_position??999)-(opinion(b)?.queue_position??999) : 0);
-        if (sort === "area_m2" || sort === "price_pln")
+        if (typeof x === "number" && typeof y === "number")
           return direction * (x - y);
         return (
           direction *
@@ -2377,7 +2377,7 @@ aside .bottom,aside>small{display:none}
         }).join("");
         const [, label, offers] = groups.find(([key]) => key === view);
         const cards = view === "heart" || view === "cup" || view === "phone";
-        const rows = (cards ? offers.slice() : offers.filter(passes)).sort((a,b)=>(score(b)??-1)-(score(a)??-1)||(opinion(a)?.queue_position??999)-(opinion(b)?.queue_position??999));
+        const rows = cards ? (view === "cup" ? offers.slice() : offers.slice().sort(order)) : offers.filter(passes);
         $("title").textContent = allPage() ? "Wszystkie mieszkania" : label;
         $("summary").textContent = view === "heart"
           ? "Zaznacz serce przy ofercie, aby dodać ją tutaj. Komentarze dodasz w szczegółach."
