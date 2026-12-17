@@ -761,7 +761,14 @@ aside .bottom,aside>small{display:none}
 .added-on{white-space:nowrap; font-variant-numeric:tabular-nums}
 #site-menu .project-links{border-top:1px solid #53606e;padding-top:6px;margin-top:12px}
 </style>
-  </head>
+  <style>
+#statusdom{padding:clamp(15px,3vw,32px);font-size:14px;color:#192e50}
+#statusdom h1{font-size:28px}#statusdom h2{font-size:19px;margin:20px 0 3px}
+.dhero{background:#122c46;color:white;border-radius:14px;padding:18px}.dhero strong{font-size:21px}.dbar{height:7px;background:#38526b;border-radius:6px;margin:10px 0}.dbar i{display:block;background:#55dfbf;height:100%;border-radius:6px}
+.dtot,.dcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.dtot{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.dtot div{padding:10px;background:#f1f5fb;border-radius:10px;font-size:12px;overflow-wrap:anywhere}.dtot strong{display:block;font-size:22px}
+#statusdom .drow{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #e6ecf3;padding:8px 0;font-size:13px}.drow b{text-align:right}#statusdom small{display:block;color:#546680;font-size:12px;margin:6px 0}#statusdom summary{cursor:pointer;color:#354ab6;font-weight:bold;padding:10px 0}#statusdom>details{border-top:1px solid #dde4ee;margin-top:15px}
+@media(max-width:850px){.dtot{grid-template-columns:repeat(2,1fr)}.dcols{grid-template-columns:1fr;gap:0}}
+</style></head>
   <body>
     <aside>
       <div class="brand">
@@ -774,6 +781,7 @@ aside .bottom,aside>small{display:none}
         <summary>☰ Menu</summary>
         <nav id="nav" aria-label="Mieszkania"></nav>
         <nav aria-label="O projekcie" class="project-links">
+<a class="project" href="?widok=statusdom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg>Stan aplikacji</a>
 <a class="project" href="?widok=dokumentacja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></svg>Dokumentacja</a>
 <a class="project" href="?widok=wizja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6Z"/></svg>Wizja i wersjonowanie</a></nav></details><div class="bottom">
         <svg
@@ -872,7 +880,7 @@ aside .bottom,aside>small{display:none}
 <li><strong>Sprawdź podsumowanie.</strong> Odszukaj liczbę przetworzonych alertów, nowych mieszkań, ocen i błędów. Pominięcie Gmaila to inna sytuacja niż odczyt skrzynki bez nowych ofert.</li>
 <li>Otwórz najnowszy index.html. Strona pobiera pięć plików JSON.</li>
 <li><strong>Przejrzyj TOP 20 i „Do weryfikacji”.</strong> Przy interesującym lokalu sprawdź pytania do właściciela.</li>
-<li><strong>Jeśli oboje chcecie widzieć tę samą bazę</strong>, podmień index.html w miejscu publikacji GitHub Pages. Otwórz stronę w oknie prywatnym i sprawdź datę danych.</li>
+<li><strong>Jeśli oboje chcecie widzieć tę samą bazę</strong>, korzystajcie z automatycznej publikacji na GitHub Pages. Otwórz stronę w oknie prywatnym i sprawdź datę danych.</li>
 </ol>
 <blockquote>
 <p><strong>Pierwszy import Gmaila obejmuje 7 dni.</strong> Jeśli przekazałeś dziś starsze alerty, liczy się ich dotarcie do skrzynki DOM. Jeśli chcesz objąć również starsze wiadomości już leżące w skrzynce, wskaż zakres wprost.</p>
@@ -1020,7 +1028,7 @@ aside .bottom,aside>small{display:none}
 <g class="node">
 <title>H</title>
 <path fill="#e1f3ef" stroke="#9abdb9" d="M519,-36C519,-36 317,-36 317,-36 311,-36 305,-30 305,-24 305,-24 305,-12 305,-12 305,-6 311,0 317,0 317,0 519,0 519,0 525,0 531,-6 531,-12 531,-12 531,-24 531,-24 531,-30 525,-36 519,-36"/>
-<text text-anchor="middle" x="418" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Ręczna publikacja • GitHub Pages</text>
+<text text-anchor="middle" x="418" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Automatycznie • GitHub Pages</text>
 </g>
 <!-- P&#45;&gt;H -->
 <g class="edge">
@@ -1063,7 +1071,7 @@ aside .bottom,aside>small{display:none}
 </tr>
 <tr class="odd">
 <td>Publikacja</td>
-<td>Ty wybierasz moment udostępnienia wersji.</td>
+<td>Automatycznie po zmianach i codziennie o 06:30.</td>
 <td>Wspólna kopia na GitHub Pages</td>
 </tr>
 </tbody>
@@ -1575,7 +1583,7 @@ aside .bottom,aside>small{display:none}
 <tr class="even">
 <td>index.html</td>
 <td>Portal korzystający z pięciu JSON</td>
-<td>Podmieniasz na GitHub Pages</td>
+<td>Automatycznie na GitHub Pages</td>
 </tr>
 </tbody>
 </table>
@@ -1630,7 +1638,7 @@ aside .bottom,aside>small{display:none}
 <g class="node">
 <title>G</title>
 <path fill="#e1f3ef" stroke="#9abdb9" d="M430,-95C430,-95 252,-95 252,-95 246,-95 240,-89 240,-83 240,-83 240,-71 240,-71 240,-65 246,-59 252,-59 252,-59 430,-59 430,-59 436,-59 442,-65 442,-71 442,-71 442,-83 442,-83 442,-89 436,-95 430,-95"/>
-<text text-anchor="middle" x="341" y="-73.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Podmień plik na GitHub Pages</text>
+<text text-anchor="middle" x="341" y="-73.9" font-family="DejaVu Sans" font-size="12.00" fill="#0b4644">Synchronizacja GitHub Pages</text>
 </g>
 <!-- H&#45;&gt;G -->
 <g class="edge">
@@ -1694,11 +1702,11 @@ aside .bottom,aside>small{display:none}
 </tr>
 <tr class="even">
 <td>Na stronie wciąż jest stara wersja</td>
-<td>Lokalny import nie zmienia GitHub Pages. Podmień index.html z aktualnie osadzonymi danymi.</td>
+<td>Lokalny import nie zmienia GitHub Pages. Sprawdź wynik synchronizacji i wdrożenia Pages.</td>
 </tr>
 </tbody>
 </table>
-</div><div class="reader" id="wizja" hidden><div class="eyebrow">DOM 2027 &nbsp; / &nbsp; KIERUNEK ROZWOJU</div>
+</div><div class="reader" id="statusdom" hidden></div><div class="reader" id="wizja" hidden><div class="eyebrow">DOM 2027 &nbsp; / &nbsp; KIERUNEK ROZWOJU</div>
 <h1>Wizja</h1>
 <p class="intro">Pięć minut dziennie na wybór mieszkań. W pierwszej kolejności poprawiamy dane, które decydują o tym, czy warto zadzwonić.</p>
 <div class="steps">
@@ -2096,7 +2104,7 @@ aside .bottom,aside>small{display:none}
         const x = get(a),
           y = get(b);
         if (x == null || y == null)
-          return Number(x == null) - Number(y == null) || (sort==="score" ? (opinion(a)?.queue_position??999)-(opinion(b)?.queue_position??999) : 0);
+          return Number(x == null) - Number(y == null) || (sort === "score" ? (opinion(a)?.queue_position ?? 999) - (opinion(b)?.queue_position ?? 999) : 0);
         if (typeof x === "number" && typeof y === "number")
           return direction * (x - y);
         return (
@@ -2715,10 +2723,10 @@ aside .bottom,aside>small{display:none}
         const hash = /^dokumentacja-s[1-8]$/.test(fragment) ? fragment :
           queryView === routes.home && queryStatus ? routes.home + "/" + queryStatus :
           queryView || fragment;
-        const section = hash === "wizja" ? "wizja" : /^dokumentacja(-s[1-8])?$/.test(hash) ? "dokumentacja" : "";
+        const section = hash==="statusdom"?"statusdom":hash === "wizja" ? "wizja" : /^dokumentacja(-s[1-8])?$/.test(hash) ? "dokumentacja" : "";
         $("listings").hidden=!!section;
         document.body.classList.toggle("reading",!!section);
-        for(const name of ["wizja","dokumentacja"]){
+        for(const name of ["statusdom","wizja","dokumentacja"]){
           $(name).hidden=section!==name;
           const link=document.querySelector('a.project[href="?widok='+name+'"]');
           if(name===section)link.setAttribute("aria-current","page");
@@ -2729,10 +2737,43 @@ aside .bottom,aside>small{display:none}
           Object.keys(statusRoutes).find(key => [statusRoutes[key], base + statusRoutes[key]].includes(hash)) ||
           "heart";
         reset();
-        document.title = "Dom 2027 · " + (section === "wizja" ? "Wizja" : section ? "Dokumentacja" : $("title").textContent);
+        document.title = "Dom 2027 · " + (section==="statusdom"?"Stan aplikacji":section === "wizja" ? "Wizja" : section ? "Dokumentacja" : $("title").textContent);
         if(section && hash!==section)$(hash).scrollIntoView();else window.scrollTo(0,0);
       }
       window.addEventListener("hashchange",showSection);
+      // DOM status snapshot, Warsaw local time
+      const snapshot={day:'2026-12-17',dot:'2026-12-17T05:00:20Z',check:null,update:'2026-12-17T05:31:21Z',article:'2026-12-17T06:57:52Z'};
+      function dashboard(o,a,j,w,c){
+        const fmt=(v,opt)=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw',...opt}):'—';
+        const date=v=>fmt(v,{day:'2-digit',month:'2-digit',year:'numeric'}),clock=v=>fmt(v,{hour:'2-digit',minute:'2-digit'});
+        const fields={district:'Dzielnica',street:'Ulica',status:'Dostępność',url:'Link',price_pln:'Cena',area_m2:'Metraż',rooms:'Pokoje',floor:'Piętro',elevator:'Winda',market:'Rynek'};
+        const active=o.offers.filter(x=>x.status==='active'),n=active.length;
+        const valid=(k,v)=>k==='elevator'?typeof v==='boolean':k==='floor'?Number.isFinite(v):['rooms','price_pln','area_m2'].includes(k)?v>0:k==='url'?/^https?:\/\//i.test(v):!!v&&!/^(unknown|brak|nieznany|do weryfikacji|—)$/i.test(String(v).trim())&&!!String(v).trim();
+        const keys=Object.keys(fields), gaps=active.map(x=>keys.filter(k=>!valid(k,x[k]))),counts=keys.map(k=>[fields[k],gaps.filter(g=>g.includes(k)).length]).sort((a,b)=>b[1]-a[1]);
+        const ready=gaps.filter(g=>!g.length).length,one=gaps.filter(g=>g.length===1).length;
+        const pct=(v,t=n)=>t?Math.round(v*100/t)+'%':'—';
+        const row=(l,r)=>'<div class="drow"><span>'+l+'</span><b>'+r+'</b></div>';
+        const summary=(l,v)=>'<div><strong>'+v+'</strong>'+l+'</div>';
+        const job=(time,label,v)=>row(time+' · '+label,v&&date(v)===date(snapshot.day)?clock(v):date(new Date().toISOString())===date(snapshot.day)&&clock(new Date().toISOString())<time?'Zaplanowane':'Brak potwierdzenia');
+        $('statusdom').innerHTML=`
+        <div class="eyebrow">DOM 2027 · Dane podstawowe · ${date(o.updated_at)}</div>
+        <h1>Stan aplikacji</h1>
+        <div class="dhero"><strong>${ready} z ${n} aktywnych ofert</strong> ma komplet danych
+        <div class="dbar"><i style="width:${n?pct(ready):'0%'}"></i></div>
+        ${pct(ready)} gotowych · ${one} z jednym brakiem · ${n-ready-one} z kilkoma</div>
+        <div class="dtot">${summary('W bazie',o.offers.length)+summary('Aktywne',n)+summary('Wybrane',w.selected_offer_ids.length)+summary('Niezweryfikowane',o.offers.filter(x=>x.status==='unverified').length)}</div>
+        <div class="dcols"><section><h2>Plan dnia</h2><small>Codziennie · Warszawa · stan na ${date(snapshot.day)}</small>
+        ${job('06:00','Eksport DOT',snapshot.dot)+job('06:15','Kontrola importu',snapshot.check)+job('06:30','Aktualizacja DOM',snapshot.update)+job('08:00','Urbanistyka',snapshot.article)}
+        <small>06:00 to czas eksportu. Pozostałe godziny po prawej oznaczają start zadania. Brak potwierdzenia nie przesądza o awarii.</small></section>
+        <section><h2>Braki w ofertach</h2><small>${pct(n*keys.length-gaps.flat().length,n*keys.length)} wymaganych pól wypełnionych</small>
+        ${counts.filter(x=>x[1]).map(([l,m])=>row(l,'Brak w '+m+' · '+pct(n-m)+' danych')).join('')|| (n?'Komplet danych':'Brak aktywnych ofert')}
+        <details><summary>Wszystkie pola wymagane</summary>${counts.map(([l,m])=>row(l,(n-m)+' / '+n)).join('')}</details>
+        <small>Parter i potwierdzony brak windy liczą się jako dane. Analiza pogłębiona i ranking są wstrzymane.</small></section></div>
+        <details><summary>Stan plików · panel 1.0 · ${location.protocol==='file:'?'kopia lokalna':'dane serwera'}</summary>
+        <small>Daty danych zapisane w plikach, czas Warszawy</small>
+        ${[snapshot.dot,o.updated_at,a.updated_at,j.updated_at,w.updated_at,c.updated_at].map((v,i)=>row(['mieszkania.json',...names][i],date(v)+' '+clock(v))).join('')}
+        ${row('DOM-2027.html / index.html','Wydanie '+date(snapshot.day))}</details>`;
+      }
       // DOM-SYNC-2
       const names=['oferty','analizy','wyniki','wybory','komentarze'].map(k=>'DOM-'+k+'.json');
       function assemble([o,a,j,w,c]){
@@ -2744,6 +2785,7 @@ aside .bottom,aside>small{display:none}
         const d={...o,...w,updated_at,analyses:[...rows.values()],user_comments:c.user_comments||{}};
         validate(d);
         db=d;
+        dashboard(o,a,j,w,c);
         start();
         showSection();
       }
