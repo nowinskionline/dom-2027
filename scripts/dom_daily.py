@@ -9,7 +9,7 @@ WARSAW = ZoneInfo("Europe/Warsaw")
 REQUIRED = ("district","street","status","url","price_pln","area_m2","rooms","floor","elevator","market")
 VOLATILE = ("price_pln","status")
 STATIC = ("district","street","area_m2","rooms","floor","elevator","market","building_number","address")
-SIGNAL = VOLATILE + STATIC + ("url",)
+OPTIONAL = ("parking_price_pln","monthly_fee_pln","bathrooms","second_bathroom_possible","total_floors","year_built","parking","balcony","terrace","garden","condition","image_url","floorplan_url","latitude","longitude","metro_m","tram_m","train_m","school_m","kindergarten_m","park_m","nearest_station")
 DROP = {"score","rank","top30"}
 def day(v):
     try:
@@ -49,17 +49,20 @@ def merge(base,dot,today):
             if a.get("url")!=b.get("url"):report["conflicts"].append([i,"URL mismatch"])
             continue
         changed=[]
-        for k in VOLATILE+STATIC:
+        for k in VOLATILE+STATIC+OPTIONAL:
             v=b.get(k)
             if missing(v) or v==a.get(k):continue
             bd=field_day(b,k);ad=field_day(a,k)
             if bd==date.min or bd<ad: continue
-            if (not missing(a.get(k))) and (k in STATIC or bd==ad):
+            if (not missing(a.get(k))) and (k in STATIC or k in OPTIONAL or bd==ad):
                 report["conflicts"].append([i,k,a.get(k),v]);continue
             a[k]=copy.deepcopy(v);changed.append(k)
             src=(b.get("field_sources") or {}).get(k)
             if isinstance(src,dict): a.setdefault("field_sources",{})[k]=copy.deepcopy(src)
             else: a.setdefault("field_sources",{})[k]={"url":b["url"],"date":bd.isoformat()}
+        for k in ("last_check_attempt","missing_check_attempt_at"):
+            if day(b.get(k))>day(a.get(k)):
+                a[k]=b[k];changed.append(k)
         for k in ("price_history","additional_urls"):
             old=a.get(k) or []; additions=[v for v in b.get(k) or [] if v not in old]
             if additions:a[k]=old+copy.deepcopy(additions);changed.append(k)
@@ -79,7 +82,7 @@ def queue(base,today,limit=10,exclude=()):
         price_due=max(d,attempt)<=today-timedelta(days=7)
         missing_attempt=max(day(o.get("missing_check_attempt_at")),attempt)
         # Existing documented verification of incomplete rows is the conservative baseline.
-        if missing_attempt==date.min: missing_attempt=d
+        if missing_attempt==date.min: missing_attempt=day(o.get("added_on") or o.get("first_seen") or o.get("last_verified"))
         gaps_due=bool(gaps) and missing_attempt<=today-timedelta(days=14)
         if price_due or gaps_due:due.append((min(max(d,attempt) if price_due else today,missing_attempt if gaps_due else today),o["id"],price_due,gaps if gaps_due else []))
     due.sort()
