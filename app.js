@@ -6,11 +6,11 @@ const number=v=>typeof v==='number'&&Number.isFinite(v);
 function status(o,choices={},flags={}){
   const f=flags[o.id]||{};
   if(f.hidden||['inactive','reserved','hidden','rejected','withdrawn'].includes(o.status)||(choices.blacklist||[]).some(b=>b.active!==false&&(b.type==='id'&&b.id===o.id||b.type==='street'&&norm(b.street)===norm(o.street)&&(!b.district||norm(b.district)===norm(o.district))||b.type==='investment'&&b.investment_id&&b.investment_id===o.investment_id)))return 'hidden';
-  if(f.call||o.call_needed===true||o.status==='call'||(choices.call_offer_ids||[]).includes(o.id))return 'call';
+  if(f.call??(o.call_needed===true||o.status==='call'||(choices.call_offer_ids||[]).includes(o.id)))return 'call';
   return o.status==='active'?'active':'unverified';
 }
 function matches(o,c,choices={},flags={}){
-  return status(o,choices,flags)==='active' && number(o.area_m2)&&o.area_m2>=c.min_area_m2&&number(o.price_pln)&&o.price_pln>0&&o.price_pln<=c.max_price_pln&&number(o.rooms)&&o.rooms>=c.min_rooms&&c.districts.some(d=>norm(d)===norm(o.district))&&(o.elevator===true||o.floor===0);
+  return o.status==='active' && status(o,choices,flags)!=='hidden' && number(o.area_m2)&&o.area_m2>=c.min_area_m2&&number(o.price_pln)&&o.price_pln>0&&o.price_pln<=c.max_price_pln&&number(o.rooms)&&o.rooms>=c.min_rooms&&c.districts.some(d=>norm(d)===norm(o.district))&&(o.elevator===true||o.floor===0);
 }
 function sorted(rows){return [...rows].sort((a,b)=>(b.area_m2??-1)-(a.area_m2??-1)||String(a.id).localeCompare(String(b.id)));}
 if(typeof module!=='undefined')module.exports={status,matches,sorted,missing};
@@ -57,8 +57,8 @@ function render(){
  }
 }
 function detail(id){const o=db.offers.find(x=>x.id===id);if(!o)return;let n=local.notes[id]??oldNotes[id]??'';const notes=Array.isArray(comments.user_comments?.[id])?comments.user_comments[id]:[];
- $('dialog').innerHTML='<h2>'+esc(o.title)+'</h2><p>'+esc(o.summary||o.description||o.comment||'Brak podsumowania')+'</p><p>Wspólne komentarze:</p><ul>'+notes.map(x=>'<li>'+esc(x.text)+'</li>').join('')+'</ul><label>Notatka lokalna<textarea id="note">'+esc(typeof n==='string'?n:JSON.stringify(n))+'</textarea></label><p><button id="saveNote">Zapisz notatkę</button> <button id="hide">'+(flags()[id].hidden?'Pokaż':'Ukryj')+'</button> <button id="call">Przełącz „Do zadzwonienia”</button> <button id="close">Zamknij</button></p>';
- $('dialog').showModal();$('saveNote').onclick=()=>{local.notes[id]=$('note').value;persist();$('dialog').close()};$('hide').onclick=()=>{(local.flags[id]??={}).hidden=!flags()[id].hidden;persist();$('dialog').close();render()};$('call').onclick=()=>{(local.flags[id]??={}).call=!local.flags[id]?.call;persist();$('dialog').close();render()};$('close').onclick=()=>$('dialog').close();
+ $('dialog').innerHTML='<h2>'+esc(o.title)+'</h2><p>'+esc(o.summary||o.description||o.comment||'Brak podsumowania')+'</p>'+(choices.call_reasons?.[id]?'<p><strong>Powód telefonu (archiwalny):</strong> '+esc(choices.call_reasons[id])+'</p>':'')+'<p>Wspólne komentarze:</p><ul>'+notes.map(x=>'<li>'+esc(x.text)+'</li>').join('')+'</ul><label>Notatka lokalna<textarea id="note">'+esc(typeof n==='string'?n:JSON.stringify(n))+'</textarea></label><p><button id="saveNote">Zapisz notatkę</button> <button id="hide">'+(flags()[id].hidden?'Pokaż':'Ukryj')+'</button> <button id="call">Przełącz „Do zadzwonienia”</button> <button id="close">Zamknij</button></p>';
+ $('dialog').showModal();$('saveNote').onclick=()=>{local.notes[id]=$('note').value;persist();$('dialog').close()};$('hide').onclick=()=>{(local.flags[id]??={}).hidden=!flags()[id].hidden;persist();$('dialog').close();render()};$('call').onclick=()=>{(local.flags[id]??={}).call=status(o,choices,flags())!=='call';persist();$('dialog').close();render()};$('close').onclick=()=>$('dialog').close();
 }
 $('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.detail)detail(b.dataset.detail);if(b.dataset.fav){let o=db.offers.find(x=>x.id===b.dataset.fav);(local.flags[o.id]??={}).fav=!selected(o);persist();render()}});
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({test_only:test,flags:local.flags,notes:local.notes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=test?'test-zmiany.json':'DOM-zmiany-lokalne.json';a.click();URL.revokeObjectURL(a.href)};

@@ -14,3 +14,7 @@ assert.equal(matches({...offers[0],price_pln:2200001},criteria),false);
 assert.equal(matches({...offers[0],area_m2:89.99},criteria),false);
 assert.equal(matches(offers[0],criteria,{}, {'TEST-001':{hidden:true}}),false);
 console.log('OK: 5 fixtures, sortowanie, statusy, granice kryteriów, brak windy i ukrycie.');
+
+assert.equal(status(offers[0],{call_offer_ids:['TEST-001']}),'call');
+assert.equal(status(offers[0],{call_offer_ids:['TEST-001']},{'TEST-001':{call:false}}),'active');
+assert.equal(matches(offers[0],criteria,{call_offer_ids:['TEST-001']}),true);
