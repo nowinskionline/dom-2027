@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {matches,status,sorted}=require('../app.js');
+const {criteria}=require('../portal-config.json');
+const {offers,test_only}=require('../testowe-dane.json');
+assert.equal(test_only,true);
+assert.equal(offers.length,5);
+assert.deepEqual(sorted(offers).map(o=>o.id),['TEST-001','TEST-002','TEST-005','TEST-004','TEST-003']);
+assert.deepEqual(offers.filter(o=>matches(o,criteria)).map(o=>o.id),['TEST-001','TEST-003']);
+assert.deepEqual(offers.map(o=>status(o)),['active','unverified','active','call','hidden']);
+assert.equal(matches({...offers[0],floor:1,elevator:null},criteria),false);
+assert.equal(matches({...offers[0],district:'Praga-Północ'},criteria),false);
+assert.equal(matches({...offers[0],rooms:3},criteria),false);
+assert.equal(matches({...offers[0],price_pln:2200001},criteria),false);
+assert.equal(matches({...offers[0],area_m2:89.99},criteria),false);
+assert.equal(matches(offers[0],criteria,{}, {'TEST-001':{hidden:true}}),false);
+console.log('OK: 5 fixtures, sortowanie, statusy, granice kryteriów, brak windy i ukrycie.');

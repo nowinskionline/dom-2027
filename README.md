@@ -1,10 +1,5 @@
-# dom-2027
-Personal Warsaw apartment search dashboard published with GitHub Pages
-
-## Website
-
-After the first deployment finishes, the page will be available at:
-https://nowinskionline.github.io/dom-2027/
-
-The site is a static page. Notes and hidden listings are saved only in the
-browser where you use it.
+# DOM 2027 v2
+Portal: https://nowinskionline.github.io/dom-2027/
+Test: https://nowinskionline.github.io/dom-2027/?test=1
+Instrukcje: AGENTS.md, docs/PRODUCT.md, docs/USE-CASES.md, docs/ARCHITECTURE.md, docs/OPERATIONS.md, docs/CHANGELOG.md.
+Test lokalny: node tests/portal.test.js i python tests/test_import.py. Uruchom python -m http.server 8000 i otwórz /?test=1.
