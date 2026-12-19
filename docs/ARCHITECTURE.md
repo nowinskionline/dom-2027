@@ -12,3 +12,5 @@ GitHub i Library mają mieć ten sam model danych. Zachowuj historię Git, scala
 
 ## Utrzymanie od 19.12.2026
 Cykl pn/pt (Europe/Warsaw): DOT 06:00, kontrola 06:15, synchronizacja 06:30. Kontrola jedynie potwierdza wynik, nie importuje. Synchronizacja bez rzeczywistych różnic lub zaległej publikacji jest no-op. Portal statyczny dostępny cały tydzień; $dom-update działa na żądanie. Poza cyklem bez automatycznych operacji, analizator wyłączony.
+
+- Wiedza: adres `?widok=wiedza`, treść z jednego pliku `podsumowanie-rozmow.md` odczytywanego przez HTTP. Wspólny bezpieczny renderer Markdown pokazuje nagłówki, akapity i płaskie tabele; bez JSON-a wiedzy i bez zmiany kryteriów.
