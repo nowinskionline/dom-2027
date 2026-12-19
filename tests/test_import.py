@@ -1,0 +1,19 @@
+import sys,json,unittest
+from datetime import datetime,timezone
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from dom_daily import merge
+ROOT=Path(__file__).resolve().parents[1]
+class Tests(unittest.TestCase):
+ def test_append(self):
+  data=json.loads((ROOT/"testowe-dane.json").read_text())
+  c=json.loads((ROOT/"portal-config.json").read_text())["criteria"]
+  rows=[{**o,"id":o["id"].replace("TEST","DOM")} for o in data["offers"]]
+  base={"offers":[rows[0]],"updated_at":"old"}
+  result,r=merge(base,{"offers":rows},c,datetime.now(timezone.utc))
+  self.assertEqual(r["known"],1);self.assertEqual(r["rejected"],1);self.assertEqual(r["new"],3)
+  self.assertEqual(result["offers"][0],base["offers"][0]);self.assertEqual(len(base["offers"]),1)
+  again,r=merge(result,{"offers":rows},c,datetime.now(timezone.utc))
+  self.assertEqual(again,result);self.assertEqual(r["new"],0)
+  with self.assertRaises(ValueError): merge(base,data,c,datetime.now(timezone.utc))
+if __name__=="__main__":unittest.main()

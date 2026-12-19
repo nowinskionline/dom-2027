@@ -1,106 +1,64 @@
-"""DOM 2027: deterministic incremental merge/verification queue; no network or AI.
-Run on fresh Library copies; preview by default. Never writes DOT or other JSON.
-"""
-import argparse, copy, json, os, sys
-from datetime import date, datetime, timedelta
+"""DOM v2: append-only import, no network/AI, dry-run by default."""
+import argparse, copy, json, os
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-WARSAW = ZoneInfo("Europe/Warsaw")
-REQUIRED = ("district","street","status","url","price_pln","area_m2","rooms","floor","elevator","market")
-VOLATILE = ("price_pln","status")
-STATIC = ("district","street","area_m2","rooms","floor","elevator","market","building_number","address")
-OPTIONAL = ("parking_price_pln","monthly_fee_pln","bathrooms","second_bathroom_possible","total_floors","year_built","parking","balcony","terrace","garden","condition","image_url","floorplan_url","latitude","longitude","metro_m","tram_m","train_m","school_m","kindergarten_m","park_m","nearest_station")
-DROP = {"score","rank","top30"}
-def day(v):
-    try:
-        if len(v) == 10: return date.fromisoformat(v)
-        t = datetime.fromisoformat(v.replace("Z","+00:00"))
-        return t.astimezone(WARSAW).date() if t.tzinfo else t.date()
-    except (ValueError,TypeError,AttributeError): return date.min
-def missing(v): return v is None or v == ""
-def field_day(o,k):
-    src=(o.get("field_sources") or {}).get(k) or {}
-    return day(src.get("date")) if isinstance(src,dict) and src.get("date") else day(o.get("last_verified"))
-def urls(o): return {u for u in [o.get("url"),*(o.get("additional_urls") or [])] if isinstance(u,str) and u.startswith(("https://","http://"))}
-def index(rows):
-    result={r["id"]:r for r in rows}
-    if len(result)!=len(rows) or not all(result): raise ValueError("Duplicate/empty ID")
-    return result
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+TZ=ZoneInfo("Europe/Warsaw")
+ROOT=Path(__file__).resolve().parents[1]
+FIELDS=("id","title","url","district","area_m2","price_pln","rooms","floor","elevator","market","street","building_number","address","summary","source","first_seen","last_verified","status","additional_urls")
 def load(p): return json.loads(Path(p).read_text(encoding="utf-8"))
-def merge(base,dot,today):
-    out=copy.deepcopy(base); rows=index(out["offers"]); incoming=index(dot["offers"])
-    report={"new":[],"changed":[],"conflicts":[]}
-    url_index={}
-    for i,r in rows.items():
-        for u in urls(r): url_index.setdefault(u,set()).add(i)
-    for i,b in incoming.items():
-        a=rows.get(i)
-        if a is None:
-            matches=set().union(*(url_index.get(u,set()) for u in urls(b)))
-            if matches or not urls(b):
-                report["conflicts"].append([i,"new ID: duplicate or missing URL",sorted(matches)]); continue
-            r={k:copy.deepcopy(v) for k,v in b.items() if k not in DROP}
-            r["added_on"]=today.isoformat()
-            if r.get("status")=="active" and any(missing(r.get(k)) for k in ("district","street","url","price_pln","area_m2")): r["status"]="unverified"
-            rows[i]=r;out["offers"].append(r)
-            for u in urls(r): url_index.setdefault(u,set()).add(i)
-            report["new"].append(i);continue
-        if not urls(a)&urls(b):
-            if a.get("url")!=b.get("url"):report["conflicts"].append([i,"URL mismatch"])
-            continue
-        changed=[]
-        for k in VOLATILE+STATIC+OPTIONAL:
-            v=b.get(k)
-            if missing(v) or v==a.get(k):continue
-            bd=field_day(b,k);ad=field_day(a,k)
-            if bd==date.min or bd<ad: continue
-            if (not missing(a.get(k))) and (k in STATIC or k in OPTIONAL or bd==ad):
-                report["conflicts"].append([i,k,a.get(k),v]);continue
-            a[k]=copy.deepcopy(v);changed.append(k)
-            src=(b.get("field_sources") or {}).get(k)
-            if isinstance(src,dict): a.setdefault("field_sources",{})[k]=copy.deepcopy(src)
-            else: a.setdefault("field_sources",{})[k]={"url":b["url"],"date":bd.isoformat()}
-        for k in ("last_check_attempt","missing_check_attempt_at"):
-            if day(b.get(k))>day(a.get(k)):
-                a[k]=b[k];changed.append(k)
-        for k in ("price_history","additional_urls"):
-            old=a.get(k) or []; additions=[v for v in b.get(k) or [] if v not in old]
-            if additions:a[k]=old+copy.deepcopy(additions);changed.append(k)
-        if day(b.get("last_verified"))>day(a.get("last_verified")) and not any(c[0]==i for c in report["conflicts"]):
-            a["last_verified"]=b["last_verified"];changed.append("last_verified")
-        if changed:report["changed"].append([i,changed])
-    return out,report
-def queue(base,today,limit=10,exclude=()):
-    due=[];counts={k:0 for k in REQUIRED};active=complete=0
-    for o in base["offers"]:
-        if o.get("status")!="active":continue
-        active+=1; gaps=[k for k in REQUIRED if missing(o.get(k))]
-        for k in gaps:counts[k]+=1
-        complete+=not gaps
-        if o["id"] in exclude:continue
-        d=day(o.get("last_verified"));attempt=day(o.get("last_check_attempt"))
-        price_due=max(d,attempt)<=today-timedelta(days=7)
-        missing_attempt=max(day(o.get("missing_check_attempt_at")),attempt)
-        # Existing documented verification of incomplete rows is the conservative baseline.
-        if missing_attempt==date.min: missing_attempt=day(o.get("added_on") or o.get("first_seen") or o.get("last_verified"))
-        gaps_due=bool(gaps) and missing_attempt<=today-timedelta(days=14)
-        if price_due or gaps_due:due.append((min(max(d,attempt) if price_due else today,missing_attempt if gaps_due else today),o["id"],price_due,gaps if gaps_due else []))
-    due.sort()
-    return {"active":active,"complete":complete,"missing":counts,"due_count":len(due),"queue":[{"id":i,"price_status":p,"missing":g} for _,i,p,g in due[:limit]]}
+def save(p,obj):
+    p=Path(p); t=p.with_suffix(".tmp"); t.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False),encoding="utf-8"); os.replace(t,p)
+def canon(s):
+    if not isinstance(s,str): return None
+    try:
+        p=urlsplit(s)
+        if p.scheme not in ("http","https") or not p.hostname or p.username or p.password: return None
+        q=[(k,v) for k,v in parse_qsl(p.query) if not k.lower().startswith("utm_") and k.lower() not in ("fbclid","gclid")]
+        return urlunsplit((p.scheme,p.netloc.lower(),p.path.rstrip("/"),urlencode(sorted(q)),""))
+    except ValueError: return None
+def urls(o): return {x for x in (canon(s) for s in [o.get("url"),*(o.get("additional_urls") or [])]) if x}
+def num(v): return type(v) in (float,int)
+def validate(o,c):
+    if o.get("district") and o["district"].casefold() not in {d.casefold() for d in c["districts"]}: return "reject"
+    if num(o.get("area_m2")) and o["area_m2"]<c["min_area_m2"]: return "reject"
+    if num(o.get("price_pln")) and not 0<o["price_pln"]<=c["max_price_pln"]: return "reject"
+    if num(o.get("rooms")) and o["rooms"]<3: return "reject"
+    if o.get("rooms")==3 and not o.get("fourth_room_possible"): return "unverified"
+    if any(o.get(k) is None or o.get(k)=="" for k in ("title","district","area_m2","price_pln","rooms","floor","elevator","market")) or not canon(o.get("url")): return "unverified"
+    if not all(num(o.get(k)) for k in ("area_m2","price_pln","rooms","floor")) or o.get("rooms")<4: return "unverified"
+    return "active" if o.get("status")=="active" else "unverified"
+def merge(base,dot,c,now):
+    if base.get("test_only") or dot.get("test_only"): raise ValueError("Test data cannot be imported")
+    out=copy.deepcopy(base); rows=out["offers"]; ids={r["id"] for r in rows}
+    if len(ids)!=len(rows): raise ValueError("Duplicate existing ID")
+    known={u for r in rows for u in urls(r)}
+    rep={"new":0,"known":0,"rejected":0,"review":0,"conflicts":[]}
+    seen=set()
+    for b in dot["offers"]:
+        i=b.get("id")
+        if not isinstance(i,str) or not i or i.startswith("TEST-"): rep["conflicts"].append([i,"invalid ID"]);continue
+        if i in seen: rep["conflicts"].append([i,"duplicate input ID"]);continue
+        seen.add(i)
+        if i in ids or urls(b)&known: rep["known"]+=1;continue
+        st=validate(b,c)
+        if st=="reject": rep["rejected"]+=1;continue
+        r={k:copy.deepcopy(b[k]) for k in FIELDS if k in b}
+        r["added_on"]=b.get("added_on") or now.date().isoformat()
+        r["status"]=st
+        if num(r.get("price_pln")) and num(r.get("area_m2")) and r["area_m2"]>0:r["price_per_m2"]=round(r["price_pln"]/r["area_m2"],2)
+        if st=="unverified":rep["review"]+=1
+        rows.append(r);ids.add(i);known.update(urls(r));rep["new"]+=1
+    if rep["new"]:out["updated_at"]=now.isoformat()
+    return out,rep
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--base",default="DOM-oferty.json");p.add_argument("--dot",default="mieszkania.json");p.add_argument("--apply",action="store_true");p.add_argument("--limit",type=int,default=10);p.add_argument("--queue-only",action="store_true");args=p.parse_args()
-    base=load(args.base);today=datetime.now(WARSAW).date();index(base["offers"])
-    if args.queue_only:print(json.dumps(queue(base,today,args.limit),ensure_ascii=False));return
-    dot=load(args.dot)
-    if day(dot.get("updated_at"))!=today:raise ValueError("No current DOT export; no merge")
-    result,report=merge(base,dot,today)
-    summary=queue(result,today,args.limit,set(report["new"])|{i for i,_ in report["changed"]})
-    report["summary"]=summary
-    if args.apply and result!=base:
-        result["updated_at"]=datetime.now(WARSAW).isoformat()
-        dest=Path(args.base)
-        # Protect against concurrent changes to the local copy. Library version checks remain mandatory.
-        if load(dest)!=base:raise ValueError("Base changed")
-        temp=dest.with_suffix(".tmp");temp.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":"),allow_nan=False),encoding="utf-8");os.replace(temp,dest)
+    p=argparse.ArgumentParser();p.add_argument("--base",default="DOM-oferty.json");p.add_argument("--dot",default="mieszkania.json");p.add_argument("--apply",action="store_true");a=p.parse_args()
+    base=load(a.base);dot=load(a.dot);now=datetime.now(TZ);stamp=datetime.fromisoformat(dot["updated_at"].replace("Z","+00:00"))
+    if stamp.astimezone(TZ).date()!=now.date():raise ValueError("No current DOT export")
+    out,report=merge(base,dot,load(ROOT/"portal-config.json")["criteria"],now)
+    if a.apply and out!=base:
+        if load(a.base)!=base:raise ValueError("Base changed")
+        save(a.base,out)
     print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
