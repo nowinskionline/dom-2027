@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -21,15 +21,15 @@
   "views": {
     "wybrane": {
       "title": "Wybrane",
-      "description": "Twoja ręcznie tworzona lista mieszkań. Żadna oferta nie trafia tutaj automatycznie. Możesz wybierać i usuwać lokale bez usuwania ich z bazy."
+      "description": "Twoja ręcznie tworzona lista mieszkań. Wybierz Wszystkie, Najlepsze lub Do zdecydowania. Gwiazdka zmienia lokalny wybór, bez usuwania oferty z bazy."
     },
     "kryteria": {
       "title": "Spełniające kryteria",
-      "description": "Aktywne mieszkania w lewobrzeżnej Warszawie, od 90 m², do 2,2 mln zł i z co najmniej czterema pokojami. Wymagana jest winda lub parter. To filtr podstawowy, a nie rekomendacja zakupowa; nie ocenia garażu, łazienek ani komunikacji."
+      "description": "Aktywne mieszkania w lewobrzeżnej Warszawie, od 90 m², do 2,2 mln zł i z co najmniej czterema pokojami. Wymagana jest winda lub parter. To filtr podstawowy, a nie rekomendacja zakupowa; nie ocenia garażu, łazienek ani komunikacji. Ręcznie odrzucone lokale są wyłączone z tej listy."
     },
     "wszystkie": {
       "title": "Wszystkie mieszkania",
-      "description": "Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Wszystkie widoki ofert są posortowane malejąco po metrażu."
+      "description": "Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Wszystkie widoki ofert są posortowane malejąco po metrażu. Ręcznie odrzucone pozostają w bazie z osobnym tagiem."
     },
     "statusdom": {
       "title": "Dashboard",
@@ -62,5 +62,15 @@
     "skip_unchanged": true,
     "on_demand": true,
     "analyzer_enabled": false
+  },
+  "selection_filters": {
+    "all": "Wszystkie",
+    "preferred": "Najlepsze",
+    "undecided": "Do zdecydowania"
+  },
+  "selection_tags": {
+    "preferred": "Ręcznie wskazane najlepsze",
+    "undecided": "Ręczne – do zdecydowania",
+    "rejected": "Ręcznie usunięte"
   }
 }

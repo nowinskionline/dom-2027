@@ -6,3 +6,5 @@ Cykl wyłącznie w poniedziałek i piątek, Europe/Warsaw. Poza tym żadnych aut
 Przed publikacją: node tests/portal.test.js; python tests/test_import.py. Publikuj różnice na main z kontrolą SHA; sprawdź rzeczywiste Pages i wersję. Przy błędzie ponów raz. Nie uruchamiaj analizatora ani starych skryptów build. Uzupełnij stan.json tylko na podstawie rzeczywistych zmian lub błędów (dot, publication); nie publikuj wyłącznie dla nowego znacznika czasu; nie twórz dodatkowego zadania.
 08:00 poranna urbanistyka: niezależna od aplikacji, bez zmian bazy.
 Tryb testowy: python -m http.server 8000, otwórz /?test=1. Produkcja używa /?widok=wybrane. Testy nie zapisują prawdziwej bazy. Użytkownik może eksportować lokalne zmiany z portalu, wspólne zmiany zleca po ID.
+
+Selekcje w DOM-wybory.json scalaj po offer_id + source; DOT ich nie zmienia, ręczne odrzucenie ma pierwszeństwo. Przy imporcie arkusza mapuj URL do ID; brak dopasowania zgłoś, nie twórz oferty. Zachowuj poprzednie wersje w Git i Library.

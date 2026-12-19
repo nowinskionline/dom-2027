@@ -1,18 +1,18 @@
 # Use cases — v2
 Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../portal-config.json. Wszystkie UC są aktywne poza UC-008.
 ## UC-001 — Wybrane
-Cel: ręczna lista do decyzji. Reguła: tylko ręcznie wybrane ID, start pusty, stare wybory archiwalne. Akceptacja: gwiazdka dodaje/usuwa lokal; brak automatycznych wyborów; sortowanie metraż malejąco.
+Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie metraż malejąco.
 ## UC-002 — Spełniające kryteria
-Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, lewobrzeżna Warszawa, cena >0 i ≤2,2 mln, metraż ≥90, pokoje ≥4, winda true lub piętro 0. Akceptacja: parter bez windy przechodzi; piętro powyżej 0 bez windy lub z null odpada; progi włącznie; brak punktacji.
+Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, bez ręcznego rejected, lewobrzeżna Warszawa, cena >0 i ≤2,2 mln, metraż ≥90, pokoje ≥4, winda true lub piętro 0. Akceptacja: parter bez windy przechodzi; piętro powyżej 0 bez windy lub z null odpada; progi włącznie; brak punktacji.
 ## UC-003 — Wszystkie
-Cel: pełna baza. Reguła: jeden komponent tabeli, metraż malejąco; cztery statusy: Aktywne, Do weryfikacji, Ukryte, Do zadzwonienia. Akceptacja: można wybrać każdy filtr; duplikat potencjalny nie ginie, potwierdzony URL nie jest dodawany drugi raz; historia jest zachowana. Rezerwowane i nieaktywne stare rekordy widoczne jako Ukryte.
+Cel: pełna baza. Reguła: jeden komponent tabeli, metraż malejąco; cztery statusy: Aktywne, Do weryfikacji, Ukryte, Do zadzwonienia. Akceptacja: można wybrać każdy filtr; duplikat potencjalny nie ginie, potwierdzony URL nie jest dodawany drugi raz; historia jest zachowana; ręcznie odrzucone widoczne w pełnej bazie z tagiem, bez zmiany statusu źródłowego. Rezerwowane i nieaktywne stare rekordy widoczne jako Ukryte.
 ## UC-004 — Import i walidacja
 Cel: niewielki koszt tygodniowy (2 cykle zamiast 7). Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; komentarze i historia nie ulegają zmianie. Import od ostatniego udanego przebiegu, poniedziałek/piątek 06:00; 06:15 wyłącznie potwierdzenie, 06:30 synchronizacja tylko rzeczywistych różnic lub zaległego wdrożenia. Bez automatycznych działań w pozostałe dni; ręczne $dom-update działa natychmiast.
 ## UC-005 — Komentarze i wybory
-Cel: uwagi i ręczne decyzje po ID. Reguła: wspólne komentarze z JSON, lokalne notatki/wybory/statusy eksportowane i importowane na żądanie. Akceptacja: lokalny zapis nie obiecuje synchronizacji; UUID i historia wspólnych komentarzy zachowane.
+Cel: uwagi i ręczne decyzje po ID. Reguła: wspólne komentarze z JSON, lokalne notatki/wybory/statusy eksportowane i importowane na żądanie. Akceptacja: lokalny zapis nie obiecuje synchronizacji; UUID i historia wspólnych komentarzy zachowane. Selekcja po offer_id + source; powód zachowany; cofnięcie przez zmianę/usunięcie decyzji wspólnej, nie przez gwiazdkę. Automatyzacja nie nadpisuje manual.
 ## UC-006 — Dashboard, dokumentacja, wizja, wersje
 Cel: widoczność stanu bez nowej automatyzacji. Akceptacja: każdy widok ma 3–5 zdań opisu z konfiguracji; dashboard pokazuje liczby, kompletność i wersje; brak potwierdzenia nie oznacza sukcesu.
 ## UC-007 — Testy
-Cel: mały kontekst bez rzeczywistych ofert. Reguła: testowe-dane.json zawiera 5 fikcyjnych ofert i test_only=true; ?test=1 ładuje wyłącznie fixture, izolowany zapis w przeglądarce. Akceptacja: testy granic, sortowania, statusów i odrzucenia fixture przez importer.
+Cel: mały kontekst bez rzeczywistych ofert. Reguła: testowe-dane.json zawiera 5 fikcyjnych ofert i test_only=true; ?test=1 ładuje wyłącznie fixture, izolowany zapis w przeglądarce. Akceptacja: testy granic, sortowania, statusów, trzech kategorii selekcji, cofnięcia, veto i odrzucenia fixture przez importer.
 ## UC-008 — Analizator (WSTRZYMANY)
 Nie uruchamiać. Dotychczasowe kryteria, oceny i rewizje zachować w archiwum. Powrót tylko na wyraźne polecenie.

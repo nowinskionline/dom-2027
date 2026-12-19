@@ -18,3 +18,19 @@ console.log('OK: 5 fixtures, sortowanie, statusy, granice kryteriów, brak windy
 assert.equal(status(offers[0],{call_offer_ids:['TEST-001']}),'call');
 assert.equal(status(offers[0],{call_offer_ids:['TEST-001']},{'TEST-001':{call:false}}),'active');
 assert.equal(matches(offers[0],criteria,{call_offer_ids:['TEST-001']}),true);
+
+const {selectedRows,isSelected,manualSelection}=require('../app.js');
+const {choices}=require('../testowe-dane.json');
+assert.deepEqual(selectedRows(offers,choices).map(o=>o.id),['TEST-002','TEST-003']);
+assert.deepEqual(selectedRows(offers,choices,{},'preferred').map(o=>o.id),['TEST-003']);
+assert.deepEqual(selectedRows(offers,choices,{},'undecided').map(o=>o.id),['TEST-002']);
+assert.equal(matches(offers[0],criteria,choices),false);
+assert.equal(matches(offers[0],criteria,{...choices,selections:[]}),true);
+assert.equal(status(offers[0],choices),'active');
+assert.equal(isSelected(offers[0],choices,{'TEST-001':{fav:true}}),false);
+assert.equal(isSelected(offers[2],choices,{'TEST-003':{fav:false}}),false);
+assert.equal(isSelected(offers[2],choices),true);
+assert.equal(isSelected(offers[3],choices,{'TEST-004':{fav:true}}),true);
+assert.equal(selectedRows(offers,choices,{'TEST-004':{fav:true}},'all').length,3);
+assert.equal(manualSelection(offers[0],{selections:[{offer_id:'TEST-001',source:'analyzer',category:'preferred'},...choices.selections]}).category,'rejected');
+console.log('OK: selections, radio filters, manual veto, undo and legacy stars.');

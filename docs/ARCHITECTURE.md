@@ -1,7 +1,7 @@
 # Architektura v2
 DOT -> mieszkania.json -> deterministyczny importer -> DOM-oferty.json -> portal. DOT zbiera wyłącznie nowe oferty, walidator sprawdza poprawność i kwalifikację, skrypt scala przyrost bez AI. Jeden HTML i jeden komponent tabeli; dynamicznie czyta trzy aktywne pliki oraz konfigurację. Nie ładuje analiz.
 - DOM-oferty.json: offers, stałe ID, added_on, title, url, area_m2, price_pln, district, price_per_m2, rooms, floor, elevator (true/false/null), market, street/building_number/adres opcjonalnie, summary maks. 2–3 zdania, status. Starsze pola/historia zachowane, nie są obowiązkowe dla nowych rekordów.
-- DOM-wybory.json: ręczne wybory, statusy i reguły wykluczeń. Stare wybory archiwalne.
+- DOM-wybory.json: wybory, statusy i reguły wykluczeń. selections[]: offer_id, category (preferred/undecided/rejected), source (manual; przyszłościowo analyzer), reason (tekst/null), updated_at (ISO). Klucz logiczny offer_id + source; manual rejected ma veto nad automatem i gwiazdką. Wspólne decyzje niezależne od statusu oferty i lokalnych gwiazdek, nie dublować ich w selected_offer_ids. Stare wybory archiwalne.
 - DOM-komentarze.json: user_comments po ID i UUID.
 - mieszkania.json: eksport DOT, nie modyfikuj przez importer.
 - testowe-dane.json: pięć syntetycznych lokali; nigdy produkcja.

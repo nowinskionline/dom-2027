@@ -1,6 +1,104 @@
-{"schema_version":"1.0","updated_at":"2026-12-18T21:00:00+01:00","test_only":true,"offers":[
-{"id":"TEST-001","title":"Test – winda na 3. piętrze","url":"https://example.invalid/1","added_on":"2026-12-18","district":"Bielany","area_m2":128,"price_pln":2100000,"rooms":5,"floor":3,"elevator":true,"market":"wtórny","status":"active","summary":"Przykład fikcyjny, spełnia kryteria."},
-{"id":"TEST-002","title":"Test – brak informacji o windzie","url":"https://example.invalid/2","added_on":"2026-12-18","district":"Bemowo","area_m2":117,"price_pln":1950000,"rooms":4,"floor":3,"elevator":null,"market":"pierwotny","status":"unverified"},
-{"id":"TEST-003","title":"Test – parter bez windy","url":"https://example.invalid/3","added_on":"2026-12-18","district":"Ursynów","area_m2":90,"price_pln":2200000,"rooms":4,"floor":0,"elevator":false,"market":"wtórny","status":"active"},
-{"id":"TEST-004","title":"Test – telefon, bez windy","url":"https://example.invalid/4","added_on":"2026-12-18","district":"Włochy","area_m2":98,"price_pln":1490000,"rooms":4,"floor":1,"elevator":false,"market":"wtórny","status":"active","call_needed":true},
-{"id":"TEST-005","title":"Test – ukryte, poza budżetem","url":"https://example.invalid/5","added_on":"2026-12-18","district":"Ochota","area_m2":112,"price_pln":2300000,"rooms":4,"floor":2,"elevator":true,"market":"wtórny","status":"inactive"}]}
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-18T21:00:00+01:00",
+  "test_only": true,
+  "offers": [
+    {
+      "id": "TEST-001",
+      "title": "Test – winda na 3. piętrze",
+      "url": "https://example.invalid/1",
+      "added_on": "2026-12-18",
+      "district": "Bielany",
+      "area_m2": 128,
+      "price_pln": 2100000,
+      "rooms": 5,
+      "floor": 3,
+      "elevator": true,
+      "market": "wtórny",
+      "status": "active",
+      "summary": "Przykład fikcyjny, spełnia kryteria."
+    },
+    {
+      "id": "TEST-002",
+      "title": "Test – brak informacji o windzie",
+      "url": "https://example.invalid/2",
+      "added_on": "2026-12-18",
+      "district": "Bemowo",
+      "area_m2": 117,
+      "price_pln": 1950000,
+      "rooms": 4,
+      "floor": 3,
+      "elevator": null,
+      "market": "pierwotny",
+      "status": "unverified"
+    },
+    {
+      "id": "TEST-003",
+      "title": "Test – parter bez windy",
+      "url": "https://example.invalid/3",
+      "added_on": "2026-12-18",
+      "district": "Ursynów",
+      "area_m2": 90,
+      "price_pln": 2200000,
+      "rooms": 4,
+      "floor": 0,
+      "elevator": false,
+      "market": "wtórny",
+      "status": "active"
+    },
+    {
+      "id": "TEST-004",
+      "title": "Test – telefon, bez windy",
+      "url": "https://example.invalid/4",
+      "added_on": "2026-12-18",
+      "district": "Włochy",
+      "area_m2": 98,
+      "price_pln": 1490000,
+      "rooms": 4,
+      "floor": 1,
+      "elevator": false,
+      "market": "wtórny",
+      "status": "active",
+      "call_needed": true
+    },
+    {
+      "id": "TEST-005",
+      "title": "Test – ukryte, poza budżetem",
+      "url": "https://example.invalid/5",
+      "added_on": "2026-12-18",
+      "district": "Ochota",
+      "area_m2": 112,
+      "price_pln": 2300000,
+      "rooms": 4,
+      "floor": 2,
+      "elevator": true,
+      "market": "wtórny",
+      "status": "inactive"
+    }
+  ],
+  "choices": {
+    "selections": [
+      {
+        "offer_id": "TEST-001",
+        "category": "rejected",
+        "source": "manual",
+        "reason": "Przykład testowy",
+        "updated_at": "2026-12-19"
+      },
+      {
+        "offer_id": "TEST-002",
+        "category": "undecided",
+        "source": "manual",
+        "reason": "Przykład testowy",
+        "updated_at": "2026-12-19"
+      },
+      {
+        "offer_id": "TEST-003",
+        "category": "preferred",
+        "source": "manual",
+        "reason": "Przykład testowy",
+        "updated_at": "2026-12-19"
+      }
+    ]
+  }
+}
