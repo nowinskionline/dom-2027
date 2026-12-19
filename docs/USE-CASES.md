@@ -16,3 +16,6 @@ Cel: widoczność stanu bez nowej automatyzacji. Akceptacja: każdy widok ma 3�
 Cel: mały kontekst bez rzeczywistych ofert. Reguła: testowe-dane.json zawiera 5 fikcyjnych ofert i test_only=true; ?test=1 ładuje wyłącznie fixture, izolowany zapis w przeglądarce. Akceptacja: testy granic, sortowania, statusów, trzech kategorii selekcji, cofnięcia, veto i odrzucenia fixture przez importer.
 ## UC-008 — Analizator (WSTRZYMANY)
 Nie uruchamiać. Dotychczasowe kryteria, oceny i rewizje zachować w archiwum. Powrót tylko na wyraźne polecenie.
+
+## UC-009 — Wiedza
+Cel: porównywanie artykułu, pytań i odpowiedzi oraz wniosków obok siebie. Akceptacja: osobna zakładka i URL, trzy kolumny z pełną treścią i linkami, zachowane cykle i uwagi, poziome przewijanie na telefonie, brak rozwijanych sekcji; bez automatycznych zmian Analizatora. Brak pliku daje czytelny błąd.
