@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -30,6 +30,10 @@
     "wszystkie": {
       "title": "Wszystkie mieszkania",
       "description": "Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Wszystkie widoki ofert są posortowane malejąco po metrażu. Ręcznie odrzucone pozostają w bazie z osobnym tagiem."
+    },
+    "wiedza": {
+      "title": "Wiedza",
+      "description": "Artykuły, pytania i odpowiedzi oraz wnioski do rozmów o wyborze mieszkania. Hipotezy nie zmieniają kryteriów produkcyjnych Analizatora."
     },
     "statusdom": {
       "title": "Dashboard",
