@@ -23,7 +23,41 @@ function matches(o,c,choices={},flags={}){
   return manualSelection(o,choices)?.category!=='rejected' && o.status==='active' && status(o,choices,flags)!=='hidden' && number(o.area_m2)&&o.area_m2>=c.min_area_m2&&number(o.price_pln)&&o.price_pln>0&&o.price_pln<=c.max_price_pln&&number(o.rooms)&&o.rooms>=c.min_rooms&&c.districts.some(d=>norm(d)===norm(o.district))&&(o.elevator===true||o.floor===0);
 }
 function sorted(rows){return [...rows].sort((a,b)=>(b.area_m2??-1)-(a.area_m2??-1)||String(a.id).localeCompare(String(b.id)));}
-if(typeof module!=='undefined')module.exports={status,matches,sorted,missing,manualSelection,isSelected,selectedRows};
+// Markdown knowledge source: safe, limited renderer for headings, paragraphs and three-column tables.
+function knowledgeHtml(md){
+  const escape=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+  function inline(line){
+    const re=/(<br\s*\/?>|\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\))/gi;
+    let out='', pos=0;
+    for(const m of line.matchAll(re)){
+      out+=escape(line.slice(pos,m.index));
+      if(/^<br/i.test(m[0]))out+='<br>';
+      else if(m[2]!==undefined)out+='<strong>'+escape(m[2])+'</strong>';
+      else {try{const u=new URL(m[4]);out+=['http:','https:'].includes(u.protocol)?'<a href="'+escape(u.href)+'" target="_blank" rel="noopener noreferrer">'+escape(m[3])+'</a>':escape(m[0]);}catch{out+=escape(m[0]);}}
+      pos=m.index+m[0].length;
+    }
+    return out+escape(line.slice(pos));
+  }
+  const cells=line=>line.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,'|'));
+  const lines=String(md).replace(/\r/g,'').split('\n');let out='';
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();if(!line)continue;
+    if(/^\|/.test(line)&&/^\|/.test(lines[i+1]||'')&&cells(lines[i+1]).every(x=>/^:?-{3,}:?$/.test(x))){
+      const head=cells(line);i++;
+      out+='<div class="table-wrap knowledge-wrap"><table class="knowledge-table"><thead><tr>'+head.map(c=>'<th scope="col">'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';
+      while(i+1<lines.length&&/^\s*\|/.test(lines[i+1])){
+        const row=cells(lines[++i]);if(row.length!==head.length)throw Error('Niepoprawna liczba kolumn w tabeli Wiedza');
+        out+='<tr>'+row.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';
+      }
+      out+='</tbody></table></div>';continue;
+    }
+    const h=line.match(/^(#{1,6})\s+(.+)$/);
+    if(h){const level=Math.min(6,h[1].length+1);out+='<h'+level+'>'+inline(h[2])+'</h'+level+'>';}
+    else out+='<p>'+inline(line)+'</p>';
+  }
+  return out;
+}
+if(typeof module!=='undefined')module.exports={status,matches,sorted,missing,manualSelection,isSelected,selectedRows,knowledgeHtml};
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -64,13 +98,16 @@ function render(){
     }).join('')+'</tbody></table></div>':'<div class="empty">Brak mieszkań w tym widoku.</div>';
  }else{
  $('count').textContent='';
- if(v==='statusdom'){
+ if(v==='wiedza'){
+ $('body').textContent='Wczytywanie wiedzy…';
+ fetch('podsumowanie-rozmow.md',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(md=>{if(current()==='wiedza')$('body').innerHTML=knowledgeHtml(md)}).catch(e=>{if(current()==='wiedza')$('body').textContent='Nie udało się wczytać wiedzy: '+e.message});
+ }else if(v==='statusdom'){
  const statuses=Object.keys(statusLabels).map(k=>[statusLabels[k],db.offers.filter(o=>status(o,choices,f)===k).length]);
  const fields=['id','added_on','title','url','district','area_m2','price_pln','rooms','floor','elevator','market'],act=db.offers.filter(o=>status(o,choices,f)==='active');
  $('body').innerHTML='<div class="stats">'+[['Wszystkie',db.offers.length],['Spełniające',db.offers.filter(o=>matches(o,cfg.criteria,choices,f)).length],...statuses].map(([k,n])=>'<div><small>'+k+'</small><b>'+n+'</b></div>').join('')+'</div><h2>Kompletność aktywnych</h2><table>'+fields.map(k=>'<tr><td>'+k+'</td><td>'+act.filter(o=>!missing(o[k])).length+' / '+act.length+'</td></tr>').join('')+'</table><h2>Zadania i pliki</h2><p>DOT: '+esc(report?.dot||'brak potwierdzenia')+' · Publikacja: '+esc(report?.publication||'brak potwierdzenia')+'</p><p>Ostatni import: '+esc(db.updated_at)+' · Wybory: '+esc(choices.updated_at)+' · Komentarze: '+esc(comments.updated_at)+' · Portal '+esc(cfg.version)+'</p>';
  }else if(v==='dokumentacja')$('body').innerHTML='<ul class="docs">'+['PRODUCT','USE-CASES','ARCHITECTURE','OPERATIONS','CHANGELOG'].map(x=>'<li><a href="docs/'+x+'.md">'+x+'.md</a></li>').join('')+'<li><a href="AGENTS.md">AGENTS.md</a></li></ul>';
  else if(v==='wizja')$('body').innerHTML='<h2>Teraz: fakty i wybory</h2><p>Prosta baza, walidacja i ręczna lista. Żadnej punktacji.</p><h2>Później: finaliści</h2><p>Porównanie pełnego kosztu, układu, dojazdu i życia po 16:00; telefony i karta oględzin. Analizator pozostaje w archiwum. Wspólna prywatna baza to opcja tylko po potwierdzeniu potrzeby.</p><a href="docs/PRODUCT.md">Wizja produktu</a>';
- else $('body').innerHTML='<h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
+ else $('body').innerHTML='<h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
  }
 }
 function detail(id){const o=db.offers.find(x=>x.id===id);if(!o)return;let n=local.notes[id]??oldNotes[id]??'';const notes=Array.isArray(comments.user_comments?.[id])?comments.user_comments[id]:[];const manual=manualSelection(o,choices);
