@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.2.0 — 21.12.2026 (plan publikacji)
+Zakładka Wiedza: trzykolumnowa tabela z Markdown, cykle i linki do badań; bez zmian kryteriów i bazy.
 ## 2.1.0 — 19.12.2026
 Selekcja ręczna z Excela, trzy chipsy radio, tagi i powody; odrzucenia wykluczone z kryteriów, zachowane w bazie. 52 dopasowane URL-e (53 rekordy: 41 odrzuconych, 6 najlepszych, 6 do zdecydowania). Dwa URL-e Literackiej bez dopasowania; jedna para odrzuconych ma wspólny URL, jeden preferowany URL ma dwa istniejące rekordy — wybrano ID z podstawowym URL. DOM-0020 przeniesiono z głębokiej rezerwy do najlepszych. Bez rankingu i zmian harmonogramu.
 ## 19.12.2026 — harmonogram utrzymania
