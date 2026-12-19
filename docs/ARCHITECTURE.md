@@ -9,3 +9,6 @@ DOT -> mieszkania.json -> deterministyczny importer -> DOM-oferty.json -> portal
 - archive/: zamrożone analizy, wyniki, stare reguły i dokumentacja. DOM-dane.json pozostaje historyczną kopią Library.
 - index.html: jedyny HTML. DOM-2027.html nie jest już źródłem.
 GitHub i Library mają mieć ten sam model danych. Zachowuj historię Git, scalaj po ID/UUID z kontrolą wersji. Nie kopiuj pełnych JSON do promptu; używaj kodu.
+
+## Utrzymanie od 19.12.2026
+Cykl pn/pt (Europe/Warsaw): DOT 06:00, kontrola 06:15, synchronizacja 06:30. Kontrola jedynie potwierdza wynik, nie importuje. Synchronizacja bez rzeczywistych różnic lub zaległej publikacji jest no-op. Portal statyczny dostępny cały tydzień; $dom-update działa na żądanie. Poza cyklem bez automatycznych operacji, analizator wyłączony.

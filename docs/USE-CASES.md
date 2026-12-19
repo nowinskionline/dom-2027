@@ -7,7 +7,7 @@ Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, lewobrzeżna Warszawa
 ## UC-003 — Wszystkie
 Cel: pełna baza. Reguła: jeden komponent tabeli, metraż malejąco; cztery statusy: Aktywne, Do weryfikacji, Ukryte, Do zadzwonienia. Akceptacja: można wybrać każdy filtr; duplikat potencjalny nie ginie, potwierdzony URL nie jest dodawany drugi raz; historia jest zachowana. Rezerwowane i nieaktywne stare rekordy widoczne jako Ukryte.
 ## UC-004 — Import i walidacja
-Cel: niewielki koszt dzienny. Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; komentarze i historia nie ulegają zmianie.
+Cel: niewielki koszt tygodniowy (2 cykle zamiast 7). Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; komentarze i historia nie ulegają zmianie. Import od ostatniego udanego przebiegu, poniedziałek/piątek 06:00; 06:15 wyłącznie potwierdzenie, 06:30 synchronizacja tylko rzeczywistych różnic lub zaległego wdrożenia. Bez automatycznych działań w pozostałe dni; ręczne $dom-update działa natychmiast.
 ## UC-005 — Komentarze i wybory
 Cel: uwagi i ręczne decyzje po ID. Reguła: wspólne komentarze z JSON, lokalne notatki/wybory/statusy eksportowane i importowane na żądanie. Akceptacja: lokalny zapis nie obiecuje synchronizacji; UUID i historia wspólnych komentarzy zachowane.
 ## UC-006 — Dashboard, dokumentacja, wizja, wersje

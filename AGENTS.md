@@ -5,5 +5,6 @@ Pracuj po polsku. Zacznij od docs/PRODUCT.md i tylko właściwego UC w docs/USE-
 - Portal: jeden index.html, app.js, trzy tabele, bez rankingu. Komentarze i wybory zachowuj po ID/UUID.
 - Analizator: WSTRZYMANY. Żadnego uruchamiania, punktacji, audytów, Deep Dive, przeliczeń i odczytu archiwów w aktywnym cyklu.
 - Zmiany najpierw sprawdź na testowe-dane.json (?test=1); nigdy nie importuj danych testowych do produkcji.
-- Zachowaj najnowsze wersje danych Library i GitHub, scal po ID/UUID, nie nadpisuj konfliktów. Produkcja main o 06:30 Europe/Warsaw albo na żądanie; tylko różnice, bez force; sprawdź Pages i raportuj nierozwiązane błędy. Nie publikuj poczty, metadanych i danych dostępowych.
+- Zachowaj najnowsze wersje danych Library i GitHub, scal po ID/UUID, nie nadpisuj konfliktów. Produkcja main w poniedziałek i piątek o 06:30 Europe/Warsaw albo natychmiast na żądanie ($dom-update); tylko różnice, bez force; sprawdź Pages i raportuj nierozwiązane błędy. Nie publikuj poczty, metadanych i danych dostępowych.
+- Harmonogram: pn/pt 06:00 DOT (od ostatniego udanego importu), 06:15 tylko kontrola wyniku, 06:30 synchronizacja wyłącznie różnic; bez automatycznych operacji w inne dni. Brak zmian i zaległego wdrożenia = brak synchronizacji/publikacji. Portal dostępny cały tydzień; urbanistyka 08:00 bez zmian.
 - Aktualizuj use case, test i CHANGELOG razem ze zmianą. Nie buduj harnessu ani nowych agentów.

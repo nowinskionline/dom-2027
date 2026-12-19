@@ -1,13 +1,66 @@
 {
   "version": "2.0.0",
-  "criteria": {"min_area_m2":90,"max_price_pln":2200000,"min_rooms":4,"districts":["Bemowo","Bielany","Mokotów","Ochota","Śródmieście","Ursus","Ursynów","Wilanów","Włochy","Wola","Żoliborz"]},
+  "criteria": {
+    "min_area_m2": 90,
+    "max_price_pln": 2200000,
+    "min_rooms": 4,
+    "districts": [
+      "Bemowo",
+      "Bielany",
+      "Mokotów",
+      "Ochota",
+      "Śródmieście",
+      "Ursus",
+      "Ursynów",
+      "Wilanów",
+      "Włochy",
+      "Wola",
+      "Żoliborz"
+    ]
+  },
   "views": {
-    "wybrane":{"title":"Wybrane","description":"Twoja ręcznie tworzona lista mieszkań. Żadna oferta nie trafia tutaj automatycznie. Możesz wybierać i usuwać lokale bez usuwania ich z bazy."},
-    "kryteria":{"title":"Spełniające kryteria","description":"Aktywne mieszkania w lewobrzeżnej Warszawie, od 90 m², do 2,2 mln zł i z co najmniej czterema pokojami. Wymagana jest winda lub parter. To filtr podstawowy, a nie rekomendacja zakupowa; nie ocenia garażu, łazienek ani komunikacji."},
-    "wszystkie":{"title":"Wszystkie mieszkania","description":"Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Wszystkie widoki ofert są posortowane malejąco po metrażu."},
-    "statusdom":{"title":"Dashboard","description":"Panel pokazuje liczby ofert i kompletność podstawowych danych. Na dole znajdują się wersje plików i informacje o ostatnim imporcie. Brak potwierdzenia zadania nie jest traktowany jako sukces."},
-    "dokumentacja":{"title":"Dokumentacja","description":"Tu znajdują się zasady produktu, przypadki użycia i instrukcje utrzymania. Opisują również kryteria akceptacji dla przyszłych zmian. Zmiany powinny wynikać z tych dokumentów, a nie z historii rozmów."},
-    "wizja":{"title":"Wizja","description":"Celem jest zakup dobrego mieszkania rodzinnego przy pięciu minutach dziennej obsługi. Teraz najważniejsze są fakty i ręczna selekcja. W przyszłości można wrócić do porównania finalistów, szczegółowej oceny i planu oględzin."},
-    "wersje":{"title":"Historia wersji","description":"Tu zapisujemy istotne zmiany, ich zakres i przyczynę. Wersja portalu jest niezależna od daty importu mieszkań. Poprzednie wydania pozostają w historii Git."}
+    "wybrane": {
+      "title": "Wybrane",
+      "description": "Twoja ręcznie tworzona lista mieszkań. Żadna oferta nie trafia tutaj automatycznie. Możesz wybierać i usuwać lokale bez usuwania ich z bazy."
+    },
+    "kryteria": {
+      "title": "Spełniające kryteria",
+      "description": "Aktywne mieszkania w lewobrzeżnej Warszawie, od 90 m², do 2,2 mln zł i z co najmniej czterema pokojami. Wymagana jest winda lub parter. To filtr podstawowy, a nie rekomendacja zakupowa; nie ocenia garażu, łazienek ani komunikacji."
+    },
+    "wszystkie": {
+      "title": "Wszystkie mieszkania",
+      "description": "Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Wszystkie widoki ofert są posortowane malejąco po metrażu."
+    },
+    "statusdom": {
+      "title": "Dashboard",
+      "description": "Panel pokazuje liczby ofert i kompletność podstawowych danych. Na dole znajdują się wersje plików i informacje o ostatnim imporcie. Brak potwierdzenia zadania nie jest traktowany jako sukces."
+    },
+    "dokumentacja": {
+      "title": "Dokumentacja",
+      "description": "Tu znajdują się zasady produktu, przypadki użycia i instrukcje utrzymania. Opisują również kryteria akceptacji dla przyszłych zmian. Zmiany powinny wynikać z tych dokumentów, a nie z historii rozmów."
+    },
+    "wizja": {
+      "title": "Wizja",
+      "description": "Celem jest zakup dobrego mieszkania rodzinnego przy pięciu minutach dziennej obsługi. Teraz najważniejsze są fakty i ręczna selekcja. W przyszłości można wrócić do porównania finalistów, szczegółowej oceny i planu oględzin."
+    },
+    "wersje": {
+      "title": "Historia wersji",
+      "description": "Tu zapisujemy istotne zmiany, ich zakres i przyczynę. Wersja portalu jest niezależna od daty importu mieszkań. Poprzednie wydania pozostają w historii Git."
+    }
+  },
+  "maintenance": {
+    "timezone": "Europe/Warsaw",
+    "days": [
+      "MO",
+      "FR"
+    ],
+    "dot_import": "06:00",
+    "dot_check": "06:15",
+    "sync_publish": "06:30",
+    "check_only": true,
+    "import_since_last_success": true,
+    "skip_unchanged": true,
+    "on_demand": true,
+    "analyzer_enabled": false
   }
 }
