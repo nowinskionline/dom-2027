@@ -10,3 +10,5 @@ Pracuj po polsku. Zacznij od docs/PRODUCT.md i tylko właściwego UC w docs/USE-
 - Aktualizuj use case, test i CHANGELOG razem ze zmianą. Nie buduj harnessu ani nowych agentów.
 
 - Selections w DOM-wybory.json: zachowuj decyzje manual po offer_id + source, z powodem i datą; ręczne rejected ma veto. Nie dopisuj automatycznych rekomendacji przy zamrożonym analizatorze.
+
+- Wiedza: płaska tabela z aktualnego `podsumowanie-rozmow.md` z projektu „Rozmowy o Mieszkaniu - wiedza”; synchronizacja tylko w istniejącym cyklu pn/pt 06:30 lub na żądanie. Hipotezy nie zmieniają Analizatora.
