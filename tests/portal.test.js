@@ -34,3 +34,18 @@ assert.equal(isSelected(offers[3],choices,{'TEST-004':{fav:true}}),true);
 assert.equal(selectedRows(offers,choices,{'TEST-004':{fav:true}},'all').length,3);
 assert.equal(manualSelection(offers[0],{selections:[{offer_id:'TEST-001',source:'analyzer',category:'preferred'},...choices.selections]}).category,'rejected');
 console.log('OK: selections, radio filters, manual veto, undo and legacy stars.');
+
+const {knowledgeHtml}=require('../app.js');
+const md=require('node:fs').readFileSync(require('node:path').join(__dirname,'../podsumowanie-rozmow.md'),'utf8');
+const html=knowledgeHtml(md);
+assert.match(html,/<table class="knowledge-table">/);
+assert.match(html,/<th scope="col">Pytania i odpowiedzi<\/th>/);
+assert.match(html,/Dni 15–30/);
+assert.match(html,/https:\/\/pmc\.ncbi\.nlm\.nih\.gov/);
+assert.match(html,/<strong>Odpowiedzi:<\/strong> do uzupełnienia/);
+assert.equal((html.match(/<tbody>/g)||[]).length,1);
+assert.ok((html.match(/<tr>/g)||[]).length>=5);
+assert.doesNotMatch(knowledgeHtml('<script>alert(1)</script> [x](javascript:alert(1))'),/<script>|href="javascript:/i);
+assert.match(knowledgeHtml('| A | B | C |\n|---|---|---|\n| a \\| b | k | z |'),/<td>a \| b<\/td>/);
+assert.throws(()=>knowledgeHtml('| A | B | C |\n|---|---|---|\n| a | b |'),/kolumn/);
+console.log('OK: Wiedza, tabela Markdown, linki, pełna treść i bezpieczny rendering.');
