@@ -8,3 +8,5 @@ Przed publikacją: node tests/portal.test.js; python tests/test_import.py. Publi
 Tryb testowy: python -m http.server 8000, otwórz /?test=1. Produkcja używa /?widok=wybrane. Testy nie zapisują prawdziwej bazy. Użytkownik może eksportować lokalne zmiany z portalu, wspólne zmiany zleca po ID.
 
 Selekcje w DOM-wybory.json scalaj po offer_id + source; DOT ich nie zmienia, ręczne odrzucenie ma pierwszeństwo. Przy imporcie arkusza mapuj URL do ID; brak dopasowania zgłoś, nie twórz oferty. Zachowuj poprzednie wersje w Git i Library.
+
+W cyklu pn/pt 06:30 sprawdzaj także aktualny `podsumowanie-rozmow.md` w projekcie „Rozmowy o Mieszkaniu - wiedza” (źródło cyklu urbanistyki). Publikuj jego różnice w tym samym cyklu, niezależnie od przyrostu ofert. Nie modyfikuj treści źródła ani nie publikuj poza cyklem. Brak dostępu: zachowaj ostatnią wersję i zgłoś błąd.
