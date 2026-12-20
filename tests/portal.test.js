@@ -49,3 +49,15 @@ assert.doesNotMatch(knowledgeHtml('<script>alert(1)</script> [x](javascript:aler
 assert.match(knowledgeHtml('| A | B | C |\n|---|---|---|\n| a \\| b | k | z |'),/<td>a \| b<\/td>/);
 assert.throws(()=>knowledgeHtml('| A | B | C |\n|---|---|---|\n| a | b |'),/kolumn/);
 console.log('OK: Wiedza, tabela Markdown, linki, pełna treść i bezpieczny rendering.');
+
+const {sortHeader}=require('../app.js');
+const sample=[{id:'B',area_m2:100,price_pln:1000000,rooms:4,district:'Żoliborz',floor:0,elevator:false},{id:'A',area_m2:90,price_pln:200000,rooms:5,district:'Bemowo',floor:2,elevator:true},{id:'C',area_m2:null,price_pln:null}];
+assert.deepEqual(sorted(sample).map(o=>o.id),['B','A','C']);
+assert.deepEqual(sorted(sample,'price_pln','asc').map(o=>o.id),['A','B','C']);
+assert.deepEqual(sorted(sample,'price_pln','desc').map(o=>o.id),['B','A','C']);
+assert.deepEqual(sorted(sample,'floor','asc').map(o=>o.id),['B','A','C']);
+assert.deepEqual(sorted(sample,'district','asc').map(o=>o.id),['A','B','C']);
+assert.deepEqual(sorted(sample,'price_per_m2','asc').map(o=>o.id),['A','B','C']);
+assert.match(sortHeader('price_pln','asc'),/aria-sort="ascending"><button[^>]*data-sort="price_pln"/);
+assert.equal((sortHeader('area_m2','desc').match(/data-sort=/g)||[]).length,11);
+console.log('OK: sortowanie kolumn, kierunki, braki i nagłówki.');
