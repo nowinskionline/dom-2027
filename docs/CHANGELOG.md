@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.2.1 — 21.12.2026 (plan publikacji)
+W trzech tabelach ofert (Wybrane, Spełniające kryteria, Wszystkie) kliknięcie każdego nagłówka danych przełącza porządek rosnący/malejący, liczby sortowane numerycznie, braki na końcu, remisy po ID. Domyślnie metraż malejąco. Kolumna Akcje i kolejność artykułów Wiedzy bez sortowania. Kontrola aktualności ofert tylko w Wybranych w istniejącym cyklu.
 ## 2.2.0 — 21.12.2026 (plan publikacji)
 Zakładka Wiedza: trzykolumnowa tabela z Markdown, cykle i linki do badań; bez zmian kryteriów i bazy.
 ## 2.1.0 — 19.12.2026
