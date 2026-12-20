@@ -19,3 +19,7 @@ Nie uruchamiać. Dotychczasowe kryteria, oceny i rewizje zachować w archiwum. P
 
 ## UC-009 — Wiedza
 Cel: porównywanie artykułu, pytań i odpowiedzi oraz wniosków obok siebie. Akceptacja: osobna zakładka i URL, trzy kolumny z pełną treścią i linkami, zachowane cykle i uwagi, poziome przewijanie na telefonie, brak rozwijanych sekcji; bez automatycznych zmian Analizatora. Brak pliku daje czytelny błąd.
+
+W trzech tabelach ofert (Wybrane, Spełniające kryteria, Wszystkie) kliknięcie każdego nagłówka danych przełącza porządek rosnący/malejący, liczby sortowane numerycznie, braki na końcu, remisy po ID. Domyślnie metraż malejąco. Kolumna Akcje i kolejność artykułów Wiedzy bez sortowania.
+
+Kontrola aktualności starych ofert: wyłącznie w cyklu pn/pt 06:30 lub na żądanie, dla wspólnych ofert widocznych w „Wybrane” (wszystkie kategorie; selectedRows z app.js, bez lokalnych niesynchronizowanych gwiazdek; rejected ma veto). Sprawdź każdy unikalny URL raz; tylko dostępność, bez ponownego researchu parametrów, cen, ocen czy całej bazy. Potwierdzone wycofanie/sprzedaż/nieaktywność zapisz w DOM-oferty.json po ID, zachowując historię i wybory; blokada, timeout, ogólne przekierowanie lub niepewność nie są dowodem wycofania. Bez zmian przy niepewności, zgłoś wyniki/ograniczenia. Kontroluj przed decyzją no-op, ale same znaczniki czasu nie wymuszają publikacji. Nie zmieniaj roli DOT (tylko nowe oferty) ani kontroli 06:15 (tylko wynik importu); nie uruchamiaj dodatkowego joba.
