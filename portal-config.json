@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -29,7 +29,7 @@
     },
     "wszystkie": {
       "title": "Wszystkie mieszkania",
-      "description": "Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Wszystkie widoki ofert są posortowane malejąco po metrażu. Ręcznie odrzucone pozostają w bazie z osobnym tagiem."
+      "description": "Pełna baza ofert zebranych przez DOT, również ze starszymi wpisami i brakami danych. Filtruj po czterech statusach, aby ograniczyć listę. Domyślnie metraż malejąco; kliknij nagłówek, aby zmienić sortowanie. Ręcznie odrzucone pozostają w bazie z osobnym tagiem."
     },
     "wiedza": {
       "title": "Wiedza",
@@ -65,7 +65,8 @@
     "import_since_last_success": true,
     "skip_unchanged": true,
     "on_demand": true,
-    "analyzer_enabled": false
+    "analyzer_enabled": false,
+    "availability_check_scope": "wybrane"
   },
   "selection_filters": {
     "all": "Wszystkie",
