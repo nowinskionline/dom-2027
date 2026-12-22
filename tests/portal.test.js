@@ -61,3 +61,5 @@ assert.deepEqual(sorted(sample,'price_per_m2','asc').map(o=>o.id),['A','B','C'])
 assert.match(sortHeader('price_pln','asc'),/aria-sort="ascending"><button[^>]*data-sort="price_pln"/);
 assert.equal((sortHeader('area_m2','desc').match(/data-sort=/g)||[]).length,11);
 console.log('OK: sortowanie kolumn, kierunki, braki i nagłówki.');
+
+for(const [file,token] of [['app.js','porownanie-01.html'],['porownanie-01.html','?widok=wybrane']])assert.ok(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',file),'utf8').includes(token));
