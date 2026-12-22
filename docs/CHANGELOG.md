@@ -14,3 +14,7 @@ Pięć JSON, ranking rodzina-5, TOP 20, audyty i oddzielny szablon. Pełne wcze�
 
 - Audyt migracji: zachowano 11 historycznych oznaczeń „Do zadzwonienia” i ich powody w DOM-wybory.json; lokal może spełniać podstawowe kryteria mimo oznaczenia do telefonu.
 
+
+
+## 22.12.2026
+Porównanie 01 — samodzielny raport HTML trzech ofert, dostępny z nawigacji produkcyjnej.
