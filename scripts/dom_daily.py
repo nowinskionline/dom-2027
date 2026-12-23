@@ -24,10 +24,10 @@ def validate(o,c):
     if o.get("district") and o["district"].casefold() not in {d.casefold() for d in c["districts"]}: return "reject"
     if num(o.get("area_m2")) and o["area_m2"]<c["min_area_m2"]: return "reject"
     if num(o.get("price_pln")) and not 0<o["price_pln"]<=c["max_price_pln"]: return "reject"
-    if num(o.get("rooms")) and o["rooms"]<3: return "reject"
-    if o.get("rooms")==3 and not o.get("fourth_room_possible"): return "unverified"
+    if num(o.get("rooms")) and o["rooms"]<c["min_rooms"] and o["rooms"]!=3: return "reject"
+    if o.get("rooms")==3 and c["min_rooms"]>3: return "unverified"
     if any(o.get(k) is None or o.get(k)=="" for k in ("title","district","area_m2","price_pln","rooms","floor","elevator","market")) or not canon(o.get("url")): return "unverified"
-    if not all(num(o.get(k)) for k in ("area_m2","price_pln","rooms","floor")) or o.get("rooms")<4: return "unverified"
+    if not all(num(o.get(k)) for k in ("area_m2","price_pln","rooms","floor")) or o.get("rooms")<c["min_rooms"]: return "unverified"
     return "active" if o.get("status")=="active" else "unverified"
 def merge(base,dot,c,now):
     if base.get("test_only") or dot.get("test_only"): raise ValueError("Test data cannot be imported")
