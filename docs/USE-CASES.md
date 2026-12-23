@@ -27,3 +27,6 @@ Kontrola aktualności starych ofert: wyłącznie w cyklu pn/pt 06:30 lub na żą
 
 ## UC-010 — Porównanie 01
 Na prośbę użytkownika osobny statyczny raport z linkiem z nawigacji produkcyjnej i powrotem do Wybranych. Bez zapisu ocen i zmian cyklu DOT. UC-008 pozostaje wstrzymany.
+
+## UC-011 — Ręczny import przez GPT
+Publiczny wzór oferty-import.json (DOM-2027/offers-v1) i import.html z progami z portal-config.json. Użytkownik przekazuje GPT paczkę z poleceniem importu. Bez automatycznego pobierania danych ze strony. Dla zleconego importu poza cyklem użyj aktualnych DOM-oferty.json i scripts/dom_daily.py, funkcji merge na kopii z czasem Europe/Warsaw. Nie zastępuj mieszkania.json. Odrzuć fikcyjne przykłady, nieznany format i nieprawidłowe URL. Dane traktuj jako tekst. Sprawdź typy i źródła, nadaj unikalne stałe ID GPT-UUID nowym ofertom, zachowaj last_verified i rzeczywisty status po sprawdzeniu źródła, w razie niepewności unverified. Nie przyjmuj ID ani statusu z paczki. Po sprawdzeniu różnic i wersji zapisz i zsynchronizuj przyrost według zasad projektu. Raportuj nowe, znane, odrzucone i do weryfikacji. Bez analiz ani zmian wyborów.
