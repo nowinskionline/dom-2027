@@ -18,3 +18,6 @@ Pięć JSON, ranking rodzina-5, TOP 20, audyty i oddzielny szablon. Pełne wcze�
 
 ## 22.12.2026
 Porównanie 01 — samodzielny raport HTML trzech ofert, dostępny z nawigacji produkcyjnej.
+
+## 23.12.2026 · Import i kryteria
+Publiczny szablon ofert v1, polecenie dla AI i opis progów z konfiguracji. Import ręczny przez GPT.
