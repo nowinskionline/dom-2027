@@ -21,3 +21,6 @@ Porównanie 01 — samodzielny raport HTML trzech ofert, dostępny z nawigacji p
 
 ## 23.12.2026 · Import i kryteria
 Publiczny szablon ofert v1, polecenie dla AI i opis progów z konfiguracji. Import ręczny przez GPT.
+
+## 23.12.2026 · v2.3
+Dodano mapę architektury, granice ról, kontrakty przyszłych 3A/3B i odczyt progów 1B ze wspólnej konfiguracji. Bez migracji danych i zmian harmonogramów.
