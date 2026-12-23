@@ -1,0 +1,21 @@
+{
+  "format": "DOM-2027/offers-v1",
+  "offers": [
+    {
+      "title": "PRZYKŁAD – zastąp prawdziwą ofertą",
+      "url": "https://example.org/oferta/123",
+      "source": "Nazwa portalu",
+      "last_verified": "2026-12-23",
+      "district": "Bielany",
+      "street": null,
+      "building_number": null,
+      "area_m2": 103.5,
+      "price_pln": 1850000,
+      "rooms": 4,
+      "floor": 2,
+      "elevator": true,
+      "market": "wtórny",
+      "summary": "Krótki opis z ogłoszenia. Bez ocen i sugestii."
+    }
+  ]
+}
