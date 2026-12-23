@@ -1,19 +1,58 @@
-# Architektura v2
-DOT -> mieszkania.json -> deterministyczny importer -> DOM-oferty.json -> portal. DOT zbiera wyłącznie nowe oferty, walidator sprawdza poprawność i kwalifikację, skrypt scala przyrost bez AI. Jeden HTML i jeden komponent tabeli; dynamicznie czyta trzy aktywne pliki oraz konfigurację. Nie ładuje analiz.
+# DOM 2027 · Architektura techniczna v2.3
+
+Stan na 23.12.2026. [Mapa HLD](../architektura.html) · [Wizja](PRODUCT.md) · [Operacje](OPERATIONS.md) · [Przypadki i testy](USE-CASES.md)
+
+Jedna aplikacja, trzy obszary i siedem odpowiedzialności. 00 to obsługa polecenia przez GPT. Identyfikuje zakres, sprawdza wyniki każdego kroku i zgłasza braki. Brak trwałego rejestru zleceń. Granice są logiczne. Jeden proces może pełnić kilka ról.
+
+```mermaid
+flowchart TD
+    DOT["1A DOT"] -->|mieszkania.json| V["1B Walidator"]
+    EXT["Inne AI przez GPT"] -->|offers-v1| V
+    V -->|DOM-oferty.json| UI["2A Builder"]
+    D["1C Wstępna ręczna ocena"] -->|wybory i komentarze| UI
+    UI -->|zmienione pliki| PUB["2B Publisher"]
+    PUB --> WWW["GitHub Pages"]
+    V -.->|projekt · wskazane oferty| AN["3A Analizator"]
+    AN -.->|fakty i oceny| UI
+    AN -.->|na żądanie| BL["3B Bilans życia"]
+    BL -.-> CHAT["Tylko czat"]
+```
+
+## Własność i przepływ
+
+| Rola | Wejście i wynik | Granica |
+|---|---|---|
+| 1A DOT | Nowe źródła → mieszkania.json z historią | Wstępny filtr wyszukiwarki, bez ostatecznego rozstrzygnięcia i ocen |
+| 1B Walidator | Eksport DOT albo publiczny wzór przez GPT → DOM-oferty.json | Właściciel progów, identyfikacji, dostępności, deduplikacji i reguły kwalifikacji |
+| 1C Wstępna ręczna ocena | Decyzja osoby → DOM-wybory.json lub DOM-komentarze.json | Nie zmienia statusu źródłowego ani pomiarów |
+| 2A Builder | Gotowe dane, konfiguracja i materiały → widoki index.html, app.js, podstrony | Renderuje, sortuje, filtruje. Nie ustala progów ani nie publikuje |
+| 2B Publisher | Zmiany po kontroli wersji → commit i zweryfikowany adres WWW | Transport i kontrola publikacji, bez szukania ofert |
+
+## Kryteria i kompatybilność
+
+Jedynym źródłem liczbowych progów, listy dzielnic i przełącznika elevator_or_ground jest sekcja criteria w portal-config.json, logicznie należąca do 1B. DOT oraz instrukcje wyszukiwania korzystają z tych wartości. Import i kwalifikacja to odrębne decyzje. scripts/dom_daily.py sprawdza przyjęcie do bazy. Funkcja matches w app.js nadal technicznie wykonuje kwalifikację w przeglądarce na podstawie konfiguracji i widoczności. Zmiana progu nie wymaga edycji widoku. Nie przenosimy całej walidacji na serwer.
+
+Znane ID lub kanoniczny URL są pomijane przez przyrostowy import. Korekty wymagają osobnego scalenia. Wariant 3+1 pozostaje do weryfikacji przy obecnym progu czterech pokoi. Brak danych to null. Oferta może być aktywna i nie spełniać filtra. Widoczność uwzględnia veto ręczne oraz ukrycie. Opis kryteriów i szablon oferty-import.json są dostępne przez import.html (UC-011).
+
+## Zdarzenia w MVP
+
+Sygnałem jest zmiana treści pliku lub jawne zlecenie. Wykrywa ją obsługa danego cyklu lub polecenia. Sam zapis pliku nie uruchamia automatycznie usługi. Bez brokera, dodatkowych harmonogramów i kolejki. Przy ponowieniu sprawdź wersję i rzeczywistą różnicę. Publikacja po błędzie wymaga ponowienia wyłącznie niedokończonego kroku, o ile wejście pozostało aktualne.
+
+- Zmiana eksportu → 1B ocenia przyrost.
+- Zmiana ofert, wyborów, komentarzy, wiedzy lub widoku → 2A przygotowuje zmienioną część. Dynamiczne tabele nie wymagają generowania nowego HTML.
+- Gotowe pliki → 2B publikuje różnice i sprawdza adres. Brak potwierdzenia WWW oznacza niepełną realizację.
+- Zmiana ręcznej decyzji nie uruchamia ponownego wyszukiwania.
+
+## Interfejsy przyszłe · bez wdrożenia
+
+**3A Analizator.** Wejście to wybrane ID, rewizje ofert, źródła i wersja skali. Wynik na każde ID zawiera metrykę, wartość lub null, jednostkę, metodę, źródło, datę, wiarygodność, braki, ocenę i wersję reguły. Deklaracja oferenta i pomiar trasy mają osobne metody. Bez zatwierdzonych progów ocena pozostaje null. Docelowo tylko zatwierdzone fakty i oceny mogą zasilić 2A niezależnie od 3B. Bez zapisu do ofert, ręcznych wyborów i starych archiwów.
+
+**3B Bilans życia.** Wejście to wynik 3A i aktualne prywatne preferencje. Wyjście wyłącznie w czacie — zyski, koszty, kompromis i warunek zmiany rekomendacji. Zmiana preferencji nie wymaga ponownego pomiaru ani publikacji. Nie przesyłaj profilu, sugestii ani treści czatu do 2A, Git ani logów. Pełne porównanie wymaga oddzielnego potwierdzenia 3A i 3B. Nie myl braku danych z pominięciem modułu.
+
+## Zgodność stanu i archiwum
+
+Kod i dokumentacja wykonawcza są na main. Library zachowuje zgodne kopie robocze i dane. Przed zapisem odczytaj obie wersje i rozstrzygnij konflikt po ID/UUID. Nie zastępuj nowszej treści. DOM-2027.html, DOM-dane.json, dawne DOM-analizy.json i DOM-wyniki.json oraz instrukcje rankingowe pozostają historyczne. Raport 01 pozostaje osobną próbą. Zakres MVP nie obejmuje migracji katalogów.
 - DOM-oferty.json: offers, stałe ID, added_on, title, url, area_m2, price_pln, district, price_per_m2, rooms, floor, elevator (true/false/null), market, street/building_number/adres opcjonalnie, summary maks. 2–3 zdania, status. Starsze pola/historia zachowane, nie są obowiązkowe dla nowych rekordów.
 - DOM-wybory.json: wybory, statusy i reguły wykluczeń. selections[]: offer_id, category (preferred/undecided/rejected), source (manual; przyszłościowo analyzer), reason (tekst/null), updated_at (ISO). Klucz logiczny offer_id + source; manual rejected ma veto nad automatem i gwiazdką. Wspólne decyzje niezależne od statusu oferty i lokalnych gwiazdek, nie dublować ich w selected_offer_ids. Stare wybory archiwalne.
 - DOM-komentarze.json: user_comments po ID i UUID.
-- mieszkania.json: eksport DOT, nie modyfikuj przez importer.
 - testowe-dane.json: pięć syntetycznych lokali; nigdy produkcja.
-- portal-config.json: progi i opisy; app.js obsługuje wspólną tabelę.
-- archive/: zamrożone analizy, wyniki, stare reguły i dokumentacja. DOM-dane.json pozostaje historyczną kopią Library.
-- index.html: jedyny HTML. DOM-2027.html nie jest już źródłem.
-GitHub i Library mają mieć ten sam model danych. Zachowuj historię Git, scalaj po ID/UUID z kontrolą wersji. Nie kopiuj pełnych JSON do promptu; używaj kodu.
-
-## Utrzymanie od 19.12.2026
-Cykl pn/pt (Europe/Warsaw): DOT 06:00, kontrola 06:15, synchronizacja 06:30. Kontrola jedynie potwierdza wynik, nie importuje. Synchronizacja bez rzeczywistych różnic lub zaległej publikacji jest no-op. Portal statyczny dostępny cały tydzień; $dom-update działa na żądanie. Poza cyklem bez automatycznych operacji, analizator wyłączony.
-
-- Wiedza: adres `?widok=wiedza`, treść z jednego pliku `podsumowanie-rozmow.md` odczytywanego przez HTTP. Wspólny bezpieczny renderer Markdown pokazuje nagłówki, akapity i płaskie tabele; bez JSON-a wiedzy i bez zmiany kryteriów.
-
-- W trzech tabelach ofert (Wybrane, Spełniające kryteria, Wszystkie) kliknięcie każdego nagłówka danych przełącza porządek rosnący/malejący, liczby sortowane numerycznie, braki na końcu, remisy po ID. Domyślnie metraż malejąco. Kolumna Akcje i kolejność artykułów Wiedzy bez sortowania.
-- Kontrola aktualności starych ofert: wyłącznie w cyklu pn/pt 06:30 lub na żądanie, dla wspólnych ofert widocznych w „Wybrane” (wszystkie kategorie; selectedRows z app.js, bez lokalnych niesynchronizowanych gwiazdek; rejected ma veto). Sprawdź każdy unikalny URL raz; tylko dostępność, bez ponownego researchu parametrów, cen, ocen czy całej bazy. Potwierdzone wycofanie/sprzedaż/nieaktywność zapisz w DOM-oferty.json po ID, zachowując historię i wybory; blokada, timeout, ogólne przekierowanie lub niepewność nie są dowodem wycofania. Bez zmian przy niepewności, zgłoś wyniki/ograniczenia. Kontroluj przed decyzją no-op, ale same znaczniki czasu nie wymuszają publikacji. Nie zmieniaj roli DOT (tylko nowe oferty) ani kontroli 06:15 (tylko wynik importu); nie uruchamiaj dodatkowego joba.
