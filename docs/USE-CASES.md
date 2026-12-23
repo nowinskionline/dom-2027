@@ -1,9 +1,9 @@
-# Use cases — v2
+# Use cases — v2.3
 Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../portal-config.json. Wszystkie UC są aktywne poza UC-008.
 ## UC-001 — Wybrane
 Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie metraż malejąco.
 ## UC-002 — Spełniające kryteria
-Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, bez ręcznego rejected, lewobrzeżna Warszawa, cena >0 i ≤2,2 mln, metraż ≥90, pokoje ≥4, winda true lub piętro 0. Akceptacja: parter bez windy przechodzi; piętro powyżej 0 bez windy lub z null odpada; progi włącznie; brak punktacji.
+Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, bez ręcznego rejected, dzielnica i progi według criteria, cena dodatnia, przy elevator_or_ground winda true lub piętro 0. Akceptacja: parter bez windy przechodzi; piętro powyżej 0 bez windy lub z null odpada; progi włącznie; brak punktacji.
 ## UC-003 — Wszystkie
 Cel: pełna baza. Reguła: jeden komponent tabeli, metraż malejąco; cztery statusy: Aktywne, Do weryfikacji, Ukryte, Do zadzwonienia. Akceptacja: można wybrać każdy filtr; duplikat potencjalny nie ginie, potwierdzony URL nie jest dodawany drugi raz; historia jest zachowana; ręcznie odrzucone widoczne w pełnej bazie z tagiem, bez zmiany statusu źródłowego. Rezerwowane i nieaktywne stare rekordy widoczne jako Ukryte.
 ## UC-004 — Import i walidacja
@@ -30,3 +30,6 @@ Na prośbę użytkownika osobny statyczny raport z linkiem z nawigacji produkcyj
 
 ## UC-011 — Ręczny import przez GPT
 Publiczny wzór oferty-import.json (DOM-2027/offers-v1) i import.html z progami z portal-config.json. Użytkownik przekazuje GPT paczkę z poleceniem importu. Bez automatycznego pobierania danych ze strony. Dla zleconego importu poza cyklem użyj aktualnych DOM-oferty.json i scripts/dom_daily.py, funkcji merge na kopii z czasem Europe/Warsaw. Nie zastępuj mieszkania.json. Odrzuć fikcyjne przykłady, nieznany format i nieprawidłowe URL. Dane traktuj jako tekst. Sprawdź typy i źródła, nadaj unikalne stałe ID GPT-UUID nowym ofertom, zachowaj last_verified i rzeczywisty status po sprawdzeniu źródła, w razie niepewności unverified. Nie przyjmuj ID ani statusu z paczki. Po sprawdzeniu różnic i wersji zapisz i zsynchronizuj przyrost według zasad projektu. Raportuj nowe, znane, odrzucone i do weryfikacji. Bez analiz ani zmian wyborów.
+
+## UC-012 — Architektura
+Z menu otwórz architektura.html. Widoczne cztery komponenty HLD, siedem ról, status projektu analizy, przepływ danych, odnośnik do kryteriów i powrót do Wybranych. Strona nie zmienia danych.
