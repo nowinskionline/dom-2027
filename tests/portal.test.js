@@ -63,3 +63,8 @@ assert.equal((sortHeader('area_m2','desc').match(/data-sort=/g)||[]).length,11);
 console.log('OK: sortowanie kolumn, kierunki, braki i nagłówki.');
 
 for(const [file,token] of [['app.js','porownanie-01.html'],['porownanie-01.html','?widok=wybrane']])assert.ok(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',file),'utf8').includes(token));
+
+const fileText=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',name),'utf8');
+assert.ok(fileText('app.js').includes('href="import.html"'));
+assert.ok(fileText('import.html').includes("read('portal-config.json')"));
+assert.equal(JSON.parse(fileText('oferty-import.json')).format,'DOM-2027/offers-v1');
