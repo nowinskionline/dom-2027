@@ -68,3 +68,9 @@ const fileText=name=>require('node:fs').readFileSync(require('node:path').join(_
 assert.ok(fileText('app.js').includes('href="import.html"'));
 assert.ok(fileText('import.html').includes("read('portal-config.json')"));
 assert.equal(JSON.parse(fileText('oferty-import.json')).format,'DOM-2027/offers-v1');
+
+assert.ok(fileText('app.js').includes('href="architektura.html"'));
+for(const label of ['1A','1B','1C','2A','2B','3A','3B','Tylko projekt'])assert.ok(fileText('architektura.html').includes(label));
+const demo={id:'TEST-MVP',status:'active',district:criteria.districts[0],area_m2:criteria.min_area_m2,price_pln:criteria.max_price_pln,rooms:criteria.min_rooms,floor:1,elevator:false};
+assert.equal(matches(demo,criteria),false);
+assert.equal(matches(demo,{...criteria,elevator_or_ground:false}),true);
