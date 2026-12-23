@@ -4,8 +4,8 @@
 <p>Przekaż AI poniższe polecenie. Gotowy JSON wklej lub załącz w rozmowie z GPT w projekcie DOM 2027 i napisz <b>„Zaimportuj te oferty na portal”.</b></p>
 <a class="btn" href="oferty-import.json" download>Pobierz szablon JSON</a><a href="oferty-import.json">Otwórz JSON</a>
 <section><h2>Założenia Walidatora</h2><p id="threshold">Wczytuję aktualne progi…</p><p id="districts"></p>
-<ul><li><b>3+1</b> można zgłosić do sprawdzenia, jeśli rzut uzasadnia wydzielenie czwartego pokoju z oknem. Podaj dowód w opisie. Filtr wymaga czterech istniejących pokoi.</li>
-<li><b>Winda lub parter.</b> Brak windy na piętrze wyklucza z widoku „Spełniające kryteria”. Przy imporcie brak informacji o windzie kieruje ofertę do weryfikacji, także na parterze.</li>
+<ul><li><b>3+1</b> można zgłosić do sprawdzenia, jeśli rzut uzasadnia wydzielenie czwartego pokoju z oknem. Podaj dowód w opisie. Filtr liczy istniejące pokoje zgodnie z progiem powyżej.</li>
+<li id="lift"><b>Winda lub parter.</b> Brak windy na piętrze wyklucza z widoku „Spełniające kryteria”. Przy imporcie brak informacji o windzie kieruje ofertę do weryfikacji, także na parterze.</li>
 <li><b>Widoczność.</b> Filtr pokazuje aktywne oferty spełniające progi, bez ukrytych i ręcznie odrzuconych. Sam import nie gwarantuje obecności w tym widoku.</li>
 <li><b>Cena</b> dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.</li></ul>
 <small>Znane oferty pomijamy po ID lub adresie URL. Podobny adres sam w sobie nie dowodzi duplikatu. Brakujące dane podstawowe wymagają weryfikacji.</small></section>
@@ -18,11 +18,12 @@ const el=id=>document.getElementById(id);
 async function read(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json()}
 (async()=>{
 const c=(await read('portal-config.json')).criteria;
+el('lift').hidden=c.elevator_or_ground===false;
 const rules='Warszawa, mieszkania na sprzedaż. Minimum '+c.min_area_m2+' m², minimum '+c.min_rooms+' pokoje, cena lokalu powyżej 0 zł i do '+c.max_price_pln.toLocaleString('pl-PL')+' zł włącznie.';
 const areas='Dzielnice: '+c.districts.join(', ')+'.';
 el('threshold').textContent=rules;el('districts').textContent=areas;
 const sample=JSON.stringify(await read('oferty-import.json'),null,2);el('sample').textContent=sample;
-el('prompt').value=[rules,areas,'Wyszukaj aktualne oferty. Winda lub parter. Wyjątek 3+1 tylko z linkiem do rzutu i uzasadnieniem wydzielenia pokoju z oknem w summary. Zapisz rzeczywistą liczbę pokoi. Pomiń domy i segmenty. Usuń duplikaty.','Zwróć wyłącznie JSON według szablonu poniżej. Zastąp przykład prawdziwymi ofertami. Jeśli nie ma wyników, zwróć pustą tablicę offers w tym samym obiekcie. Wymagane title, url konkretnej oferty, source i last_verified w formacie RRRR-MM-DD. Brakujące pozostałe dane zapisz jako null. Nie zgaduj. Parter = 0, elevator = true/false/null, market = pierwotny lub wtórny. Kwoty w pełnych PLN bez spacji, metraż jako liczba. W summary podaj fakty i dopłaty, bez rekomendacji.',sample].join('\n\n');
+el('prompt').value=[rules,areas,'Wyszukaj aktualne oferty. '+(c.elevator_or_ground===false?'':'Winda lub parter. ')+'Wyjątek 3+1 tylko z linkiem do rzutu i uzasadnieniem wydzielenia pokoju z oknem w summary. Zapisz rzeczywistą liczbę pokoi. Pomiń domy i segmenty. Usuń duplikaty.','Zwróć wyłącznie JSON według szablonu poniżej. Zastąp przykład prawdziwymi ofertami. Jeśli nie ma wyników, zwróć pustą tablicę offers w tym samym obiekcie. Wymagane title, url konkretnej oferty, source i last_verified w formacie RRRR-MM-DD. Brakujące pozostałe dane zapisz jako null. Nie zgaduj. Parter = 0, elevator = true/false/null, market = pierwotny lub wtórny. Kwoty w pełnych PLN bez spacji, metraż jako liczba. W summary podaj fakty i dopłaty, bez rekomendacji.',sample].join('\n\n');
 el('copy').disabled=false;
 })().catch(()=>{el('prompt').value='Nie udało się pobrać danych. Odśwież stronę lub otwórz plik JSON.';if(el('threshold').textContent.includes('Wczytuję'))el('threshold').textContent='Nie udało się pobrać progów.'});
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').value);el('msg').textContent='Skopiowano.'}catch{el('prompt').select();el('msg').textContent='Skopiuj zaznaczony tekst.'}};
