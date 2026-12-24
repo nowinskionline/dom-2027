@@ -31,6 +31,8 @@ Na prośbę użytkownika osobny statyczny raport z linkiem z nawigacji produkcyj
 ## UC-011 — Ręczny import przez GPT
 Publiczny wzór oferty-import.json (DOM-2027/offers-v1) i import.html z progami z config/portal-config.json. Użytkownik przekazuje GPT paczkę z poleceniem importu. Bez automatycznego pobierania danych ze strony. Dla zleconego importu poza cyklem użyj aktualnych DOM-oferty.json i scripts/external.py zgodnie z contracts/offers-v1.schema.json na kopii z czasem Europe/Warsaw. Nie zastępuj mieszkania.json. Odrzuć fikcyjne przykłady, nieznany format i nieprawidłowe URL. Dane traktuj jako tekst. Sprawdź typy i źródła, nadaj unikalne stałe ID GPT-UUID nowym ofertom, zachowaj last_verified i rzeczywisty status po sprawdzeniu źródła, w razie niepewności unverified. Nie przyjmuj ID ani statusu z paczki. Po sprawdzeniu różnic i wersji zapisz i zsynchronizuj przyrost według zasad projektu. Raportuj nowe, znane, odrzucone i do weryfikacji. Bez analiz ani zmian wyborów.
 
+1A zewnętrzne AI otrzymuje pełny researcher.md z jednej budowy. 1B sprawdza paczkę i źródła. external.py nie otwiera URL. Nowe oferty z paczki dostają unverified, nawet z datą kontroli AI. Do widoku spełniających trafiają dopiero po niezależnym potwierdzeniu i spełnieniu filtra. Liczba review jest częścią new. Próbę syntetyczną wykonuj wyłącznie na kopii, bez synchronizacji danych. 2B sprawdza stronę i komplet plików po wdrożeniu.
+
 ## UC-012 — Architektura
 Z menu otwórz architektura.html. Widoczne cztery komponenty HLD, siedem ról, status projektu analizy, przepływ danych, odnośnik do kryteriów i powrót do Wybranych. Strona nie zmienia danych.
 

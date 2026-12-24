@@ -27,3 +27,6 @@ Dodano mapę architektury, granice ról, kontrakty przyszłych 3A/3B i odczyt pr
 
 ## 2.4 · 24.12.2026
 Foldery według odpowiedzialności, odrębne reguły kwalifikacji, schemat i korekty importu. Wspólny cykl kontroli i publikacji, kontrola treści po wdrożeniu. Analiza ma tylko puste katalogi.
+
+## 24.12.2026 · UC-011
+Publiczne polecenie z regułami i przykładem, validator.json z konfiguracji, import.schema.json jako kopia offers-v1. Kontrola WWW obejmuje pakiet i obie podstrony.
