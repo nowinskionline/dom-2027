@@ -41,11 +41,37 @@ rules=dict(criteria, instructions=[
 ])
 (out/'validator.json').write_text(json.dumps(rules,ensure_ascii=False,indent=2)+'\n')
 shutil.copy(out/'offers-v1.schema.json',out/'import.schema.json')
-base_prompt=Path('contracts/researcher.md').read_text()
-prompt=base_prompt
-for title,name in [('Reguły','validator.json'),('Schemat','import.schema.json'),('Przykład fikcyjny','oferty-import.json')]:
+base_prompt=Path('contracts/researcher.md').read_text().strip()
+import_notes=[
+    'Przy wyjątku 3+1 zachowaj faktyczną liczbę pokoi. Importer oznacza ofertę do weryfikacji. W opisie podaj link do rzutu i uzasadnienie wydzielenia pokoju z oknem.',
+    'Znany URL oraz powtórzenie URL w paczce są pomijane. Inny URL oznacza osobne ogłoszenie. Parametry reklamowe są pomijane przy porównaniu.',
+    'Sam import nie gwarantuje obecności w widoku „Spełniające kryteria”. Oferta wymaga potwierdzonej aktualności i spełnienia warunków filtra.',
+    'Cena dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu, jeśli są podane. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.'
+]
+if criteria.get('elevator_or_ground'):
+    import_notes.insert(1,'Winda lub parter. Brak windy na piętrze wyklucza z widoku „Spełniające kryteria”. Brak informacji o windzie kieruje ofertę do weryfikacji, także na parterze.')
+prompt=base_prompt+'\n\n## Aktualne kryteria Walidatora\n\n```json\n'+(out/'validator.json').read_text().strip()+'\n```\n'
+prompt+='\n## Uwagi dotyczące importu\n\n'+'\n'.join('- '+note for note in import_notes)+'\n'
+for title,name in [('JSON Schema','import.schema.json'),('Przykład fikcyjny','oferty-import.json')]:
     prompt+='\n## '+title+'\n\n```json\n'+(out/name).read_text().strip()+'\n```\n'
 (out/'researcher.md').write_text(prompt)
+
+# One shared prompt, three channel scopes. Resolve district groups from current criteria.
+search_config=json.loads(Path('config/research-channels.json').read_text())
+districts=criteria['districts']
+preferred=search_config['preferred_district_groups']
+if len(preferred)!=2 or len(search_config['channels'])!=3:raise SystemExit('Expected three search channels and two preferred district groups')
+groups=[[d for d in g if d in districts] for g in preferred]
+if len(set(groups[0]+groups[1]))!=len(groups[0]+groups[1]):raise SystemExit('Overlapping preferred district groups')
+groups.append([d for d in districts if d not in groups[0]+groups[1]])
+group_text='\n'.join('Grupa '+letter+': '+(', '.join(group) or 'brak dzielnic')+'.' for letter,group in zip('ABC',groups))
+full_sections=[]
+for i,channel in enumerate(search_config['channels'],1):
+    title=channel['title']
+    scope='## Zakres kanału '+str(i)+' · '+title+'\n\n'+'\n'.join('- '+line for line in channel['instructions'])
+    if i==1:scope+='\n\n'+group_text
+    full=scope+'\n\n'+prompt
+    full_sections.append(f'<section aria-labelledby="channel-{i}-heading">\n<h2 id="channel-{i}-heading">Pełny prompt {i} · {escape(title)}</h2>\n<pre id="full-prompt-{i}" class="full-prompt">{escape(full,quote=False)}</pre>\n</section>')
 
 # Render the complete import document at build time. Readers need no JS or extra requests.
 template=(out/'import.html').read_text()
@@ -61,9 +87,8 @@ parts={
     'VALIDATOR': escape((out/'validator.json').read_text().strip(),quote=False),
     'SCHEMA': escape((out/'import.schema.json').read_text().strip(),quote=False),
     'SAMPLE': escape((out/'oferty-import.json').read_text().strip(),quote=False),
-    'LIFT_NOTE': ('<li>Winda lub parter. Brak windy na piętrze wyklucza z widoku '
-                  '„Spełniające kryteria”. Brak informacji o windzie kieruje ofertę '
-                  'do weryfikacji, także na parterze.</li>' if criteria.get('elevator_or_ground') else '')
+    'IMPORT_NOTES': ''.join('<li>'+escape(note,quote=False)+'</li>' for note in import_notes),
+    'FULL_PROMPTS': '\n'.join(full_sections)
 }
 for key,value in parts.items():
     marker='@@'+key+'@@'

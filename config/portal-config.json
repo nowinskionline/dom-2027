@@ -1,5 +1,5 @@
 {
-  "version": "2.4.1",
+  "version": "2.4.2",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,

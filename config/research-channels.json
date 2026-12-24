@@ -1,0 +1,34 @@
+{
+  "preferred_district_groups": [
+    ["Wola", "Ochota", "Śródmieście", "Włochy", "Ursus"],
+    ["Mokotów", "Ursynów", "Wilanów"]
+  ],
+  "channels": [
+    {
+      "title": "Otodom i OLX",
+      "instructions": [
+        "Szukaj wyłącznie na otodom.pl i olx.pl. Uwzględnij ogłoszenia prywatne, szczególnie na OLX, oraz oferty pośredników.",
+        "Pracuj falami w trzech grupach dzielnic podanych niżej. W pierwszej rundzie sprawdź wszystkie dzielnice objęte aktualnymi kryteriami. W drugiej pogłęb najbardziej obiecujące wyniki.",
+        "Nie kończ po pierwszych 3–5 trafieniach. Sprawdź dalsze wyniki, jeśli zawierają potencjalnie pasujące oferty. Uwzględnij wyjątek 3+1 zgodnie ze wspólnymi regułami."
+      ]
+    },
+    {
+      "title": "Portale alternatywne, oferty prywatne i lokalne biura",
+      "instructions": [
+        "Pomiń całkowicie Otodom i OLX oraz bezpośrednie strony deweloperów i agregatory rynku pierwotnego przypisane do kanału 3.",
+        "Najpierw sprawdź adresowo.pl, nieruchomosci-online.pl oraz morizon.pl lub gratka.pl (traktuj tę parę jako jedno źródło). Następnie sięgnij po domiporta.pl, gethome.pl i obiecujące bezpośrednie strony warszawskich biur nieruchomości.",
+        "Możesz samodzielnie odkrywać inne wartościowe portale i publiczne źródła ofert, np. Sprzedajemy lub Lento, jeśli widzisz szansę na dodatkowe trafienia. Nie przeszukuj mechanicznie wszystkich kombinacji źródło–dzielnica.",
+        "Pierwszą rundą obejmij wszystkie dzielnice z aktualnych kryteriów. Pogłębiaj najbardziej obiecujące źródła. Nie kończ po kilku pierwszych trafieniach. Jeśli w ogłoszeniu podano sprzedaż bez pośrednika, zaznacz to krótko w summary."
+      ]
+    },
+    {
+      "title": "Rynek pierwotny i deweloperzy",
+      "instructions": [
+        "Szukaj wyłącznie mieszkań z rynku pierwotnego. Zacznij od rynekpierwotny.pl i stron deweloperów. tabelaofert.pl wykorzystaj jako uzupełnienie.",
+        "Sprawdź przede wszystkim warszawskie inwestycje Dom Development, ROBYG, Develii, Archicomu i Marvipolu. Możesz uwzględnić innego dewelopera, jeśli znajdziesz obiecującą ofertę zgodną z regułami. Obierz efektywne zapytania obejmujące wszystkie dzielnice z aktualnych kryteriów.",
+        "Preferuj lokale gotowe lub z oddaniem do końca III kwartału 2027. Późniejsze terminy są dopuszczalne. Jeżeli termin jest widoczny w ofercie, zapisz go krótko w summary.",
+        "Sprawdź dostępność konkretnego lokalu w wyszukiwarce lub tabeli dewelopera. Pomiń rezerwacje i sprzedaż. Uwzględnij 3+1 tylko zgodnie ze wspólnymi regułami, gdy dostępny jest rzut. Jeżeli widoczne są dopłaty za garaż lub komórkę oraz obowiązek ich zakupu, wpisz je w summary. Nie prowadź dodatkowego researchu w celu uzupełnienia braków."
+      ]
+    }
+  ]
+}

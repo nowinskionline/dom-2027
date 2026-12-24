@@ -20,6 +20,7 @@ section{margin:18px 0;padding:clamp(16px,4vw,28px);border:1px solid var(--line);
 .note{border-left:3px solid var(--green);padding:10px 14px;background:#edf5ef;border-radius:0 8px 8px 0}
 pre{margin:0;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;padding:14px;background:#f1f5f3;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2}
 .prompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.full-prompt{user-select:all;-webkit-user-select:all}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 ul{padding-left:22px;margin:8px 0 16px}
 li{margin:6px 0}
@@ -32,11 +33,11 @@ li{margin:6px 0}
 <header>
 <p class="eyebrow">DOM 2027 · wersja @@VERSION@@ · format ofert v1</p>
 <h1>Import i kryteria</h1>
-<p>Ta strona pozwala użyć dowolnego AI z dostępem do internetu jako źródła ofert dla DOM 2027. AI wyszukuje i sprawdza aktualność ogłoszeń, stosuje kryteria Walidatora, a następnie zwraca plik JSON gotowy do importu. Cała instrukcja znajduje się poniżej.</p>
-<p class="note"><strong>Jak używać?</strong> Przekaż AI całą treść strony. Gotowy plik JSON załącz w rozmowie w projekcie DOM 2027 z poleceniem „Zaimportuj te oferty na portal”.</p>
+<p>Trzy niezależne kanały wyszukiwania pomagają dotrzeć do ofert z dużych portali, alternatywnych źródeł i rynku pierwotnego. Każdy kanał stosuje te same kryteria Walidatora i kontrakt danych. Wspólna baza instrukcji znajduje się od razu poniżej, a po niej trzy kompletne prompty.</p>
+<p class="note"><strong>Jak używać?</strong> Skopiuj cały wybrany blok z sekcji „Gotowe prompty” i wklej go do AI z dostępem do internetu. Możesz uruchomić trzy różne AI równolegle. Gotowe pliki JSON załącz w rozmowie w projekcie DOM 2027 z poleceniem „Zaimportuj te oferty na portal”.</p>
 </header>
 <section aria-labelledby="prompt-heading">
-<h2 id="prompt-heading">Polecenie dla AI</h2>
+<h2 id="prompt-heading">Wspólny prompt · baza wszystkich kanałów</h2>
 <div id="prompt" class="prompt">@@PROMPT@@</div>
 </section>
 <section aria-labelledby="rules-heading">
@@ -46,13 +47,7 @@ li{margin:6px 0}
 <p class="muted">Reguły w formacie JSON obowiązujące przy wyszukiwaniu i przygotowaniu paczki.</p>
 <pre id="validator"><code>@@VALIDATOR@@</code></pre>
 <h3>Uwagi dotyczące importu</h3>
-<ul>
-<li>Przy wyjątku 3+1 zachowaj faktyczną liczbę pokoi. Importer oznacza ofertę do weryfikacji. W opisie podaj link do rzutu i uzasadnienie wydzielenia pokoju z oknem.</li>
-@@LIFT_NOTE@@
-<li>Znany URL oraz powtórzenie URL w paczce są pomijane. Inny URL oznacza osobne ogłoszenie. Parametry reklamowe są pomijane przy porównaniu.</li>
-<li>Sam import nie gwarantuje obecności w widoku „Spełniające kryteria”. Oferta wymaga potwierdzonej aktualności i spełnienia warunków filtra.</li>
-<li>Cena dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.</li>
-</ul>
+<ul id="import-notes">@@IMPORT_NOTES@@</ul>
 </section>
 <section aria-labelledby="schema-heading">
 <h2 id="schema-heading">JSON Schema · kontrakt danych</h2>
@@ -64,6 +59,11 @@ li{margin:6px 0}
 <p><strong>To przykład fikcyjny.</strong> Zastąp go zweryfikowanymi ofertami. Nie importuj przykładu. Gdy wyszukiwanie zakończyło się poprawnie i brak wyników, zwróć pustą tablicę <code>offers</code>.</p>
 <pre id="sample"><code>@@SAMPLE@@</code></pre>
 </section>
+<section aria-labelledby="channels-heading">
+<h2 id="channels-heading">Gotowe prompty</h2>
+<p>Każdy blok jest samodzielny i zawiera kompletną wspólną instrukcję, kryteria, uwagi, schemat i fikcyjny przykład. Skopiuj jeden cały blok.</p>
+</section>
+@@FULL_PROMPTS@@
 </main>
 </body>
 </html>
