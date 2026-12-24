@@ -53,10 +53,10 @@ def merge(base,dot,c,now):
     if rep["new"]:out["updated_at"]=now.isoformat()
     return out,rep
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--base",default="DOM-oferty.json");p.add_argument("--dot",default="mieszkania.json");p.add_argument("--apply",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--base",default="data/DOM-oferty.json");p.add_argument("--dot",default="mieszkania.json");p.add_argument("--apply",action="store_true");a=p.parse_args()
     base=load(a.base);dot=load(a.dot);now=datetime.now(TZ);stamp=datetime.fromisoformat(dot["updated_at"].replace("Z","+00:00"))
     if stamp.astimezone(TZ).date()!=now.date():raise ValueError("No current DOT export")
-    out,report=merge(base,dot,load(ROOT/"portal-config.json")["criteria"],now)
+    out,report=merge(base,dot,load(ROOT/"config/portal-config.json")["criteria"],now)
     if a.apply and out!=base:
         if load(a.base)!=base:raise ValueError("Base changed")
         save(a.base,out)

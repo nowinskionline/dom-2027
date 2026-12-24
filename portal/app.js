@@ -3,24 +3,9 @@ const statusLabels={active:'Aktywne',unverified:'Do weryfikacji',hidden:'Ukryte'
 const missing=v=>v===null||v===undefined||v==='';
 const norm=v=>String(v??'').trim().toLocaleLowerCase('pl');
 const number=v=>typeof v==='number'&&Number.isFinite(v);
-function status(o,choices={},flags={}){
-  const f=flags[o.id]||{};
-  if(f.hidden||['inactive','reserved','hidden','rejected','withdrawn'].includes(o.status)||(choices.blacklist||[]).some(b=>b.active!==false&&(b.type==='id'&&b.id===o.id||b.type==='street'&&norm(b.street)===norm(o.street)&&(!b.district||norm(b.district)===norm(o.district))||b.type==='investment'&&b.investment_id&&b.investment_id===o.investment_id)))return 'hidden';
-  if(f.call??(o.call_needed===true||o.status==='call'||(choices.call_offer_ids||[]).includes(o.id)))return 'call';
-  return o.status==='active'?'active':'unverified';
-}
-// Source-scoped selection: automation never overwrites a manual decision.
-function manualSelection(o,choices={}){return (choices.selections||[]).find(s=>s.offer_id===o.id&&s.source==='manual');}
-function isSelected(o,choices={},flags={}){
-  const manual=manualSelection(o,choices);
-  if(manual?.category==='rejected')return false;
-  return flags[o.id]?.fav??(['preferred','undecided'].includes(manual?.category)||(choices.selected_offer_ids||[]).includes(o.id));
-}
+const {status,manualSelection,isSelected,matches}=typeof module!=='undefined'?require('../scripts/criteria.js'):window.DOMRules;
 function selectedRows(rows,choices={},flags={},filter='all'){
   return sorted(rows.filter(o=>isSelected(o,choices,flags)&&(filter==='all'||manualSelection(o,choices)?.category===filter)));
-}
-function matches(o,c,choices={},flags={}){
-  return manualSelection(o,choices)?.category!=='rejected' && o.status==='active' && status(o,choices,flags)!=='hidden' && number(o.area_m2)&&o.area_m2>=c.min_area_m2&&number(o.price_pln)&&o.price_pln>0&&o.price_pln<=c.max_price_pln&&number(o.rooms)&&o.rooms>=c.min_rooms&&c.districts.some(d=>norm(d)===norm(o.district))&&(c.elevator_or_ground===false||o.elevator===true||o.floor===0);
 }
 const columns=[
  ['title','ID / nazwa'],['district','Dzielnica / adres'],['area_m2','m²'],['price_pln','Cena PLN'],['price_per_m2','PLN/m²'],['rooms','Pokoje'],['floor','Piętro'],['elevator','Winda'],['market','Rynek'],['added_on','Dodano'],['status','Status']
@@ -132,10 +117,10 @@ function render(){
  }else if(v==='statusdom'){
  const statuses=Object.keys(statusLabels).map(k=>[statusLabels[k],db.offers.filter(o=>status(o,choices,f)===k).length]);
  const fields=['id','added_on','title','url','district','area_m2','price_pln','rooms','floor','elevator','market'],act=db.offers.filter(o=>status(o,choices,f)==='active');
- $('body').innerHTML='<div class="stats">'+[['Wszystkie',db.offers.length],['Spełniające',db.offers.filter(o=>matches(o,cfg.criteria,choices,f)).length],...statuses].map(([k,n])=>'<div><small>'+k+'</small><b>'+n+'</b></div>').join('')+'</div><h2>Kompletność aktywnych</h2><table>'+fields.map(k=>'<tr><td>'+k+'</td><td>'+act.filter(o=>!missing(o[k])).length+' / '+act.length+'</td></tr>').join('')+'</table><h2>Zadania i pliki</h2><p>DOT: '+esc(report?.dot||'brak potwierdzenia')+' · Publikacja: '+esc(report?.publication||'brak potwierdzenia')+'</p><p>Ostatni import: '+esc(db.updated_at)+' · Wybory: '+esc(choices.updated_at)+' · Komentarze: '+esc(comments.updated_at)+' · Portal '+esc(cfg.version)+'</p>';
- }else if(v==='dokumentacja')$('body').innerHTML='<ul class="docs"><li><a href="architektura.html">Architektura · mapa i zakres v2.3</a></li>'+['PRODUCT','USE-CASES','ARCHITECTURE','OPERATIONS','CHANGELOG'].map(x=>'<li><a href="docs/'+x+'.md">'+x+'.md</a></li>').join('')+'<li><a href="AGENTS.md">AGENTS.md</a></li></ul>';
+ $('body').innerHTML='<div class="stats">'+[['Wszystkie',db.offers.length],['Spełniające',db.offers.filter(o=>matches(o,cfg.criteria,choices,f)).length],...statuses].map(([k,n])=>'<div><small>'+k+'</small><b>'+n+'</b></div>').join('')+'</div><h2>Kompletność aktywnych</h2><table>'+fields.map(k=>'<tr><td>'+k+'</td><td>'+act.filter(o=>!missing(o[k])).length+' / '+act.length+'</td></tr>').join('')+'</table><h2>Zadania i pliki</h2><p>DOT: '+esc(report?.dot||'brak potwierdzenia')+' · Publikacja: '+esc(report?.publication||'brak potwierdzenia')+'</p><p>Ostatnia zmiana ofert: '+esc(db.updated_at)+' · Wybory: '+esc(choices.updated_at)+' · Komentarze: '+esc(comments.updated_at)+' · Portal '+esc(cfg.version)+'</p>';
+ }else if(v==='dokumentacja')$('body').innerHTML='<ul class="docs"><li><a href="architektura.html">Architektura · mapa i zakres v2.4</a></li>'+['PRODUCT','USE-CASES','ARCHITECTURE','OPERATIONS','CHANGELOG'].map(x=>'<li><a href="docs/'+x+'.md">'+x+'.md</a></li>').join('')+'<li><a href="AGENTS.md">AGENTS.md</a></li></ul>';
  else if(v==='wizja')$('body').innerHTML='<h2>Teraz: fakty i wybory</h2><p>Prosta baza, walidacja i ręczna lista. Żadnej punktacji.</p><h2>Później: finaliści</h2><p>Porównanie pełnego kosztu, układu, dojazdu i życia po 16:00; telefony i karta oględzin. Analizator pozostaje w archiwum. Wspólna prywatna baza to opcja tylko po potwierdzeniu potrzeby.</p><a href="docs/PRODUCT.md">Wizja produktu</a>';
- else $('body').innerHTML='<h2>2.3</h2><p>Mapa architektury, wspólne progi Walidatora oraz rozdzielenie odpowiedzialności za dane i publikację.</p><h2>2.2.1</h2><p>Sortowanie kolumn tabel ofert; kontrola aktywności tylko w Wybranych.</p><h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
+ else $('body').innerHTML='<h2>2.4</h2><p>Kontrola spójności danych, schemat importu i katalogi analizy.</p><h2>2.3</h2><p>Mapa architektury, wspólne progi Walidatora oraz rozdzielenie odpowiedzialności za dane i publikację.</p><h2>2.2.1</h2><p>Sortowanie kolumn tabel ofert; kontrola aktywności tylko w Wybranych.</p><h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
  }
 }
 function detail(id){const o=db.offers.find(x=>x.id===id);if(!o)return;let n=local.notes[id]??oldNotes[id]??'';const notes=Array.isArray(comments.user_comments?.[id])?comments.user_comments[id]:[];const manual=manualSelection(o,choices);

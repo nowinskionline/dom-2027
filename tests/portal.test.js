@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
-const {matches,status,sorted}=require('../app.js');
-const {criteria}=require('../portal-config.json');
-const {offers,test_only}=require('../testowe-dane.json');
+const {matches,status,sorted}=require('../portal/app.js');
+const {criteria}=require('../config/portal-config.json');
+const {offers,test_only}=require('./testowe-dane.json');
 assert.equal(test_only,true);
 assert.equal(offers.length,5);
 assert.deepEqual(sorted(offers).map(o=>o.id),['TEST-001','TEST-002','TEST-005','TEST-004','TEST-003']);
@@ -19,8 +19,8 @@ assert.equal(status(offers[0],{call_offer_ids:['TEST-001']}),'call');
 assert.equal(status(offers[0],{call_offer_ids:['TEST-001']},{'TEST-001':{call:false}}),'active');
 assert.equal(matches(offers[0],criteria,{call_offer_ids:['TEST-001']}),true);
 
-const {selectedRows,isSelected,manualSelection}=require('../app.js');
-const {choices}=require('../testowe-dane.json');
+const {selectedRows,isSelected,manualSelection}=require('../portal/app.js');
+const {choices}=require('./testowe-dane.json');
 assert.deepEqual(selectedRows(offers,choices).map(o=>o.id),['TEST-002','TEST-003']);
 assert.deepEqual(selectedRows(offers,choices,{},'preferred').map(o=>o.id),['TEST-003']);
 assert.deepEqual(selectedRows(offers,choices,{},'undecided').map(o=>o.id),['TEST-002']);
@@ -35,7 +35,7 @@ assert.equal(selectedRows(offers,choices,{'TEST-004':{fav:true}},'all').length,3
 assert.equal(manualSelection(offers[0],{selections:[{offer_id:'TEST-001',source:'analyzer',category:'preferred'},...choices.selections]}).category,'rejected');
 console.log('OK: selections, radio filters, manual veto, undo and legacy stars.');
 
-const {knowledgeHtml}=require('../app.js');
+const {knowledgeHtml}=require('../portal/app.js');
 const md=require('node:fs').readFileSync(require('node:path').join(__dirname,'../podsumowanie-rozmow.md'),'utf8');
 const html=knowledgeHtml(md);
 assert.match(html,/<table class="knowledge-table">/);
@@ -50,7 +50,7 @@ assert.match(knowledgeHtml('| A | B | C |\n|---|---|---|\n| a \\| b | k | z |'),
 assert.throws(()=>knowledgeHtml('| A | B | C |\n|---|---|---|\n| a | b |'),/kolumn/);
 console.log('OK: Wiedza, tabela Markdown, linki, pełna treść i bezpieczny rendering.');
 
-const {sortHeader}=require('../app.js');
+const {sortHeader}=require('../portal/app.js');
 const sample=[{id:'B',area_m2:100,price_pln:1000000,rooms:4,district:'Żoliborz',floor:0,elevator:false},{id:'A',area_m2:90,price_pln:200000,rooms:5,district:'Bemowo',floor:2,elevator:true},{id:'C',area_m2:null,price_pln:null}];
 assert.deepEqual(sorted(sample).map(o=>o.id),['B','A','C']);
 assert.deepEqual(sorted(sample,'price_pln','asc').map(o=>o.id),['A','B','C']);
@@ -62,9 +62,9 @@ assert.match(sortHeader('price_pln','asc'),/aria-sort="ascending"><button[^>]*da
 assert.equal((sortHeader('area_m2','desc').match(/data-sort=/g)||[]).length,11);
 console.log('OK: sortowanie kolumn, kierunki, braki i nagłówki.');
 
-for(const [file,token] of [['app.js','porownanie-01.html'],['porownanie-01.html','?widok=wybrane']])assert.ok(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',file),'utf8').includes(token));
+for(const [file,token] of [['app.js','porownanie-01.html'],['porownanie-01.html','?widok=wybrane']])assert.ok(require('node:fs').readFileSync(require('node:path').join(__dirname,'..','portal',file),'utf8').includes(token));
 
-const fileText=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',name),'utf8');
+const fileText=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',name==='oferty-import.json'?'contracts':'portal',name),'utf8');
 assert.ok(fileText('app.js').includes('href="import.html"'));
 assert.ok(fileText('import.html').includes("read('portal-config.json')"));
 assert.equal(JSON.parse(fileText('oferty-import.json')).format,'DOM-2027/offers-v1');

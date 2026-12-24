@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "offers"
+  ],
+  "properties": {
+    "format": {
+      "const": "DOM-2027/offers-v1"
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "source",
+          "url",
+          "last_verified"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s]+$",
+            "format": "uri"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "last_verified": {
+            "type": "string",
+            "pattern": "\\S",
+            "format": "date"
+          },
+          "district": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "street": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "building_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "area_m2": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "price_pln": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "rooms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "floor": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "elevator": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "market": {
+            "enum": [
+              "pierwotny",
+              "wtórny",
+              null
+            ]
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

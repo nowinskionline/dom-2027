@@ -1,5 +1,4 @@
-# DOM 2027 v2
-Portal: https://nowinskionline.github.io/dom-2027/
-Test: https://nowinskionline.github.io/dom-2027/?test=1
-Instrukcje: AGENTS.md, docs/PRODUCT.md, docs/USE-CASES.md, docs/ARCHITECTURE.md, docs/OPERATIONS.md, docs/CHANGELOG.md.
-Test lokalny: node tests/portal.test.js i python tests/test_import.py. Uruchom python -m http.server 8000 i otwórz /?test=1.
+# DOM 2027
+[Portal](https://nowinskionline.github.io/dom-2027/) · [Mapa](https://nowinskionline.github.io/dom-2027/architektura.html) · [Operacje](docs/OPERATIONS.md) · [Architektura](docs/ARCHITECTURE.md)
+
+Dane w data/, kontrakty w contracts/, progi w config/, widoki w portal/, logika w scripts/. analysis/analizator/ i analysis/bilans-zycia/ są zarezerwowane. archive/ zawiera wyłącznie historię. Uruchom lokalnie w świeżej kopii przez `python scripts/release.py && python -m http.server 8000 -d site`. Nie dodawaj site/ do Git.

@@ -24,3 +24,6 @@ Publiczny szablon ofert v1, polecenie dla AI i opis progów z konfiguracji. Impo
 
 ## 23.12.2026 · v2.3
 Dodano mapę architektury, granice ról, kontrakty przyszłych 3A/3B i odczyt progów 1B ze wspólnej konfiguracji. Bez migracji danych i zmian harmonogramów.
+
+## 2.4 · 24.12.2026
+Foldery według odpowiedzialności, odrębne reguły kwalifikacji, schemat i korekty importu. Wspólny cykl kontroli i publikacji, kontrola treści po wdrożeniu. Analiza ma tylko puste katalogi.

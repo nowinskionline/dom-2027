@@ -6,8 +6,8 @@ from dom_daily import merge
 ROOT=Path(__file__).resolve().parents[1]
 class Tests(unittest.TestCase):
  def test_append(self):
-  data=json.loads((ROOT/"testowe-dane.json").read_text())
-  c=json.loads((ROOT/"portal-config.json").read_text())["criteria"]
+  data=json.loads((ROOT/"tests/testowe-dane.json").read_text())
+  c=json.loads((ROOT/"config/portal-config.json").read_text())["criteria"]
   rows=[{**o,"id":o["id"].replace("TEST","DOM")} for o in data["offers"]]
   base={"offers":[rows[0]],"updated_at":"old"}
   choices=json.loads(json.dumps(data["choices"])); before=json.dumps(choices,sort_keys=True)

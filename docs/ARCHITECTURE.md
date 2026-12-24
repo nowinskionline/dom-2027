@@ -1,6 +1,6 @@
-# DOM 2027 · Architektura techniczna v2.3
+# DOM 2027 · Architektura techniczna v2.4
 
-Stan na 23.12.2026. [Mapa HLD](../architektura.html) · [Wizja](PRODUCT.md) · [Operacje](OPERATIONS.md) · [Przypadki i testy](USE-CASES.md)
+Stan na 24.12.2026. [Mapa HLD](https://nowinskionline.github.io/dom-2027/architektura.html) · [Wizja](PRODUCT.md) · [Operacje](OPERATIONS.md) · [Przypadki i testy](USE-CASES.md)
 
 Jedna aplikacja, trzy obszary i siedem odpowiedzialności. 00 to obsługa polecenia przez GPT. Identyfikuje zakres, sprawdza wyniki każdego kroku i zgłasza braki. Brak trwałego rejestru zleceń. Granice są logiczne. Jeden proces może pełnić kilka ról.
 
@@ -30,7 +30,7 @@ flowchart TD
 
 ## Kryteria i kompatybilność
 
-Jedynym źródłem liczbowych progów, listy dzielnic i przełącznika elevator_or_ground jest sekcja criteria w portal-config.json, logicznie należąca do 1B. DOT oraz instrukcje wyszukiwania korzystają z tych wartości. Import i kwalifikacja to odrębne decyzje. scripts/dom_daily.py sprawdza przyjęcie do bazy. Funkcja matches w app.js nadal technicznie wykonuje kwalifikację w przeglądarce na podstawie konfiguracji i widoczności. Zmiana progu nie wymaga edycji widoku. Nie przenosimy całej walidacji na serwer.
+Jedynym źródłem liczbowych progów, listy dzielnic i przełącznika elevator_or_ground jest sekcja criteria w config/portal-config.json, logicznie należąca do 1B. DOT oraz instrukcje wyszukiwania korzystają z tych wartości. Import i kwalifikacja to odrębne decyzje. scripts/dom_daily.py sprawdza przyjęcie do bazy. Funkcja matches w scripts/criteria.js nadal technicznie wykonuje kwalifikację w przeglądarce na podstawie konfiguracji i widoczności. Zmiana progu nie wymaga edycji widoku. Nie przenosimy całej walidacji na serwer.
 
 Znane ID lub kanoniczny URL są pomijane przez przyrostowy import. Korekty wymagają osobnego scalenia. Wariant 3+1 pozostaje do weryfikacji przy obecnym progu czterech pokoi. Brak danych to null. Oferta może być aktywna i nie spełniać filtra. Widoczność uwzględnia veto ręczne oraz ukrycie. Opis kryteriów i szablon oferty-import.json są dostępne przez import.html (UC-011).
 
@@ -56,3 +56,5 @@ Kod i dokumentacja wykonawcza są na main. Library zachowuje zgodne kopie robocz
 - DOM-wybory.json: wybory, statusy i reguły wykluczeń. selections[]: offer_id, category (preferred/undecided/rejected), source (manual; przyszłościowo analyzer), reason (tekst/null), updated_at (ISO). Klucz logiczny offer_id + source; manual rejected ma veto nad automatem i gwiazdką. Wspólne decyzje niezależne od statusu oferty i lokalnych gwiazdek, nie dublować ich w selected_offer_ids. Stare wybory archiwalne.
 - DOM-komentarze.json: user_comments po ID i UUID.
 - testowe-dane.json: pięć syntetycznych lokali; nigdy produkcja.
+## Warstwa analizy
+Puste katalogi analysis/analizator/ oraz analysis/bilans-zycia/ zawierają tylko .gitkeep. Brak wykonania, harmonogramu i zapisu ocen. Progi czyta 1B. Portal odwołuje się do jego modułu criteria.js.
