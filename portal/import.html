@@ -8,7 +8,7 @@
 <li id="lift"><b>Winda lub parter.</b> Brak windy na piętrze wyklucza z widoku „Spełniające kryteria”. Przy imporcie brak informacji o windzie kieruje ofertę do weryfikacji, także na parterze.</li>
 <li><b>Widoczność.</b> Filtr pokazuje aktywne oferty spełniające progi, bez ukrytych i ręcznie odrzuconych. Sam import nie gwarantuje obecności w tym widoku.</li>
 <li><b>Cena</b> dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.</li></ul>
-<small>Znane oferty pomijamy po ID lub adresie URL. Podobny adres sam w sobie nie dowodzi duplikatu. Brakujące dane podstawowe wymagają weryfikacji.</small></section>
+<small>Przy imporcie z AI pomijamy URL znane w bazie lub powtórzone w paczce. Parametry reklamowe nie tworzą nowej oferty. Inny URL traktujemy jako osobne ogłoszenie, nawet jeśli opis jest identyczny. Każdy wpis musi być obiektem oferty. Sam link w tablicy unieważnia paczkę. Brakujące dane podstawowe wymagają weryfikacji.</small></section>
 <section><h2>Pliki dla AI</h2>
 <p><a href="researcher.md" download>Pobierz pełne polecenie</a> · <a href="validator.json">Reguły Walidatora</a> · <a href="import.schema.json">JSON Schema</a></p>
 <p>Wklej polecenie lub przekaż plik researcher.md do AI z dostępem do internetu. Zawiera reguły, schemat i przykład. Gotowy plik mieszkania-import.json załącz w GPT. Zmiana znanej oferty wymaga osobnego wskazania ID.</p><h2>Polecenie dla AI</h2><textarea id="prompt" aria-label="Polecenie dla AI" readonly rows="10">Wczytuję szablon…</textarea><button id="copy" disabled>Kopiuj polecenie z JSON</button><span id="msg" role="status"></span></section>

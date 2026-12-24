@@ -30,3 +30,6 @@ Foldery według odpowiedzialności, odrębne reguły kwalifikacji, schemat i kor
 
 ## 24.12.2026 · UC-011
 Publiczne polecenie z regułami i przykładem, validator.json z konfiguracji, import.schema.json jako kopia offers-v1. Kontrola WWW obejmuje pakiet i obie podstrony.
+
+## 24.12.2026 · UC-011 · Duplikaty
+Ujednolicono instrukcję AI i opis importu z regułą URL. Dodano testy znanych, nowych i mieszanych wpisów bez zmiany modelu danych.
