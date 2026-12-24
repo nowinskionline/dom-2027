@@ -45,3 +45,6 @@ Wspólna baza i trzy gotowe prompty generowane statycznie przy budowie portalu. 
 
 ## 2.4.3 · 24.12.2026 · UC-011
 Import zewnętrzny pomija błędne rekordy z diagnostyką i zachowuje poprawne. Dodano --simulate oraz last_import i import_id przy przyroście. Bez zmian progów i deduplikacji.
+
+## 24.12.2026 · UC-014 · Porównanie AI
+Dodano statyczne porównanie pełnych TOP 10 GPT i Gemini w dwóch kolumnach, datę, klikalne tytuły i link z nawigacji. Bez zmian danych ani automatyzacji.

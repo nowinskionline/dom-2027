@@ -16,7 +16,7 @@ if '--library' in sys.argv:
 if actual!=state['files']:raise SystemExit('Reconcile Library and GitHub before publishing')
 if '--www' in sys.argv:
     base=sys.argv[sys.argv.index('--www')+1].rstrip('/')+'/'
-    for name in files+['index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','oferty-import.json','validator.json','import.schema.json','researcher.md']:
+    for name in files+['index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md']:
         if urlopen(base+name+'?v='+os.getenv('GITHUB_SHA','check'),timeout=20).read()!=Path('site',name).read_bytes():raise SystemExit('Mismatch '+name)
     print('WWW verified')
     sys.exit()

@@ -49,3 +49,6 @@ Zatwierdzony format pilotażu: A – ocena standardowa ośmiu obszarów, B – p
 Proces: tylko jawne polecenie audytu wskazanego mieszkania w GPT, publikacja na polecenie użytkownika. Przy kolejnych raportach dopisz sekcję do portal/audyty.html; bez zmiany bazy i automatycznego odświeżania historii. W przypadku jawnej korekty zachowaj historię Git i datę raportu. Strona statyczna jest jedynym źródłem publikowanego raportu. Audyt nie importuje oferty ani nie zmienia statusów, wyborów, kwalifikacji lub ocen w JSON. UC-008 pozostaje wstrzymany i harmonogram pozostaje bez zmian. Bez publikacji prywatnych odpowiedzi i adresu mieszkania referencyjnego.
 
 Akceptacja: cztery niezależne sekcje z A/B/C, źródłami, obydwie metasekcje, widoczny link „Audyty” i powrót do Wybranych, zachowane Porównanie 01 i inne widoki. Sprawdź zbudowaną stronę i dokładną zgodność audyty.html na WWW po publikacji.
+
+## UC-014 — Porównanie AI
+Statyczny raport z 24.12.2026: TOP 10 GPT i TOP 10 Gemini obok siebie, pełna treść obu rankingów i klikalne tytuły wszystkich ofert. Z nawigacji produkcyjnej „Porównanie AI” prowadzi do porownanie-ai.html; odnośnik powrotny prowadzi do Wybranych. Bez zmian JSON, statusów, wyborów, ocen, harmonogramu ani uruchomienia Analizatora. Raport jest migawką, nie rankingiem odświeżanym automatycznie. Kontrola WWW obejmuje zgodność pliku po publikacji.

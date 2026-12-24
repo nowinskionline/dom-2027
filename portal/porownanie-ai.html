@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porównanie AI · 24.12.2026 · DOM 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:Arial,Helvetica,sans-serif;font-size:clamp(14px,.84vw,26px);color:#18202a;background:#fff}
+body{margin:0}
+.page-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 1.05rem;border-bottom:1px solid #aeb8c2;font-size:.95rem;background:#fff}
+.page-bar p{margin:0;font-weight:600}
+.page-bar time{white-space:nowrap;color:#526174}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.panel{min-width:0;padding:0 1.05rem 2rem}
+.panel+.panel{border-left:2px solid #aeb8c2}
+h1{position:sticky;top:0;z-index:2;margin:0 -1.05rem 1rem;padding:.7rem 1.05rem;background:#fff;border-bottom:2px solid #18202a;font-size:1.75rem;line-height:1.2}
+article{line-height:1.45;overflow-wrap:anywhere}
+h2{font-size:1.32rem;line-height:1.25;margin:1.6rem 0 .65rem}
+h3{font-size:1.1rem;line-height:1.35;margin:1.2rem 0 .5rem}
+p{margin:.5rem 0 1rem}
+a{color:#175a9a;text-decoration:underline;text-underline-offset:.14em}
+a:focus-visible{outline:2px solid #175a9a;outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:auto;font-size:.95rem;line-height:1.35;margin:0 0 1rem}
+th,td{border-bottom:1px solid #b9c3cf;padding:.55rem .36rem;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:#e8edf2;font-weight:700}
+tbody tr:nth-child(even){background:#f6f8fa}
+article>table:first-child{table-layout:fixed}
+article>table:first-child th:nth-child(1){width:4.5%}
+article>table:first-child th:nth-child(2){width:20%}
+article>table:first-child th:nth-child(3){width:10%}
+article>table:first-child th:nth-child(4){width:7%}
+article>table:first-child th:nth-child(5){width:11%}
+article>table:first-child th:nth-child(6){width:9%}
+article>table:first-child th:nth-child(7){width:15%}
+article>table:first-child th:nth-child(8){width:23.5%}
+article>table:first-child :is(th,td):nth-child(1){text-align:center}
+article>table:first-child :is(th,td):nth-child(4){white-space:nowrap; font-variant-numeric:tabular-nums}
+ol,ul{padding-left:1.25rem;margin:.5rem 0 1rem}
+li{margin-bottom:.55rem}
+li>ul{margin-top:.45rem}
+code{font:inherit;background:#f0f3f5;padding:.06em .2em}
+@media(min-width:1000px){article>table:first-child th{font-size:.92em}}
+@media(max-width:999px){main{grid-template-columns:1fr}.panel+.panel{border-left:0;border-top:3px solid #aeb8c2}.panel{padding:0 .7rem 1.3rem}h1{margin-left:-.7rem;margin-right:-.7rem;padding-left:.7rem;padding-right:.7rem}article>table:first-child{table-layout:auto}table{font-size:.85rem}}
+@media(max-width:650px){article{overflow-x:auto}article>table:first-child{min-width:690px}}
+@media print{h1{position:static}main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:root{font-size:9pt}tr{break-inside:avoid}}
+</style>
+</head>
+<body><header class="page-bar"><a href="index.html?widok=wybrane">← DOM 2027</a><p>Porównanie AI</p><time datetime="2026-12-24">24.12.2026</time></header><main><section class="panel"><h1>TOP 10 GPT</h1><article><table>
+<thead>
+<tr>
+<th align="right">Rank</th>
+<th>ID / Tytuł</th>
+<th>Dzielnica</th>
+<th align="right">m²</th>
+<th>Pokoje / Łazienki</th>
+<th>Piętro / Winda</th>
+<th>Rondo ONZ</th>
+<th>Ryzyka / Braki w danych</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><a href="https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/50024187">DOM-0020 – Przy Bażantarni</a></td>
+<td>Ursynów</td>
+<td align="right">113</td>
+<td>4 / 2</td>
+<td>1 / Tak</td>
+<td>30–40 min</td>
+<td>Stan techniczny i ekspozycja</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><a href="https://www.otodom.pl/pl/oferta/5-pokoi-metro-dla-rodziny-bielany-ID4B2mC">DOM-0006 – Wólczyńska</a></td>
+<td>Bielany</td>
+<td align="right">107,12</td>
+<td>5 / 2</td>
+<td>1 / Tak</td>
+<td>30–40 min</td>
+<td>Odległość od szkoły i hałas uliczny</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><a href="https://www.morizon.pl/oferta/sprzedaz-mieszkanie-warszawa-bemowo-ksiecia-boleslawa-121m2-mzn2048451335">DOM-0001 – Księcia Bolesława 7E</a></td>
+<td>Bemowo</td>
+<td align="right">121,49</td>
+<td>4 / 2</td>
+<td>5–6 / Tak</td>
+<td>30–45 min</td>
+<td>Dwa poziomy i schody wewnętrzne</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><a href="https://aperioestate.pl/nieruchomosci/mieszkanie-na-sprzedaz/warszawa-ursynow-imielin/331">DOM-0005 – Alternatywy</a></td>
+<td>Ursynów</td>
+<td align="right">119,45</td>
+<td>4 / 2</td>
+<td>5 / Tak</td>
+<td>35–45 min</td>
+<td>Dojście do metra i otoczenie POW</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><a href="https://www.otodom.pl/pl/oferta/przestrzen-bez-kompromisow-3-lazienki-2-balkony-i-mozliwosc-5-pokoi-ID4EgLz">DOM-0041 – Szareckiego</a></td>
+<td>Bemowo</td>
+<td align="right">110,72</td>
+<td>4 / 3</td>
+<td>9 / Tak</td>
+<td>30–40 min</td>
+<td>Wysokie piętro i sprawność wind</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><a href="https://www.otodom.pl/pl/oferta/komfortowe-4-pokoje-na-miasteczku-wilanow-ID4DOuU">EXT-e8515edb07 – Klimczaka</a></td>
+<td>Wilanów</td>
+<td align="right">123,43</td>
+<td>4 / 2*</td>
+<td>1 / Tak</td>
+<td>40–50 min</td>
+<td>Rozbieżność ceny i dłuższy dojazd</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><a href="https://www.otodom.pl/pl/oferta/okazja-133-m-4-pok-stegny-2-balkony-2-lazienki-garaz-ID4DX3b">DOM-0013 – Śródziemnomorska</a></td>
+<td>Mokotów</td>
+<td align="right">133</td>
+<td>4 / 2</td>
+<td>2 / Tak</td>
+<td>30–45 min</td>
+<td>Położenie względem arterii</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><a href="https://www.otodom.pl/pl/oferta/4-pokoje-104-m-kuchnia-z-oknem-2-lazienki-ostoja-wilanow-ID4EwlB">Ostoja Wilanów</a></td>
+<td>Wilanów</td>
+<td align="right">104,23</td>
+<td>4 / 2</td>
+<td>1 / —</td>
+<td>40–50 min</td>
+<td><strong>Do weryfikacji – winda i adres</strong></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><a href="https://www.otodom.pl/pl/oferta/0-prowizji-115m2-3-pokoje-2-lazienki-garaz-ID4Ei8A">DOM-0145 – Słomińskiego 17</a></td>
+<td>Śródmieście</td>
+<td align="right">114,5</td>
+<td>3+1 / 2</td>
+<td>4 / Tak</td>
+<td>15–25 min</td>
+<td><strong>Do weryfikacji – okno i podział</strong>, hałas</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><a href="https://www.otodom.pl/pl/oferta/4-pokoje-91-42-m2-swietna-lokalizacja-2-lazienki-0-prowizji-ID4BOr1">DOM-0148 – Wschodu Słońca</a></td>
+<td>Włochy</td>
+<td align="right">91,42</td>
+<td>4 / 2</td>
+<td>1 / Tak</td>
+<td>25–40 min</td>
+<td><strong>Do weryfikacji – trasy spacerowe i edukacja</strong></td>
+</tr>
+</tbody></table>
+<p>* Przy Klimczaka trzeba potwierdzić, czy ogłoszenie pośrednika dotyczy tego samego lokalu. Znak „—” oznacza brak danych.</p>
+<h2>DOM 2027 — TOP 10 mieszkań dla rodziny 2+2 z dużym psem</h2>
+<p>Ranking powstał na podstawie 209 rekordów z eksportu z 24 grudnia 2026 r. oraz opisów wybranych ogłoszeń. Pominięto wpisy ukryte i ręcznie usunięte. Priorytetem była codzienność z trzylatkiem, niemowlęciem i psem ważącym około 40 kg w perspektywie 2–10 lat.</p>
+<p>Czasy dojazdu komunikacją publiczną obejmują dojście i przesiadki w porannym szczycie. To szacunki bez indywidualnej symulacji rozkładów. Dla każdej oferty trzeba potwierdzić aktualność, możliwość przeprowadzki do sierpnia 2027 r. oraz trasy piesze do szkół, przedszkoli i zieleni.</p>
+<h2>Dlaczego te mieszkania?</h2>
+<h3>1. Przy Bażantarni — 1 899 000 zł</h3>
+<p>Najbardziej kompletny kandydat. Dwie łazienki, osobna pralnia, pierwsze piętro, metro około 600–700 m od domu i bliskość Lasu Kabackiego ułatwiają codzienność z dziećmi i długie spacery z psem.</p>
+<h3>2. Wólczyńska — 1 899 000 zł</h3>
+<p>Pięć pokoi daje elastyczność na kolejne dziesięć lat. Garderoba i pomieszczenie gospodarcze ułatwią przechowywanie wózka i sprzętu, a do jednej z pobliskich szkół jest około kilometra.</p>
+<h3>3. Księcia Bolesława 7E — 1 750 000 zł</h3>
+<p>Fort Bema z dużym placem zabaw leży około 650 m od budynku. Ponad 120 m² w tej cenie to mocny argument, ale schody mogą utrudniać życie z niemowlęciem i starszym psem.</p>
+<h3>4. Alternatywy — 1 890 000 zł</h3>
+<p>Osobna kuchnia o powierzchni 16,91 m² i łazienki o powierzchniach 7,7 i 3,4 m² ułatwią rodzinne poranki. Warto przejść trasę do metra i sprawdzić, czy okolica daje wybór tras spacerowych.</p>
+<h3>5. Szareckiego — 1 780 000 zł</h3>
+<p>Trzy łazienki, dwa balkony, trójstronna ekspozycja i możliwość uzyskania piątego pokoju dają elastyczny układ. Na dziewiątym piętrze awaria windy byłaby szczególnie uciążliwa przy wózku i dużym psie.</p>
+<h3>6. Klimczaka — 2 090 000 zł</h3>
+<p>Duża przestrzeń wspólna, półotwarta kuchnia, taras i dostęp do placówek edukacyjnych przemawiają za tym mieszkaniem. <a href="https://encasa.pl/mieszkania-sprzedaz-wilanow/franciszka-klimczaka-123m2%2C12214/1998/OMS">Ogłoszenie pośrednika</a> o takim samym metrażu wskazuje dwie łazienki i cenę 2,15 mln zł.</p>
+<h3>7. Śródziemnomorska — 1 999 000 zł</h3>
+<p>Największe mieszkanie w zestawieniu ma dwie łazienki, dodatkową toaletę i dwa balkony. Warto sprawdzić, czy z klatki można wygodnie dojść z wózkiem i psem do zieleni.</p>
+<h3>8. Ostoja Wilanów — 2 165 000 zł</h3>
+<p>Osiedlowy park sprzyja krótkim wyjściom z małymi dziećmi. Kuchnia z oknem i dwie łazienki są atutami, ale przy tej cenie warto dokładnie sprawdzić układ i dostępność windy.</p>
+<h3>9. Słomińskiego 17 — 1 750 000 zł</h3>
+<p>Najkrótszy szacowany dojazd do Ronda ONZ. <a href="https://etalon-estate.pl/property/114-5-m-mo-liwo-4-pok-2-azienki-arkadia/">Opis mieszkania</a> przewiduje wydzielenie czwartego pokoju, ale trzeba sprawdzić na rzucie pełnowymiarowe okno i ocenić hałas od ulicy.</p>
+<h3>10. Wschodu Słońca — 1 645 000 zł</h3>
+<p>Najtańsza propozycja w rankingu ma cztery pokoje, dwie łazienki, windę i osobną kuchnię. Po doświadczeniach z Łopuszańską szczególnie ważne będzie sprawdzenie, czy można wybrać kilka tras spacerowych z dala od ruchu.</p>
+<h2>Odrzucone i wymagające weryfikacji</h2>
+<table>
+<thead>
+<tr>
+<th>ID / Lokalizacja</th>
+<th>Decyzja</th>
+<th>Powód</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DOM-0085 – Widawska, 163 m²</td>
+<td>Odrzucone</td>
+<td>3. piętro bez windy</td>
+</tr>
+<tr>
+<td>DOM-0081 – Powstańców Śląskich, 144 m²</td>
+<td>Odrzucone</td>
+<td>Piętro powyżej parteru bez windy</td>
+</tr>
+<tr>
+<td>DOM-0153 – Radiowa, 142,7 m²</td>
+<td>Odrzucone</td>
+<td>Piętro powyżej parteru bez windy</td>
+</tr>
+<tr>
+<td>DOM-0021 – Gumińska</td>
+<td>Odrzucone</td>
+<td>Wcześniejsze wykluczenie lokalizacji</td>
+</tr>
+<tr>
+<td>DOM-0063 – Związku Walki Młodych, 104,5 m²</td>
+<td>Do weryfikacji</td>
+<td>W opisie łazienka z WC, brak potwierdzenia drugiej</td>
+</tr>
+<tr>
+<td>DOM-0156 – Banderii, 101 m²</td>
+<td>Do weryfikacji</td>
+<td>Brak potwierdzenia dwóch pełnych łazienek</td>
+</tr>
+<tr>
+<td>DOM-0106 – Literacka, 98,3 m²</td>
+<td>Do weryfikacji</td>
+<td>Dwie łazienki i termin gotowości do zamieszkania</td>
+</tr>
+<tr>
+<td>DOM-0108 – Opaczewska 67A</td>
+<td>Do weryfikacji</td>
+<td>Liczba łazienek i aktualność ogłoszenia</td>
+</tr>
+<tr>
+<td>EXT-95afc9e626 – Zgrupowania AK „Żubr”, 115 m²</td>
+<td>Do weryfikacji</td>
+<td>Liczba łazienek</td>
+</tr>
+<tr>
+<td>EXT-d307dd22ae – Wola, 93,2 m²</td>
+<td>Do weryfikacji</td>
+<td>Brak dokładnego adresu, piętra i terminu odbioru</td>
+</tr>
+</tbody></table>
+<p>Osobne WC nie spełnia wymogu drugiej łazienki. Układ 3+1 wymaga potwierdzenia, że po podziale powstanie ustawny pokój z pełnowymiarowym oknem.</p>
+<h2>Pierwsze pięć oględzin</h2>
+<table>
+<thead>
+<tr>
+<th align="right">Kolejność</th>
+<th>Mieszkanie</th>
+<th>Co sprawdzić na miejscu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>Przy Bażantarni</td>
+<td>Jak wygląda codzienna trasa z wózkiem do przedszkola, parku i metra?</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Wólczyńska</td>
+<td>Czy przy pięciu pokojach na 107 m² zostaje wystarczająco dużo miejsca w salonie?</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Księcia Bolesława</td>
+<td>Czy bliskość Fortu Bema rekompensuje schody wewnętrzne?</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Alternatywy</td>
+<td>Jak większa kuchnia i metraż wpływają na codzienną wygodę?</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Szareckiego</td>
+<td>Czy funkcjonalność układu rekompensuje wysokie piętro?</td>
+</tr>
+</tbody></table>
+<p><strong>Faworytem jest Przy Bażantarni. Pod względem ceny za dostępną przestrzeń wyróżnia się Fort Bema.</strong></p>
+<p>Przed oględzinami warto poprosić o rzut z wymiarami, potwierdzenie wyposażenia obu łazienek, termin wydania mieszkania i informację o bezstopniowej drodze z garażu do mieszkania.</p>
+</article></section>
+<section class="panel"><h1>TOP 10 Gemini</h1><article><table>
+<thead>
+<tr>
+<th align="left">Rank</th>
+<th align="left">ID / Tytuł</th>
+<th align="left">Dzielnica</th>
+<th align="left">m²</th>
+<th align="left">Pokoje / Łazienki</th>
+<th align="left">Piętro / Winda</th>
+<th align="left">Szacowany dojazd do Ronda ONZ</th>
+<th align="left">Ryzyka / Braki w danych</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">1</td>
+<td align="left"><a href="https://aperioestate.pl/nieruchomosci/mieszkanie-na-sprzedaz/warszawa-ursynow-imielin/331"><strong>DOM-0005</strong> · Stary Imielin, Alternatywy</a></td>
+<td align="left">Ursynów</td>
+<td align="left">119,45</td>
+<td align="left">4 (możl. 5) / <strong>2</strong> (7,7 i 3,4 m²)</td>
+<td align="left">5/6 · Tak</td>
+<td align="left">ok. 35–45 min (12 min pieszo do M1 Imielin + przesiadka na M2)</td>
+<td align="left">Do odświeżenia/aranżacji (pilnować zakresu prac przed VIII 2027); 2 miejsca rodzinne płatne osobno (+60 tys. zł)</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/5-pokoi-metro-dla-rodziny-bielany-ID4B2mC"><strong>DOM-0006</strong> · Wólczyńska 107 m²</a></td>
+<td align="left">Bielany</td>
+<td align="left">107,12</td>
+<td align="left">5 / <strong>2</strong></td>
+<td align="left">1 · Tak</td>
+<td align="left">ok. 25–35 min (komunikacja do M1 + przesiadka na M2)</td>
+<td align="left">Weryfikacja stanu technicznego, hałasu od ul. Wólczyńskiej oraz miejsc garażowych i szkoły w strefie pieszego dojścia</td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/okazja-133-m-4-pok-stegny-2-balkony-2-lazienki-garaz-ID4DX3b"><strong>DOM-0013</strong> · Stegny, Śródziemnomorska</a></td>
+<td align="left">Mokotów</td>
+<td align="left">133,00</td>
+<td align="left">4 / <strong>2</strong></td>
+<td align="left">2 · Tak</td>
+<td align="left">ok. 30–40 min (tramwaj/autobus w kierunku Centrum i ONZ)</td>
+<td align="left">Wiek budynku (prawdopodobnie wielka płyta/rama H) — sprawdzić stan instalacji, akustykę i zakres remontu pod termin VIII 2027</td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/przestrzen-bez-kompromisow-3-lazienki-2-balkony-i-mozliwosc-5-pokoi-ID4EgLz"><strong>DOM-0041</strong> · gen. B. Szareckiego</a></td>
+<td align="left">Bemowo</td>
+<td align="left">110,72</td>
+<td align="left">4 (możl. 5) / <strong>3</strong></td>
+<td align="left">9 (ost.) · Tak</td>
+<td align="left">ok. 25–35 min (autobus/tramwaj lub M2)</td>
+<td align="left">9. piętro = uciążliwość z wózkiem i psem 40 kg przy awarii windy; sprawdzić brak miejsca w garażu podziemnym i zieleń w pobliżu</td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/4-pokoje-91-42-m2-swietna-lokalizacja-2-lazienki-0-prowizji-ID4BOr1"><strong>DOM-0148</strong> · Aurora, Wschodu Słońca</a></td>
+<td align="left">Włochy</td>
+<td align="left">91,42</td>
+<td align="left">4 / <strong>2</strong></td>
+<td align="left">1 · Tak</td>
+<td align="left">ok. 25–35 min (WKD/SKM lub autobusy + przesiadka)</td>
+<td align="left">Metraż na dolnej granicy (91,4 m² dla 2+2 + duży pies); zweryfikować hałas lotniczy/kolejowy i dostępność publicznej szkoły pieszo</td>
+</tr>
+<tr>
+<td align="left">6</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/0-prowizji-115m2-3-pokoje-2-lazienki-garaz-ID4Ei8A"><strong>DOM-0145</strong> · Słomińskiego 17 <em>(3+1 / do weryfikacji)</em></a></td>
+<td align="left">Śródmieście</td>
+<td align="left">114,50</td>
+<td align="left"><strong>3</strong> (możl. 4) / <strong>2</strong></td>
+<td align="left">4 · Tak</td>
+<td align="left">ok. 12–20 min (tramwaj al. Jana Pawła II lub M1→M2)</td>
+<td align="left"><strong>Brak 4. pokoju w stanie obecnym</strong> — zweryfikować okno i koszt adaptacji (oferta opisana z potencjałem biurowym); ruchliwa arteria przy spacerach z psem</td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/ciche-z-winda-garaz-podziemny-do-wprowadzenia-ID4D79d"><strong>EXT-8f2311d0c1</strong> · Al. Jerozolimskie 192G <em>(do weryfikacji)</em></a></td>
+<td align="left">Włochy</td>
+<td align="left">125,00</td>
+<td align="left">5 / <strong>brak danych</strong></td>
+<td align="left">2 · Tak</td>
+<td align="left">ok. 20–30 min (SKM/WKD/autobus do Centrum/ONZ)</td>
+<td align="left"><strong>Brak potwierdzenia 2. łazienki</strong>; zweryfikować akustykę od Alej Jerozolimskich (mimo tytułu „ciche”) i trasę spacerową dla psa</td>
+</tr>
+<tr>
+<td align="left">8</td>
+<td align="left"><a href="https://gratka.pl/nieruchomosci/mieszkanie-warszawa-ursynow-przy-bazantarni/ob/50024187"><strong>DOM-0020</strong> · Przy Bażantarni, Kabaty <em>(do weryfikacji)</em></a></td>
+<td align="left">Ursynów</td>
+<td align="left">113,00</td>
+<td align="left">4 / <strong>brak danych</strong></td>
+<td align="left">1 · Tak</td>
+<td align="left">ok. 35–45 min (M1 Kabaty→Świętokrzyska→M2)</td>
+<td align="left"><strong>Brak potwierdzenia 2. łazienki</strong>; sprawdzić rok budowy, rozkład, standard (czy gotowe do VIII 2027) i odległość od metra</td>
+</tr>
+<tr>
+<td align="left">9</td>
+<td align="left"><a href="https://www.morizon.pl/oferta/sprzedaz-mieszkanie-warszawa-bemowo-ksiecia-boleslawa-121m2-mzn2048451335"><strong>DOM-0001</strong> · Fort Bema, Księcia Bolesława 7E <em>(do weryfikacji)</em></a></td>
+<td align="left">Bemowo</td>
+<td align="left">121,49</td>
+<td align="left">4 / <strong>brak danych</strong></td>
+<td align="left">5 · Tak</td>
+<td align="left">ok. 30–40 min (autobus/tramwaj lub przesiadka do M2)</td>
+<td align="left"><strong>Brak potwierdzenia 2. łazienki</strong>; sprawdzić stan mieszkania, windę towarową (pod psa i wózek) i dostępność garażu</td>
+</tr>
+<tr>
+<td align="left">10</td>
+<td align="left"><a href="https://www.otodom.pl/pl/oferta/apartament-z-duza-iloscia-naturalnego-swiatla-2-lazienki-garderoba-ID4E63X"><strong>EXT-d307dd22ae</strong> · Wola, 93,2 m² <em>(do weryfikacji)</em></a></td>
+<td align="left">Wola</td>
+<td align="left">93,20</td>
+<td align="left">4 / <strong>2</strong></td>
+<td align="left"><strong>brak</strong> · Tak</td>
+<td align="left">ok. 10–20 min (zależnie od dokładnej ulicy na Woli)</td>
+<td align="left"><strong>Rynek pierwotny</strong> — ryzyko niezdążenia z odbiorem i wykończeniem do VIII 2027; brak piętra i ulicy (wygląda jak blok z <strong>DOM-0086</strong>, ul. Gumińska)</td>
+</tr>
+</tbody></table>
+<h3>Uzasadnienie pozycji TOP 10 (rodzina 2+2 + pies ok. 40 kg)</h3>
+<ol>
+<li><strong>DOM-0005 (Alternatywy, 1 890 000 zł / 15 823 zł/m²):</strong> Pełne 4 ustawne pokoje z oddzielną kuchnią (16,9 m²) i opcją 5. pokoju, dwie łazienki oraz budynek z 2008 r. na zamkniętym osiedlu z zielonym patio i placem zabaw świetnie sprawdzają się w perspektywie 2–10 lat. Dwustronny rozkład, dwa balkony i 12 minut spacerem do metra równoważą nieco dłuższy dojazd na Wolę/do Ronda ONZ.</li>
+<li><strong>DOM-0006 (Wólczyńska, 1 899 000 zł / 17 728 zł/m²):</strong> Rzadkie połączenie 5 gotowych pokoi, 2 łazienek, 1. piętra (bezpieczny bufor z wózkiem i 40 kg psem przy awarii windy) oraz położenia bezpośrednio przy lesie. W kolejnych latach każde dziecko ma osobny pokój bez konieczności przebudowy ścian, a codzienny długi spacer z psem zaczyna się zaraz za blokiem.</li>
+<li><strong>DOM-0013 (Śródziemnomorska, 1 999 000 zł / 15 030 zł/m²):</strong> Największy metraż w w pełni potwierdzonej czołówce (133 m²), 2 łazienki, 2 balkony i garaż dają ogromny zapas miejsca dla czteroosobowej rodziny i dużego psa na ziemi. Niskie 2. piętro z windą ułatwia logistykę z niemowlęciem, o ile weryfikacja stanu wykluczy generalny remont.</li>
+<li><strong>DOM-0041 (Szareckiego, 1 780 000 zł / 16 077 zł/m²):</strong> Gruntowny remont z 2022 r. i trzy jednostki klimatyzacji oznaczają realny brak dużych prac przed sierpniem 2027, a <strong>trzy łazienki</strong> (wanna + prysznic z oknem, WC + bidet, WC + pralnia) rozwiązują poranne kolejki i pranie przy małych dzieciach. Ostatnie piętro eliminuje tupanie z góry, a opcja wydzielenia 5. pokoju zabezpiecza potrzeby na dekadę.</li>
+<li><strong>DOM-0148 (Aurora, Wschodu Słońca, 1 645 000 zł / 17 994 zł/m²):</strong> Gotowe do wprowadzenia 4 pokoje z 2 łazienkami na 1. piętrze z windą to najprostsza logistycznie opcja budżetowa do szybkiej przeprowadzki przed jesienią 2027. Ze względu na skromniejsze 91,4 m² sprawdzi się tylko, jeśli rzut nie marnuje metrów na korytarze.</li>
+<li><strong>DOM-0145 (Słomińskiego 17, 1 750 000 zł / 15 284 zł/m²):</strong> Najlepsza opcja 3+1 w całej bazie — ma potwierdzone 2 łazienki, garaż, budynek z 2000 r. i najkrótszy dojazd do Ronda ONZ ze wszystkich rozpatrywanych ofert. Trzeba jednak sprawdzić na rzucie, czy wydzielony 4. pokój dostanie pełne okno oraz jak daleko do zieleni na dłuższe spacery z psem (Park Traugutta / Sady Żoliborskie).</li>
+<li><strong>EXT-8f2311d0c1 (Al. Jerozolimskie 192G, 2 100 000 zł / 16 800 zł/m²):</strong> Pięć pokoi na 125 m², 2. piętro z windą, garaż podziemny i stan „do wprowadzenia” idealnie pasują do terminu sierpień 2027 oraz ręcznego wyróżnienia w aplikacji. W jednym telefonie trzeba przede wszystkim potwierdzić 2. łazienkę i realną ciszę przy otwartych oknach.</li>
+<li><strong>DOM-0020 (Przy Bażantarni, 1 899 000 zł / 16 805 zł/m²):</strong> Świetna rodzinna okolica Kabat (park, ścieżki do Lasu Kabackiego pod dużego psa, bliskość szkół i metra) w połączeniu z 1. piętrem, windą i dwoma miejscami garażowymi. Do zakwalifikowania brakuje wyłącznie potwierdzenia drugiej łazienki i aktualnego stanu lokalu.</li>
+<li><strong>DOM-0001 (Fort Bema, 1 750 000 zł / 14 404 zł/m²):</strong> Wyjątkowo dobry stosunek metrażu do ceny (ponad 121 m²), bezpośrednie sąsiedztwo rozległego parku idealnego dla 40-kilogramowego psa oraz dzieci 3+ lat. Wymaga pilnego sprawdzenia liczby łazienek i standardu wykończenia.</li>
+<li><strong>EXT-d307dd22ae (Wola, 1 855 631 zł / 19 910 zł/m²):</strong> Jedyna nieukryta oferta na bliskiej Woli z wprost potwierdzonymi w tytule 2 łazienkami, garderobą, 4 pokojami i windą. Przed poświęceniem na nią czasu trzeba sprawdzić termin odbioru i piętro — jeśli jest w stanie deweloperskim bez wydania do wiosny 2027, nie da się wykończyć jej do sierpnia.</li>
+</ol>
+<h3>Odrzucone / Wymagające weryfikacji pól</h3>
+<ul>
+<li><strong>Kluczowe pułapki z tagiem „Ręcznie wskazane najlepsze” (wykluczone z TOP 10):</strong><ul>
+<li><strong>DOM-0063</strong> (i powiązany wpis <strong>EXT-455b90ee96</strong>), Ursynów, ul. Związku Walki Młodych, 104,5 m², 5 pok., p. 8 — <strong>odrzucone</strong>: mimo atrakcyjnej ceny (1 306 250 zł) w opisie ogłoszenia jest <strong>tylko jedna łazienka (ok. 4 m²)</strong>, a w bliźniaczym ogłoszeniu tego samego lokalu (<code>ID4E8Wy</code>) wskazano dodatkowo nieuregulowany stan prawny gruntów i brak księgi wieczystej (zakup wyłącznie za gotówkę).</li>
+<li><strong>DOM-0106</strong>, Bielany, Apartamenty Literacka – E4, 98,3 m², 5 pok., rynek pierwotny — <strong>ryzyko terminu</strong>: etap II ma podany termin oddania dopiero na <strong>IV kw. 2027</strong>, co nie pozwala wprowadzić się do sierpnia 2027 (podobnie sprawdzić etap III dla <strong>EXT-0f93e92760</strong>).</li>
+</ul>
+</li>
+<li><strong>Odrzucone za brak windy przy piętrze wyższym niż parter (9 ofert):</strong> DOM-0085 (163 m², p. 3), DOM-0081 (144 m², p. 3), DOM-0153 (142,7 m², p. 3), DOM-0050 (133,5 m², p. 3), EXT-e9f683967f (121,25 m², p. 4), DOM-0150 (112,57 m², p. 3), DOM-0147 (111,5 m², p. 3), DOM-0118 (107 m², p. 3) oraz DOM-0088 (96 m², p. 4 i tylko 3 pokoje).</li>
+<li><strong>Ręcznie usunięte / Ukryte w bazie, które miały 2 łazienki w tytule/URL (łącznie w bazie: 41 ręcznie usuniętych i 11 ukrytych):</strong> DOM-0021 (Wola, Gumińska 3, 98,46 m², 2 łazienki + pralnia + 2 miejsca — <em>Ukryte</em>; warto przypomnieć sobie powód ukrycia, bo funkcjonalnie świetnie pasuje), DOM-0016 (Stegny, Pory 61, 100,3 m²), DOM-0149 (Aurora, Jutrzenki, 96,17 m²), DOM-0121 (Bobrowiecka, 93,1 m²) oraz DOM-0131 (Roentgena, 90,25 m², pierwotny).</li>
+<li><strong>Braki pól w eksporcie DOM 2027 wymagające uzupełnienia:</strong><ul>
+<li><strong>Łazienki:</strong> brak kolumny w całym eksporcie (209 ofert) — w treści tytułów/URL-i widoczne tylko dla 15 wierszy.</li>
+<li><strong>Winda:</strong> <strong>49 ofert</strong> poza parterem ma <code>—</code> (brak danych), w tym m.in. <strong>GPT-00e54622-68d1-41e1-adf8-5a053307193c</strong> (Ostoja Wilanów, 104,23 m², 4 pok., potwierdzone 2 łazienki, p. 1 — do sprawdzenia, czy jest winda i jak z dojazdem na ONZ).</li>
+<li><strong>Piętro:</strong> <strong>10 ofert</strong> bez podanego piętra (5 z windą „Tak”, 5 bez danych o windzie).</li>
+<li><strong>Liczba pokoi (3 lub brak):</strong> <strong>15 ofert 3-pokojowych</strong> + <strong>1 bez liczby pokoi</strong> (DOM-0141, al. Niepodległości, dwupoziomowe 100 m²) — poza wybranym DOM-0145 warto sprawdzić rzuty w <strong>DOM-0155</strong> (okolice Arkadii, 105,2 m², p. 8, winda: Tak, „możliwość 4.”) i <strong>DOM-0126</strong> (Zawady, ul. Syta, 106,5 m², p. 2, winda: Tak, „możliwość 4 pokoi”).</li>
+</ul>
+</li>
+<li><strong>Najbliższa rezerwa „do weryfikacji” poza TOP 10:</strong> <strong>DOM-0156</strong> (Wola, Banderii, 101 m², 1 368 500 zł, p. 5, winda: Tak — pilnie sprawdzić stan/remont i 2. łazienkę), <strong>EXT-e8515edb07</strong> (Wilanów, Klimczaka, 123,43 m², p. 1, winda: Tak), <strong>DOM-0014</strong> (Stare Włochy, Przerwana, 110 m², p. 5, winda: Tak — kuchnia otwarta) oraz <strong>EXT-c07dca5d1e</strong> (Bemowo, Piastów Śląskich 37, 97,2 m², 5 pok., parter bez windy — off market, brak linku i info o łazienkach).</li>
+</ul>
+</article></section></main></body>
+</html>
