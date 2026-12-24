@@ -39,3 +39,13 @@ Import AI porównuje wyłącznie znormalizowane URL z głównymi i dodatkowymi U
 Z menu otwórz architektura.html. Widoczne cztery komponenty HLD, siedem ról, status projektu analizy, przepływ danych, odnośnik do kryteriów i powrót do Wybranych. Strona nie zmienia danych.
 
 Korekta wymaga jawnego ID i zgodnego adresu. Ponowienie tej samej paczki nie zmienia historii. Plik przykładowy nie wchodzi do bazy.
+
+## UC-013 — Audyty mieszkań (pilotaż ręczny)
+
+Cel: samodzielna lektura audytu wybranych, wskazanych przez użytkownika ofert. W nawigacji produkcyjnej „Audyty” prowadzą do audyty.html. Strona zawiera sekcję „O raporcie” (geneza konsensusu, HQI + Place Standard, osiem obszarów, legenda, ograniczenia), cztery audyty testowe z 24.12.2026 i sekcję „Technicznie” (uruchomienie na żądanie, wersja, zasady utrzymania).
+
+Zatwierdzony format pilotażu: A – ocena standardowa ośmiu obszarów, B – porównanie z jednym punktem odniesienia, C – SWOT maksymalnie trzy wnioski w każdej kategorii. Skala zielony/żółty/czerwony/szary, oddzielne znaczenie zmiany w B. Jednorazowe zebranie faktów, przy braku danych jawna niewiadoma. Dla każdej oferty zachowaj datę, wersję, ID lub publiczny URL i źródła. Nie dodawaj osobnej warstwy personalnej, rankingu ani wag.
+
+Proces: tylko jawne polecenie audytu wskazanego mieszkania w GPT, publikacja na polecenie użytkownika. Przy kolejnych raportach dopisz sekcję do portal/audyty.html; bez zmiany bazy i automatycznego odświeżania historii. W przypadku jawnej korekty zachowaj historię Git i datę raportu. Strona statyczna jest jedynym źródłem publikowanego raportu. Audyt nie importuje oferty ani nie zmienia statusów, wyborów, kwalifikacji lub ocen w JSON. UC-008 pozostaje wstrzymany i harmonogram pozostaje bez zmian. Bez publikacji prywatnych odpowiedzi i adresu mieszkania referencyjnego.
+
+Akceptacja: cztery niezależne sekcje z A/B/C, źródłami, obydwie metasekcje, widoczny link „Audyty” i powrót do Wybranych, zachowane Porównanie 01 i inne widoki. Sprawdź zbudowaną stronę i dokładną zgodność audyty.html na WWW po publikacji.

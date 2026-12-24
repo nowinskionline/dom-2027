@@ -88,7 +88,7 @@ function current(){let v=new URLSearchParams(location.search).get('widok')||loca
 function href(v,s){const p=new URLSearchParams();p.set('widok',v);if(test)p.set('test','1');if(s){p.set('status',s);const q=new URLSearchParams(location.search);for(const k of ['sort','dir'])if(q.has(k))p.set(k,q.get(k))}return '?'+p;}
 function render(){
  const v=current(),view=cfg.views[v],f=flags(),s=new URLSearchParams(location.search).get('status')||'all';
- $('nav').innerHTML=Object.entries(cfg.views).map(([k,x])=>'<a '+(v===k?'aria-current="page"':'')+' href="'+href(k)+'">'+esc(x.title)+'</a>').join('')+'<a href="architektura.html">Architektura</a>'+(test?'':'<a href="import.html">Import i kryteria</a><a href="porownanie-01.html">Porównanie 01</a>');
+ $('nav').innerHTML=Object.entries(cfg.views).map(([k,x])=>'<a '+(v===k?'aria-current="page"':'')+' href="'+href(k)+'">'+esc(x.title)+'</a>').join('')+'<a href="architektura.html">Architektura</a>'+(test?'':'<a href="import.html">Import i kryteria</a><a href="porownanie-01.html">Porównanie 01</a><a href="audyty.html">Audyty</a>');
  $('title').textContent=view.title;$('desc').textContent=view.description;$('version').textContent='v'+cfg.version+(test?' · TRYB TESTOWY':'');
  $('meta').textContent='Dane: '+(db.updated_at||'brak daty');
  $('filters').innerHTML='';$('body').innerHTML='';

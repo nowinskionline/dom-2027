@@ -66,7 +66,7 @@ for(const [file,token] of [['app.js','porownanie-01.html'],['porownanie-01.html'
 
 const fileText=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',name==='oferty-import.json'?'contracts':'portal',name),'utf8');
 assert.ok(fileText('app.js').includes('href="import.html"'));
-assert.ok(fileText('import.html').includes("read('portal-config.json')"));
+assert.ok(fileText('import.html').includes("read('validator.json')"));
 assert.equal(JSON.parse(fileText('oferty-import.json')).format,'DOM-2027/offers-v1');
 
 assert.ok(fileText('app.js').includes('href="architektura.html"'));
@@ -74,3 +74,13 @@ for(const label of ['1A','1B','1C','2A','2B','3A','3B','Tylko projekt'])assert.o
 const demo={id:'TEST-MVP',status:'active',district:criteria.districts[0],area_m2:criteria.min_area_m2,price_pln:criteria.max_price_pln,rooms:criteria.min_rooms,floor:1,elevator:false};
 assert.equal(matches(demo,criteria),false);
 assert.equal(matches(demo,{...criteria,elevator_or_ground:false}),true);
+
+// UC-013: static audit pilot is linked in production and has the agreed sections.
+const auditHtml=fileText('audyty.html');
+assert.ok(fileText('app.js').includes('<a href="audyty.html">Audyty</a>'));
+assert.equal((auditHtml.match(/<article class="audit" id=/g)||[]).length,4);
+for(const id of ['o-raporcie','technicznie','literacka','zelazna','klimczaka','jerozolimskie','wnioski'])assert.ok(auditHtml.includes('id="'+id+'"'));
+for(const section of ['A. Audyt standardowy','B. Porównanie z Flisa','C. SWOT'])assert.equal((auditHtml.split(section).length-1),4);
+assert.ok(auditHtml.includes('?widok=wybrane'));
+assert.ok(auditHtml.includes('porownanie-01.html'));
+console.log('OK: UC-013, audyty i dwie metasekcje.');

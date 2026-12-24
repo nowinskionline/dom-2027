@@ -33,3 +33,6 @@ Publiczne polecenie z regułami i przykładem, validator.json z konfiguracji, im
 
 ## 24.12.2026 · UC-011 · Duplikaty
 Ujednolicono instrukcję AI i opis importu z regułą URL. Dodano testy znanych, nowych i mieszanych wpisów bez zmiany modelu danych.
+
+## 24.12.2026 · UC-013 · Audyty
+Opublikowano cztery ręczne audyty pilotażowe w osobnej zakładce z metodologią HQI + Place Standard (osiem obszarów i cztery kolory), porównaniem ze stanem referencyjnym, SWOT oraz instrukcją uruchomienia na żądanie i utrzymania. Zachowano Porównanie 01. Bez rankingu, osobnej warstwy personalnej, zmian danych, harmonogramu ani uruchomienia Analizatora.
