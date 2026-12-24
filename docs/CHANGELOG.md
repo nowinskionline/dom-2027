@@ -42,3 +42,6 @@ Przeniesiono generowanie pełnej treści import.html do budowy wydania. Instrukc
 
 ## 2.4.2 · 24.12.2026 · UC-011 · Trzy kanały wyszukiwania
 Wspólna baza i trzy gotowe prompty generowane statycznie przy budowie portalu. Rozdzielono duże portale, alternatywne źródła i rynek pierwotny. Zachowano szybki filtr, trzy grupy dzielnic dla pierwszego kanału i swobodę odkrywania źródeł w drugim. Bez zmian kryteriów, schematu, importera, danych, deduplikacji, harmonogramu ani pozostałych widoków.
+
+## 2.4.3 · 24.12.2026 · UC-011
+Import zewnętrzny pomija błędne rekordy z diagnostyką i zachowuje poprawne. Dodano --simulate oraz last_import i import_id przy przyroście. Bez zmian progów i deduplikacji.

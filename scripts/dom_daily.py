@@ -29,7 +29,7 @@ def validate(o,c):
     if any(o.get(k) is None or o.get(k)=="" for k in ("title","district","area_m2","price_pln","rooms","floor","elevator","market")) or not canon(o.get("url")): return "unverified"
     if not all(num(o.get(k)) for k in ("area_m2","price_pln","rooms","floor")) or o.get("rooms")<c["min_rooms"]: return "unverified"
     return "active" if o.get("status")=="active" else "unverified"
-def merge(base,dot,c,now):
+def merge(base,dot,c,now,on_reject=None):
     if base.get("test_only") or dot.get("test_only"): raise ValueError("Test data cannot be imported")
     out=copy.deepcopy(base); rows=out["offers"]; ids={r["id"] for r in rows}
     if len(ids)!=len(rows): raise ValueError("Duplicate existing ID")
@@ -43,7 +43,9 @@ def merge(base,dot,c,now):
         seen.add(i)
         if i in ids or urls(b)&known: rep["known"]+=1;continue
         st=validate(b,c)
-        if st=="reject": rep["rejected"]+=1;continue
+        if st=="reject":
+            if on_reject: on_reject(b)
+            rep["rejected"]+=1;continue
         r={k:copy.deepcopy(b[k]) for k in FIELDS if k in b}
         r["added_on"]=b.get("added_on") or now.date().isoformat()
         r["status"]=st

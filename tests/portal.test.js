@@ -66,7 +66,7 @@ for(const [file,token] of [['app.js','porownanie-01.html'],['porownanie-01.html'
 
 const fileText=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',name==='oferty-import.json'?'contracts':'portal',name),'utf8');
 assert.ok(fileText('app.js').includes('href="import.html"'));
-assert.ok(fileText('import.html').includes("read('validator.json')"));
+assert.ok(!fileText('import.html').includes('<script') && fileText('import.html').includes('Import i kryteria'));
 assert.equal(JSON.parse(fileText('oferty-import.json')).format,'DOM-2027/offers-v1');
 
 assert.ok(fileText('app.js').includes('href="architektura.html"'));
