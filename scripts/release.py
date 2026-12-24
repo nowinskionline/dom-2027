@@ -1,5 +1,6 @@
 """Run from repo root. Compare exact bytes, fail closed on partial releases."""
 from pathlib import Path
+from html import escape
 import hashlib,json,os,shutil,sys
 from urllib.request import urlopen
 files=['DOM-oferty.json','DOM-wybory.json','DOM-komentarze.json']
@@ -40,7 +41,33 @@ rules=dict(criteria, instructions=[
 ])
 (out/'validator.json').write_text(json.dumps(rules,ensure_ascii=False,indent=2)+'\n')
 shutil.copy(out/'offers-v1.schema.json',out/'import.schema.json')
-prompt=Path('contracts/researcher.md').read_text()
+base_prompt=Path('contracts/researcher.md').read_text()
+prompt=base_prompt
 for title,name in [('Reguły','validator.json'),('Schemat','import.schema.json'),('Przykład fikcyjny','oferty-import.json')]:
     prompt+='\n## '+title+'\n\n```json\n'+(out/name).read_text().strip()+'\n```\n'
 (out/'researcher.md').write_text(prompt)
+
+# Render the complete import document at build time. Readers need no JS or extra requests.
+template=(out/'import.html').read_text()
+price=f"{criteria['max_price_pln']:,}".replace(',', ' ')
+threshold=(f"Mieszkania na sprzedaż w Warszawie. Minimum {criteria['min_area_m2']} m², "
+           f"minimum {criteria['min_rooms']} pokoje, cena lokalu powyżej 0 zł "
+           f"i do {price} zł włącznie.")
+parts={
+    'VERSION': escape(version,quote=False),
+    'PROMPT': escape(base_prompt.strip().split('\n\n',1)[1],quote=False),
+    'THRESHOLD': escape(threshold,quote=False),
+    'DISTRICTS': escape('Dzielnice: '+', '.join(criteria['districts'])+'.',quote=False),
+    'VALIDATOR': escape((out/'validator.json').read_text().strip(),quote=False),
+    'SCHEMA': escape((out/'import.schema.json').read_text().strip(),quote=False),
+    'SAMPLE': escape((out/'oferty-import.json').read_text().strip(),quote=False),
+    'LIFT_NOTE': ('<li>Winda lub parter. Brak windy na piętrze wyklucza z widoku '
+                  '„Spełniające kryteria”. Brak informacji o windzie kieruje ofertę '
+                  'do weryfikacji, także na parterze.</li>' if criteria.get('elevator_or_ground') else '')
+}
+for key,value in parts.items():
+    marker='@@'+key+'@@'
+    if template.count(marker)!=1:raise SystemExit('Invalid import template marker '+marker)
+    template=template.replace(marker,value)
+if '@@' in template:raise SystemExit('Unresolved import template marker')
+(out/'import.html').write_text(template)

@@ -1,34 +1,69 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Import i kryteria · DOM 2027</title>
-<style>*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:24px;background:#f6f8f7;color:#203530;font:16px/1.55 system-ui}a{color:#16543d}section{margin:18px 0;padding:clamp(16px,4vw,30px);border:1px solid #dae4de;background:white;border-radius:16px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin-bottom:12px}h2{font-size:21px;margin:0 0 12px}button,.btn{display:inline-block;background:#16543d;color:white;border:0;border-radius:9px;padding:11px 16px;font:inherit;cursor:pointer;text-decoration:none;margin:4px 10px 4px 0}textarea,pre{font:14px/1.5 monospace;padding:14px;background:#f1f5f3;border:1px solid #dae4de;border-radius:10px;width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}li{margin:6px 0}small{color:#52645d}</style>
-<a href="./?widok=wybrane">← DOM 2027</a><h1>Import i kryteria</h1>
-<p>Przekaż AI poniższe polecenie. Gotowy JSON wklej lub załącz w rozmowie z GPT w projekcie DOM 2027 i napisz <b>„Zaimportuj te oferty na portal”.</b></p>
-<a class="btn" href="oferty-import.json" download>Pobierz szablon JSON</a><a href="oferty-import.json">Otwórz JSON</a>
-<section><h2>Założenia Walidatora</h2><p id="threshold">Wczytuję aktualne progi…</p><p id="districts"></p>
-<ul><li><b>3+1</b> można zgłosić do sprawdzenia, jeśli rzut uzasadnia wydzielenie czwartego pokoju z oknem. Podaj dowód w opisie. Filtr liczy istniejące pokoje zgodnie z progiem powyżej.</li>
-<li id="lift"><b>Winda lub parter.</b> Brak windy na piętrze wyklucza z widoku „Spełniające kryteria”. Przy imporcie brak informacji o windzie kieruje ofertę do weryfikacji, także na parterze.</li>
-<li><b>Widoczność.</b> Filtr pokazuje aktywne oferty spełniające progi, bez ukrytych i ręcznie odrzuconych. Sam import nie gwarantuje obecności w tym widoku.</li>
-<li><b>Cena</b> dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.</li></ul>
-<small>Przy imporcie z AI pomijamy URL znane w bazie lub powtórzone w paczce. Parametry reklamowe nie tworzą nowej oferty. Inny URL traktujemy jako osobne ogłoszenie, nawet jeśli opis jest identyczny. Każdy wpis musi być obiektem oferty. Sam link w tablicy unieważnia paczkę. Brakujące dane podstawowe wymagają weryfikacji.</small></section>
-<section><h2>Pliki dla AI</h2>
-<p><a href="researcher.md" download>Pobierz pełne polecenie</a> · <a href="validator.json">Reguły Walidatora</a> · <a href="import.schema.json">JSON Schema</a></p>
-<p>Wklej polecenie lub przekaż plik researcher.md do AI z dostępem do internetu. Zawiera reguły, schemat i przykład. Gotowy plik mieszkania-import.json załącz w GPT. Zmiana znanej oferty wymaga osobnego wskazania ID.</p><h2>Polecenie dla AI</h2><textarea id="prompt" aria-label="Polecenie dla AI" readonly rows="10">Wczytuję szablon…</textarea><button id="copy" disabled>Kopiuj polecenie z JSON</button><span id="msg" role="status"></span></section>
-<section><h2>Format danych · v1</h2><p>Jeden plik na dowolną liczbę ofert. W tablicy <code>offers</code> umieść po jednym obiekcie na lokal. Nie przesyłaj ID, statusów ani ocen. Przykład jest fikcyjny.</p>
-<details><summary>Pokaż przykład JSON</summary><pre id="sample"></pre></details>
-<p>Podaj tytuł, bezpośredni link, źródło i datę sprawdzenia. Pozostałe nieznane wartości oznacz <code>null</code>. Liczby wpisuj bez jednostek, parter jako 0, windę jako true lub false, rynek jako „pierwotny” albo „wtórny”.</p><small>Szablon jest publiczny. Wypełniony plik przekaż przez GPT. Ta strona nie wysyła danych.</small></section>
-<script>
-const el=id=>document.getElementById(id);
-async function read(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json()}
-(async()=>{
-const c=await read('validator.json');
-el('lift').hidden=c.elevator_or_ground===false;
-const rules='Warszawa, mieszkania na sprzedaż. Minimum '+c.min_area_m2+' m², minimum '+c.min_rooms+' pokoje, cena lokalu powyżej 0 zł i do '+c.max_price_pln.toLocaleString('pl-PL')+' zł włącznie.';
-const areas='Dzielnice: '+c.districts.join(', ')+'.';
-el('threshold').textContent=rules;el('districts').textContent=areas;
-const sample=JSON.stringify(await read('oferty-import.json'),null,2);el('sample').textContent=sample;
-const response=await fetch('researcher.md',{cache:'no-cache'});
-if(!response.ok)throw Error('researcher.md');
-el('prompt').value=await response.text();
-el('copy').disabled=false;
-})().catch(()=>{el('prompt').value='Nie udało się pobrać danych. Odśwież stronę lub otwórz plik JSON.';if(el('threshold').textContent.includes('Wczytuję'))el('threshold').textContent='Nie udało się pobrać progów.'});
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('prompt').value);el('msg').textContent='Skopiowano.'}catch{el('prompt').select();el('msg').textContent='Skopiuj zaznaczony tekst.'}};
-</script></html>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import i kryteria · DOM 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#203530;--muted:#52645d;--green:#16543d;--line:#dae4de;--bg:#f6f8f7}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(920px,100%);margin:auto;padding:clamp(16px,4vw,36px)}
+header{padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.eyebrow{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 7px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:0 0 14px}
+h2{font-size:clamp(20px,3vw,25px);line-height:1.25;margin:0 0 14px}
+h3{font-size:17px;margin:20px 0 8px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+section{margin:18px 0;padding:clamp(16px,4vw,28px);border:1px solid var(--line);background:white;border-radius:16px}
+.note{border-left:3px solid var(--green);padding:10px 14px;background:#edf5ef;border-radius:0 8px 8px 0}
+pre{margin:0;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;padding:14px;background:#f1f5f3;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+ul{padding-left:22px;margin:8px 0 16px}
+li{margin:6px 0}
+.muted{color:var(--muted)}
+@media print{body{background:white}main{width:100%;padding:0}section{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}pre{background:white;font-size:10pt}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">DOM 2027 · wersja @@VERSION@@ · format ofert v1</p>
+<h1>Import i kryteria</h1>
+<p>Ta strona pozwala użyć dowolnego AI z dostępem do internetu jako źródła ofert dla DOM 2027. AI wyszukuje i sprawdza aktualność ogłoszeń, stosuje kryteria Walidatora, a następnie zwraca plik JSON gotowy do importu. Cała instrukcja znajduje się poniżej.</p>
+<p class="note"><strong>Jak używać?</strong> Przekaż AI całą treść strony. Gotowy plik JSON załącz w rozmowie w projekcie DOM 2027 z poleceniem „Zaimportuj te oferty na portal”.</p>
+</header>
+<section aria-labelledby="prompt-heading">
+<h2 id="prompt-heading">Polecenie dla AI</h2>
+<div id="prompt" class="prompt">@@PROMPT@@</div>
+</section>
+<section aria-labelledby="rules-heading">
+<h2 id="rules-heading">Aktualne kryteria Walidatora</h2>
+<p id="threshold">@@THRESHOLD@@</p>
+<p id="districts">@@DISTRICTS@@</p>
+<p class="muted">Reguły w formacie JSON obowiązujące przy wyszukiwaniu i przygotowaniu paczki.</p>
+<pre id="validator"><code>@@VALIDATOR@@</code></pre>
+<h3>Uwagi dotyczące importu</h3>
+<ul>
+<li>Przy wyjątku 3+1 zachowaj faktyczną liczbę pokoi. Importer oznacza ofertę do weryfikacji. W opisie podaj link do rzutu i uzasadnienie wydzielenia pokoju z oknem.</li>
+@@LIFT_NOTE@@
+<li>Znany URL oraz powtórzenie URL w paczce są pomijane. Inny URL oznacza osobne ogłoszenie. Parametry reklamowe są pomijane przy porównaniu.</li>
+<li>Sam import nie gwarantuje obecności w widoku „Spełniające kryteria”. Oferta wymaga potwierdzonej aktualności i spełnienia warunków filtra.</li>
+<li>Cena dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.</li>
+</ul>
+</section>
+<section aria-labelledby="schema-heading">
+<h2 id="schema-heading">JSON Schema · kontrakt danych</h2>
+<p>Pełny schemat określa wymagane pola, typy i dozwolone wartości. Każdy element <code>offers</code> musi być obiektem ogłoszenia. Nie dodawaj identyfikatorów, statusów ani ocen.</p>
+<pre id="schema"><code>@@SCHEMA@@</code></pre>
+</section>
+<section aria-labelledby="example-heading">
+<h2 id="example-heading">Przykładowy plik JSON</h2>
+<p><strong>To przykład fikcyjny.</strong> Zastąp go zweryfikowanymi ofertami. Nie importuj przykładu. Gdy wyszukiwanie zakończyło się poprawnie i brak wyników, zwróć pustą tablicę <code>offers</code>.</p>
+<pre id="sample"><code>@@SAMPLE@@</code></pre>
+</section>
+</main>
+</body>
+</html>

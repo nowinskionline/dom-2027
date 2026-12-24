@@ -36,3 +36,6 @@ Ujednolicono instrukcję AI i opis importu z regułą URL. Dodano testy znanych,
 
 ## 24.12.2026 · UC-013 · Audyty
 Opublikowano cztery ręczne audyty pilotażowe w osobnej zakładce z metodologią HQI + Place Standard (osiem obszarów i cztery kolory), porównaniem ze stanem referencyjnym, SWOT oraz instrukcją uruchomienia na żądanie i utrzymania. Zachowano Porównanie 01. Bez rankingu, osobnej warstwy personalnej, zmian danych, harmonogramu ani uruchomienia Analizatora.
+
+## 2.4.1 · 24.12.2026 · UC-011 · Import i kryteria
+Przeniesiono generowanie pełnej treści import.html do budowy wydania. Instrukcja, kryteria, schemat i przykład są czytelne bez JavaScriptu; wszystkie pochodzą z dotychczasowych źródeł. Bez zmian importera i danych. Dodano krótki opis przeznaczenia i wersję w nagłówku strony. Polecenie AI doprecyzowano o zakres źródeł i zakaz zgadywania.
