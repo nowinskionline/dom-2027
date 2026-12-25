@@ -1,8 +1,8 @@
 {
-  "dot": "21.12.2026 06:05 Europe/Warsaw: eksport v11 potwierdzony; 0 nowych, 157 znanych, 0 odrzuconych, 0 konfliktów; kontrola 15 Wybranych / 14 URL bez potwierdzonych wycofań",
-  "publication": "DOM 2.4",
+  "dot": "25.12.2026 06:08 Europe/Warsaw: eksport v12 potwierdzony zapisem pliku. Dodano 13 ofert, w tym 2 do weryfikacji. 158 znanych, 0 odrzuconych, 0 konfliktów. Kontrola 15 Wybranych (14 URL) bez potwierdzonych wycofań.",
+  "publication": "DOM 2.4.3",
   "files": {
-    "DOM-oferty.json": "758bb39fa43166e32f6d67d313847f6e10a7c660bf979d15d33ffb8a6a3045ed",
+    "DOM-oferty.json": "313a20cc4ff38ac53c1b361a2ef4fb794de93e15b61ae948ae96b00571ab009a",
     "DOM-wybory.json": "35c91f8a0a82e530aa1a89f3fa690df72148f46c21a4b24ef4ea1e839a653991",
     "DOM-komentarze.json": "2277dd9c2d3fcc850ff4824cd9982814299597eea0a2c917ab827db5882f6d44"
   }
