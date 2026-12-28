@@ -1,8 +1,8 @@
 {
-  "dot": "25.12.2026 06:08 Europe/Warsaw: eksport v12 potwierdzony zapisem pliku. Dodano 13 ofert, w tym 2 do weryfikacji. 158 znanych, 0 odrzuconych, 0 konfliktów. Kontrola 15 Wybranych (14 URL) bez potwierdzonych wycofań.",
+  "dot": "28.12.2026 06:03 Europe/Warsaw: eksport v13 potwierdzony zapisem pliku. Dodano 2 oferty, w tym 1 do weryfikacji. 172 znane, 0 odrzuconych, 0 konfliktów. Kontrola 16 Wybranych (15 URL) potwierdziła nieaktualność DOM-0008.",
   "publication": "DOM 2.4.3",
   "files": {
-    "DOM-oferty.json": "91c8c5295ed73de0b3f2be5bd2ef08bb631ff18b04a1603084237c611f0752c3",
+    "DOM-oferty.json": "54aea362ee7b1105077a547ad1aca6d63935788fea2c25dd3808281dd6bee0f0",
     "DOM-wybory.json": "a52d4881c8f226cf3d4bf5ef9e6be061770fdd8cf61a6622438dc7cc6518a846",
     "DOM-komentarze.json": "2277dd9c2d3fcc850ff4824cd9982814299597eea0a2c917ab827db5882f6d44"
   }
