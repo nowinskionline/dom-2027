@@ -16,7 +16,7 @@ if '--library' in sys.argv:
 if actual!=state['files']:raise SystemExit('Reconcile Library and GitHub before publishing')
 if '--www' in sys.argv:
     base=sys.argv[sys.argv.index('--www')+1].rstrip('/')+'/'
-    for name in files+['index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md']:
+    for name in sorted(set(files+[f.name for f in Path('site').glob('*.html')]+['index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md'])):
         if urlopen(base+name+'?v='+os.getenv('GITHUB_SHA','check'),timeout=20).read()!=Path('site',name).read_bytes():raise SystemExit('Mismatch '+name)
     print('WWW verified')
     sys.exit()
@@ -33,17 +33,18 @@ state['publication']='DOM '+version+' · '+os.getenv('GITHUB_SHA','lokalnie')[:8
 
 # Public AI kit derived from the same release as the portal.
 criteria=json.loads((out/'portal-config.json').read_text())['criteria']
+room_rule=f"Minimum {criteria['min_rooms']} pokoje. Od {criteria['three_rooms_from_m2']} m² wystarczą 3 pokoje bez weryfikacji przebudowy. Cena ogłoszenia do {criteria['max_price_per_m2']} zł/m² bez dodatkowych opłat."
 rules=dict(criteria, instructions=[
     'Wyłącznie mieszkania. Pomiń domy i segmenty. Wymagaj potwierdzenia dzielnicy, metrażu, ceny i liczby pokoi.',
     'Cena lokalu w pełnych PLN powyżej zera. Limity są włączne. Dopłaty opisz w summary.',
     'Gdy elevator_or_ground jest włączone, wymagaj windy lub parteru.',
-    'Wyjątek przy minimum 4 pokojach: 3 pokoje tylko do weryfikacji. W summary podaj URL rzutu i uzasadnij wydzielenie pokoju z oknem. Zachowaj rooms=3.'
+    room_rule
 ])
 (out/'validator.json').write_text(json.dumps(rules,ensure_ascii=False,indent=2)+'\n')
 shutil.copy(out/'offers-v1.schema.json',out/'import.schema.json')
 base_prompt=Path('contracts/researcher.md').read_text().strip()
 import_notes=[
-    'Przy wyjątku 3+1 zachowaj faktyczną liczbę pokoi. Importer oznacza ofertę do weryfikacji. W opisie podaj link do rzutu i uzasadnienie wydzielenia pokoju z oknem.',
+    room_rule,
     'Znany URL oraz powtórzenie URL w paczce są pomijane. Inny URL oznacza osobne ogłoszenie. Parametry reklamowe są pomijane przy porównaniu.',
     'Sam import nie gwarantuje obecności w widoku „Spełniające kryteria”. Oferta wymaga potwierdzonej aktualności i spełnienia warunków filtra.',
     'Cena dotyczy lokalu. Dopłaty za garaż i komórkę wpisz do opisu, jeśli są podane. Liczba łazienek, parking i odległość do tramwaju nie są warunkami tego filtra.'
@@ -77,7 +78,7 @@ for i,channel in enumerate(search_config['channels'],1):
 template=(out/'import.html').read_text()
 price=f"{criteria['max_price_pln']:,}".replace(',', ' ')
 threshold=(f"Mieszkania na sprzedaż w Warszawie. Minimum {criteria['min_area_m2']} m², "
-           f"minimum {criteria['min_rooms']} pokoje, cena lokalu powyżej 0 zł "
+           f"{room_rule} Cena lokalu powyżej 0 zł "
            f"i do {price} zł włącznie.")
 parts={
     'VERSION': escape(version,quote=False),
@@ -96,3 +97,6 @@ for key,value in parts.items():
     template=template.replace(marker,value)
 if '@@' in template:raise SystemExit('Unresolved import template marker')
 (out/'import.html').write_text(template)
+
+import subprocess
+subprocess.run(['node','scripts/static.js'],check=True)

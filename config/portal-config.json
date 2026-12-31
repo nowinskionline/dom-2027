@@ -1,5 +1,5 @@
 {
-  "version": "2.4.3",
+  "version": "2.5.0",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -17,7 +17,9 @@
       "Wola",
       "Żoliborz"
     ],
-    "elevator_or_ground": true
+    "elevator_or_ground": true,
+    "max_price_per_m2": 20000,
+    "three_rooms_from_m2": 100
   },
   "views": {
     "wybrane": {
@@ -51,6 +53,14 @@
     "wersje": {
       "title": "Historia wersji",
       "description": "Tu zapisujemy istotne zmiany, ich zakres i przyczynę. Wersja portalu jest niezależna od daty importu mieszkań. Poprzednie wydania pozostają w historii Git."
+    },
+    "raporty": {
+      "title": "Raporty",
+      "description": "Nowe raporty pojawią się tutaj."
+    },
+    "portal": {
+      "title": "Portal",
+      "description": ""
     }
   },
   "maintenance": {

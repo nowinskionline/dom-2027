@@ -16,7 +16,7 @@ function isSelected(o,choices={},flags={}){
   return flags[o.id]?.fav??(['preferred','undecided'].includes(manual?.category)||(choices.selected_offer_ids||[]).includes(o.id));
 }
 function matches(o,c,choices={},flags={}){
-  return manualSelection(o,choices)?.category!=='rejected' && o.status==='active' && status(o,choices,flags)!=='hidden' && number(o.area_m2)&&o.area_m2>=c.min_area_m2&&number(o.price_pln)&&o.price_pln>0&&o.price_pln<=c.max_price_pln&&number(o.rooms)&&o.rooms>=c.min_rooms&&c.districts.some(d=>norm(d)===norm(o.district))&&(c.elevator_or_ground===false||o.elevator===true||o.floor===0);
+  return manualSelection(o,choices)?.category!=='rejected' && o.status==='active' && status(o,choices,flags)!=='hidden' && number(o.area_m2)&&o.area_m2>=c.min_area_m2&&number(o.price_pln)&&o.price_pln>0&&o.price_pln<=c.max_price_pln&&number(o.rooms)&&(o.rooms>=c.min_rooms||o.rooms===3&&o.area_m2>=c.three_rooms_from_m2)&&o.price_pln<=Math.round(o.area_m2*c.max_price_per_m2*1e6)/1e6&&c.districts.some(d=>norm(d)===norm(o.district))&&(c.elevator_or_ground===false||o.elevator===true||o.floor===0);
 }
 
 const rules={status,manualSelection,isSelected,matches};

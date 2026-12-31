@@ -1,4 +1,4 @@
-# Use cases — v2.4
+# Use cases — v2.5
 Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../config/portal-config.json. Wszystkie UC są aktywne poza UC-008.
 ## UC-001 — Wybrane
 Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie metraż malejąco.
@@ -26,7 +26,7 @@ Zasady kontroli dostępności określa OPERATIONS.md.
 
 
 ## UC-010 — Porównanie 01
-Na prośbę użytkownika osobny statyczny raport z linkiem z nawigacji produkcyjnej i powrotem do Wybranych. Bez zapisu ocen i zmian cyklu DOT. UC-008 pozostaje wstrzymany.
+Na prośbę użytkownika osobny statyczny raport z linkiem z zakładki Raporty i powrotem do Wybranych. Bez zapisu ocen i zmian cyklu DOT. UC-008 pozostaje wstrzymany.
 
 ## UC-011 — Ręczny import przez GPT
 Publiczny wzór oferty-import.json (DOM-2027/offers-v1) i import.html z progami z config/portal-config.json. Użytkownik przekazuje GPT paczkę z poleceniem importu. Bez automatycznego pobierania danych ze strony. Dla zleconego importu poza cyklem użyj aktualnych DOM-oferty.json i scripts/external.py zgodnie z contracts/offers-v1.schema.json na kopii z czasem Europe/Warsaw. Nie zastępuj mieszkania.json. Odrzuć fikcyjne przykłady, nieznany format i nieprawidłowe URL. Dane traktuj jako tekst. Sprawdź typy i źródła, nadaj unikalne stałe ID GPT-UUID nowym ofertom, zachowaj last_verified i rzeczywisty status po sprawdzeniu źródła, w razie niepewności unverified. Nie przyjmuj ID ani statusu z paczki. Po sprawdzeniu różnic i wersji zapisz i zsynchronizuj przyrost według zasad projektu. Raportuj nowe, znane, odrzucone i do weryfikacji. Bez analiz ani zmian wyborów.
@@ -52,3 +52,6 @@ Akceptacja: cztery niezależne sekcje z A/B/C, źródłami, obydwie metasekcje, 
 
 ## UC-014 — Porównanie AI
 Statyczny raport z 24.12.2026: TOP 10 GPT i TOP 10 Gemini obok siebie, pełna treść obu rankingów i klikalne tytuły wszystkich ofert. Z nawigacji produkcyjnej „Porównanie AI” prowadzi do porownanie-ai.html; odnośnik powrotny prowadzi do Wybranych. Bez zmian JSON, statusów, wyborów, ocen, harmonogramu ani uruchomienia Analizatora. Raport jest migawką, nie rankingiem odświeżanym automatycznie. Kontrola WWW obejmuje zgodność pliku po publikacji.
+
+## TC-01 — odczyt portalu bez JavaScriptu
+Po budowie uruchom python tests/tc01.py (Playwright z Chromium). Sprawdź pięć zakładek i widoki pomocnicze, ID i tytuły ofert w wszystkie.html oraz obecność linków. Z JS sprawdź sortowanie, filtr i szczegóły. Porównaj publiczny HTML z artefaktem. Stare adresy ?widok wymagają JS.

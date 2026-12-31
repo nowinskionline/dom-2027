@@ -9,7 +9,7 @@ assert.deepEqual(offers.filter(o=>matches(o,criteria)).map(o=>o.id),['TEST-001',
 assert.deepEqual(offers.map(o=>status(o)),['active','unverified','active','call','hidden']);
 assert.equal(matches({...offers[0],floor:1,elevator:null},criteria),false);
 assert.equal(matches({...offers[0],district:'Praga-Północ'},criteria),false);
-assert.equal(matches({...offers[0],rooms:3},criteria),false);
+assert.equal(matches({...offers[0],area_m2:99,price_pln:1700000,rooms:3},criteria),false);
 assert.equal(matches({...offers[0],price_pln:2200001},criteria),false);
 assert.equal(matches({...offers[0],area_m2:89.99},criteria),false);
 assert.equal(matches(offers[0],criteria,{}, {'TEST-001':{hidden:true}}),false);
@@ -71,7 +71,7 @@ assert.equal(JSON.parse(fileText('oferty-import.json')).format,'DOM-2027/offers-
 
 assert.ok(fileText('app.js').includes('href="architektura.html"'));
 for(const label of ['1A','1B','1C','2A','2B','3A','3B','Tylko projekt'])assert.ok(fileText('architektura.html').includes(label));
-const demo={id:'TEST-MVP',status:'active',district:criteria.districts[0],area_m2:criteria.min_area_m2,price_pln:criteria.max_price_pln,rooms:criteria.min_rooms,floor:1,elevator:false};
+const demo={id:'TEST-MVP',status:'active',district:criteria.districts[0],area_m2:criteria.min_area_m2,price_pln:1800000,rooms:criteria.min_rooms,floor:1,elevator:false};
 assert.equal(matches(demo,criteria),false);
 assert.equal(matches(demo,{...criteria,elevator_or_ground:false}),true);
 
@@ -84,3 +84,7 @@ for(const section of ['A. Audyt standardowy','B. Porównanie z Flisa','C. SWOT']
 assert.ok(auditHtml.includes('?widok=wybrane'));
 assert.ok(auditHtml.includes('porownanie-01.html'));
 console.log('OK: UC-013, audyty i dwie metasekcje.');
+for(const [area_m2,price_pln,rooms,ok] of [
+ [90,1800000,4,true],[90,1800001,4,false],[99.99,1700000,3,false],
+ [100,2000000,3,true],[110,2200000,3,true],[120,2200001,4,false],[110,1800000,2,false]
+])assert.equal(matches({...offers[0],area_m2,price_pln,rooms},criteria),ok);

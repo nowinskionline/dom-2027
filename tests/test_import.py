@@ -5,6 +5,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from dom_daily import merge
 ROOT=Path(__file__).resolve().parents[1]
 class Tests(unittest.TestCase):
+ def test_limits(self):
+  from dom_daily import validate
+  row=json.loads((ROOT/"tests/testowe-dane.json").read_text())["offers"][0]
+  c=json.loads((ROOT/"config/portal-config.json").read_text())["criteria"]
+  for area,price,rooms,expected in [(90,1800000,4,"active"),(90,1800001,4,"reject"),(99.99,1750000,3,"reject"),(100,2000000,3,"active"),(120,2200001,4,"reject")]:
+   self.assertEqual(validate(dict(row,area_m2=area,price_pln=price,rooms=rooms),c),expected)
  def test_append(self):
   data=json.loads((ROOT/"tests/testowe-dane.json").read_text())
   c=json.loads((ROOT/"config/portal-config.json").read_text())["criteria"]

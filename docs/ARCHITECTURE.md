@@ -1,6 +1,6 @@
-# DOM 2027 · Architektura techniczna v2.4
+# DOM 2027 · Architektura techniczna v2.5
 
-Stan na 24.12.2026. [Mapa HLD](https://nowinskionline.github.io/dom-2027/architektura.html) · [Wizja](PRODUCT.md) · [Operacje](OPERATIONS.md) · [Przypadki i testy](USE-CASES.md)
+Stan na 31.12.2026. [Mapa HLD](https://nowinskionline.github.io/dom-2027/architektura.html) · [Wizja](PRODUCT.md) · [Operacje](OPERATIONS.md) · [Przypadki i testy](USE-CASES.md)
 
 Jedna aplikacja, trzy obszary i siedem odpowiedzialności. 00 to obsługa polecenia przez GPT. Identyfikuje zakres, sprawdza wyniki każdego kroku i zgłasza braki. Brak trwałego rejestru zleceń. Granice są logiczne. Jeden proces może pełnić kilka ról.
 
@@ -32,14 +32,14 @@ flowchart TD
 
 Jedynym źródłem liczbowych progów, listy dzielnic i przełącznika elevator_or_ground jest sekcja criteria w config/portal-config.json, logicznie należąca do 1B. DOT oraz instrukcje wyszukiwania korzystają z tych wartości. Import i kwalifikacja to odrębne decyzje. scripts/dom_daily.py sprawdza przyjęcie do bazy. Funkcja matches w scripts/criteria.js nadal technicznie wykonuje kwalifikację w przeglądarce na podstawie konfiguracji i widoczności. Zmiana progu nie wymaga edycji widoku. Nie przenosimy całej walidacji na serwer.
 
-Znane ID lub kanoniczny URL są pomijane przez przyrostowy import. Korekty wymagają osobnego scalenia. Wariant 3+1 pozostaje do weryfikacji przy obecnym progu czterech pokoi. Brak danych to null. Oferta może być aktywna i nie spełniać filtra. Widoczność uwzględnia veto ręczne oraz ukrycie. Opis kryteriów i szablon oferty-import.json są dostępne przez import.html (UC-011).
+Znane ID lub kanoniczny URL są pomijane przez przyrostowy import. Korekty wymagają osobnego scalenia. Cena ogłoszenia do 20 000 zł/m² bez doliczania garażu. Minimum 4 pokoje poniżej 100 m², od 100 m² minimum 3 bez sprawdzania przebudowy. Brak danych to null. Oferta może być aktywna i nie spełniać filtra. Widoczność uwzględnia veto ręczne oraz ukrycie. Opis kryteriów i szablon oferty-import.json są dostępne przez import.html (UC-011).
 
 ## Zdarzenia w MVP
 
 Sygnałem jest zmiana treści pliku lub jawne zlecenie. Wykrywa ją obsługa danego cyklu lub polecenia. Sam zapis pliku nie uruchamia automatycznie usługi. Bez brokera, dodatkowych harmonogramów i kolejki. Przy ponowieniu sprawdź wersję i rzeczywistą różnicę. Publikacja po błędzie wymaga ponowienia wyłącznie niedokończonego kroku, o ile wejście pozostało aktualne.
 
 - Zmiana eksportu → 1B ocenia przyrost.
-- Zmiana ofert, wyborów, komentarzy, wiedzy lub widoku → 2A przygotowuje zmienioną część. Dynamiczne tabele nie wymagają generowania nowego HTML.
+- Zmiana ofert, wyborów, komentarzy, wiedzy lub widoku → 2A przygotowuje zmienioną część. Przy publikacji scripts/release.py uruchamia scripts/static.js (Node 20+). Wspólny renderer tworzy osobny HTML dla każdego widoku. Filtry, sortowanie i lokalne decyzje działają w JS. Do odczytu bez JS używaj bezpośrednich linków .html.
 - Gotowe pliki → 2B publikuje różnice i sprawdza adres. Brak potwierdzenia WWW oznacza niepełną realizację.
 - Zmiana ręcznej decyzji nie uruchamia ponownego wyszukiwania.
 
