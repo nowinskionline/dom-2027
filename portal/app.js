@@ -10,19 +10,31 @@ function selectedRows(rows,choices={},flags={},filter='all'){
 const columns=[
  ['title','ID / nazwa'],['district','Dzielnica / adres'],['area_m2','m²'],['price_pln','Cena PLN'],['price_per_m2','PLN/m²'],['rooms','Pokoje'],['floor','Piętro'],['elevator','Winda'],['market','Rynek'],['added_on','Dodano'],['status','Status']
 ];
-const sortKeys=new Set(['rating',...columns.map(([key])=>key)]);
+const sortKeys=new Set(['coverage','rating',...columns.map(([key])=>key)]);
 function review(o,cfg){
  const r=cfg.reviews?.[o.id];
  if(!r||o.price_pln!==r.price||o.area_m2!==r.area)return null;
- const unit=r.price/r.area,states=[...r.states],weights=[20,20,20,15,10,5,5,5];
- states[3]=unit<=15000?'2':unit<=17500?'1':'0';
- let have=0,total=0;
+ const unit=r.price/r.area;
+ const [beds,living,baths,storage]=r.layout;
+ const [school,rail,life,green,access]=[...r.states];
+ let points=0,coverage=0;
  const gaps=[];
- states.forEach((v,i)=>{
- if(v==='-')gaps.push(['układ','szkoła','szyny','cena','usługi','zieleń','garaż i winda','cisza'][i]);
- else {have+=weights[i];total+=weights[i]*Number(v)}
- });
- return {...r,gaps,rating:Math.round(5*total/have)/2};
+ function add(label,max,value){
+   if(value==null||value==='-'){gaps.push(label);return}
+   coverage+=max;
+   points+=typeof value==='string'?Number(value)*max/2:value;
+ }
+ add('3 niezależne sypialnie',8,beds);
+ add('metraż salonu z kuchnią',6,living==null?null:living>=35?6:living>=30?4:living>=25?2:0);
+ add('2 pełne łazienki',4,baths);
+ add('przestrzeń gospodarcza',2,storage);
+ add('szkoła',20,school);
+ add('szyny',20,rail);
+ add('cena',20,unit<=15000?20:unit<=17500?10:0);
+ add('życie po 16',10,life);
+ add('zieleń',5,green);
+ add('garaż i dostęp',5,access);
+ return {...r,gaps,coverage,rating:Math.round(10*points/coverage)/2};
 }
 function sorted(rows,key='area_m2',direction='desc',choices={},flags={}){
   if(!sortKeys.has(key))key='area_m2';
@@ -98,7 +110,9 @@ function cell(o){
  const score=String(r.rating).replace('.',',')+'/5';
  const line=(a,sign,color)=>a.map(t=>'<div style="color:'+color+'">'+sign+' '+esc(t)+'</div>').join('');
  return '<td style="min-width:255px;white-space:normal;line-height:1.45"><strong><span aria-hidden="true" style="color:#a16500;letter-spacing:1px;background:linear-gradient(to right,#a16500 '+r.rating*20+'%,#cbd2d3 0);background-clip:text;-webkit-text-fill-color:transparent">★★★★★</span> '+score+'</strong>'+
- (r.gaps.length?'<details><summary style="cursor:pointer;color:#895419">Niepełne dane · '+(8-r.gaps.length)+'/8</summary>Pominięto: '+esc(r.gaps.join(', '))+'</details>':'')+
+ '<div>Kompletność danych '+r.coverage+'%</div>'+
+ (r.coverage<60?'<small style="color:#895419">Ocena oparta na ograniczonych danych.</small>':'')+
+ (r.gaps.length||r.unknown?'<details><summary>Braki danych</summary>'+esc([...r.gaps,r.unknown].filter(Boolean).join(', '))+'</details>':'')+
  line(r.plus,'+','#16634c')+line(r.minus,'−','#993c32')+'</td>';
 }
 const selected=o=>isSelected(o,choices,local.flags);
@@ -122,8 +136,8 @@ function render(){
    const requested=new URLSearchParams(location.search).get('selection')||'all';
    const sf=Object.hasOwn(cfg.selection_filters,requested)?requested:'all';
    let rows=v==='wybrane'?selectedRows(db.offers,choices,local.flags,sf):sorted(db.offers.filter(o=>v==='kryteria'?matches(o,cfg.criteria,choices,f):s==='all'||status(o,choices,f)===s));
-   const q=new URLSearchParams(location.search),sortKey=sortKeys.has(q.get('sort'))?q.get('sort'):'area_m2',sortDir=q.get('dir')==='asc'?'asc':'desc';
-   if(v==='wybrane')rows=rows.map(o=>({...o,rating:review(o,cfg)?.rating}));
+   const q=new URLSearchParams(location.search),sortKey=sortKeys.has(q.get('sort'))?q.get('sort'):(v==='wybrane'?'coverage':'area_m2'),sortDir=q.get('dir')==='asc'?'asc':'desc';
+   if(v==='wybrane')rows=rows.map(o=>({...o,rating:review(o,cfg)?.rating,coverage:review(o,cfg)?.coverage,cost:review(o,cfg)?.cost}));
    rows=sorted(rows,sortKey,sortDir,choices,f);
    if(v==='wybrane'){
      $('filters').innerHTML='<fieldset class="selection-chips"><legend class="sr-only">Grupa wybranych</legend>'+Object.entries(cfg.selection_filters).map(([k,label])=>'<label class="selection-chip"><input type="radio" name="selection" value="'+esc(k)+'" '+(k===sf?'checked':'')+'><span>'+esc(label)+' ('+selectedRows(db.offers,choices,local.flags,k).length+')</span></label>').join('')+'</fieldset><small>Ocena AI · '+esc(cfg.reviewDate)+' · Braki pomijamy. Odległości orientacyjne, nie trasy piesze. Bez numeru budynku opis dotyczy okolicy ulicy.</small>';
@@ -138,7 +152,7 @@ function render(){
       const name=u?'<a class="name" target="_blank" rel="noopener noreferrer" href="'+u+'">'+title+'</a>':title;
       const details=[o.summary||o.description||o.comment,manual?.reason].filter(Boolean);
       const extra=snapshot&&details.length?'<details><summary>Więcej</summary>'+details.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'';
-      return '<tr data-id="'+esc(o.id)+'"><td>'+name+extra+'<small>'+esc(o.id)+'</small></td>'+(v==='wybrane'?cell(o):'')+'<td><strong>'+esc(o.district)+'</strong><small>'+esc(o.address||[o.street,o.building_number].filter(Boolean).join(' ')||'—')+'</small></td><td class="num">'+fmt(o.area_m2)+'</td><td class="num">'+fmt(o.price_pln)+'</td><td class="num">'+fmt(number(o.area_m2)&&o.area_m2>0&&number(o.price_pln)?Math.round(o.price_pln/o.area_m2):null)+'</td><td>'+fmt(o.rooms)+'</td><td>'+(o.floor===0?'Parter':fmt(o.floor))+'</td><td>'+(o.elevator===true?'Tak':o.elevator===false?'Nie':'—')+'</td><td>'+esc(o.market)+'</td><td>'+esc(o.added_on||o.first_seen)+'</td><td><span class="tag '+st+'">'+statusLabels[st]+'</span>'+tag+'</td><td><button '+(manual?.category==='rejected'?'disabled title="Cofnij odrzucenie w decyzjach wspólnych" ':'')+'data-fav="'+esc(o.id)+'" aria-label="'+(selected(o)?'Usuń z wybranych':'Dodaj do wybranych')+'">'+(selected(o)?'★':'☆')+'</button> <button data-detail="'+esc(o.id)+'">Szczegóły</button></td></tr>';
+      return '<tr data-id="'+esc(o.id)+'"><td>'+name+extra+'<small>'+esc(o.id)+'</small></td>'+(v==='wybrane'?cell(o):'')+'<td><strong>'+esc(o.district)+'</strong><small>'+esc(o.address||[o.street,o.building_number].filter(Boolean).join(' ')||'—')+'</small></td><td class="num">'+fmt(o.area_m2)+'</td><td class="num">'+fmt(o.price_pln)+(o.cost?'<small>'+esc(o.cost)+'</small>':'')+'</td><td class="num">'+fmt(number(o.area_m2)&&o.area_m2>0&&number(o.price_pln)?Math.round(o.price_pln/o.area_m2):null)+'</td><td>'+fmt(o.rooms)+'</td><td>'+(o.floor===0?'Parter':fmt(o.floor))+'</td><td>'+(o.elevator===true?'Tak':o.elevator===false?'Nie':'—')+'</td><td>'+esc(o.market)+'</td><td>'+esc(o.added_on||o.first_seen)+'</td><td><span class="tag '+st+'">'+statusLabels[st]+'</span>'+tag+'</td><td><button '+(manual?.category==='rejected'?'disabled title="Cofnij odrzucenie w decyzjach wspólnych" ':'')+'data-fav="'+esc(o.id)+'" aria-label="'+(selected(o)?'Usuń z wybranych':'Dodaj do wybranych')+'">'+(selected(o)?'★':'☆')+'</button> <button data-detail="'+esc(o.id)+'">Szczegóły</button></td></tr>';
     }).join('')+'</tbody></table></div>':'<div class="empty">Brak mieszkań w tym widoku.</div>';
  }else{
  $('count').textContent='';
@@ -156,7 +170,7 @@ function render(){
  $('body').innerHTML='<div class="stats">'+[['Wszystkie',db.offers.length],['Spełniające',db.offers.filter(o=>matches(o,cfg.criteria,choices,f)).length],...statuses].map(([k,n])=>'<div><small>'+k+'</small><b>'+n+'</b></div>').join('')+'</div><h2>Kompletność aktywnych</h2><table>'+fields.map(k=>'<tr><td>'+k+'</td><td>'+act.filter(o=>!missing(o[k])).length+' / '+act.length+'</td></tr>').join('')+'</table><h2>Zadania i pliki</h2><p>DOT: '+esc(report?.dot||'brak potwierdzenia')+' · Publikacja: '+esc(report?.publication||'brak potwierdzenia')+'</p><p>Ostatnia zmiana ofert: '+esc(db.updated_at)+' · Wybory: '+esc(choices.updated_at)+' · Portal '+esc(cfg.version)+'</p>';
  }else if(v==='dokumentacja')$('body').innerHTML='<ul class="docs"><li><a href="architektura.html">Architektura · mapa i zakres</a></li>'+['PRODUCT','USE-CASES','ARCHITECTURE','OPERATIONS','CHANGELOG','BUSINESS-RULES'].map(x=>'<li><a href="docs/'+x+'.md">'+x+'.md</a></li>').join('')+'<li><a href="AGENTS.md">AGENTS.md</a></li></ul>';
  else if(v==='wizja')$('body').innerHTML='<h2>Teraz: fakty i wybory</h2><p>Prosta baza, walidacja i ręczna lista. Żadnej punktacji.</p><h2>Później: finaliści</h2><p>Porównanie pełnego kosztu, układu, dojazdu i życia po 16:00; telefony i karta oględzin. Analizator pozostaje w archiwum. Wspólna prywatna baza to opcja tylko po potwierdzeniu potrzeby.</p><a href="docs/PRODUCT.md">Wizja produktu</a>';
- else $('body').innerHTML='<h2>2.7</h2><p>Usunięcie komentarzy użytkownika, backlog w GitHub Issues.</p><h2>2.6</h2><p>Ocena AI wyłącznie na żądanie.</p><h2>2.5</h2><p>Statyczne widoki, pięć zakładek i limity ceny za metr oraz liczby pokoi.</p><h2>2.4</h2><p>Kontrola spójności danych, schemat importu i katalogi analizy.</p><h2>2.3</h2><p>Mapa architektury, wspólne progi Walidatora oraz rozdzielenie odpowiedzialności za dane i publikację.</p><h2>2.2.1</h2><p>Sortowanie kolumn tabel ofert; kontrola aktywności tylko w Wybranych.</p><h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
+ else $('body').innerHTML='<h2>2.8</h2><p>Ocena AI uwzględnia siedem kryteriów. Wybrane pokazują najpierw oferty z najpełniejszymi danymi.</p><h2>2.7</h2><p>Usunięcie komentarzy użytkownika, backlog w GitHub Issues.</p><h2>2.6</h2><p>Ocena AI wyłącznie na żądanie.</p><h2>2.5</h2><p>Statyczne widoki, pięć zakładek i limity ceny za metr oraz liczby pokoi.</p><h2>2.4</h2><p>Kontrola spójności danych, schemat importu i katalogi analizy.</p><h2>2.3</h2><p>Mapa architektury, wspólne progi Walidatora oraz rozdzielenie odpowiedzialności za dane i publikację.</p><h2>2.2.1</h2><p>Sortowanie kolumn tabel ofert; kontrola aktywności tylko w Wybranych.</p><h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
  }
 }
 function detail(id){const o=db.offers.find(x=>x.id===id);if(!o)return;const manual=manualSelection(o,choices);
@@ -168,7 +182,7 @@ if(snapshot){
   render();
   return;
 }
-$('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(sortKeys.has(b.dataset.sort)){const q=new URLSearchParams(location.search),k=b.dataset.sort,old=sortKeys.has(q.get('sort'))?q.get('sort'):'area_m2',dir=q.get('dir')==='asc'?'asc':'desc';q.set('widok',current());q.set('sort',k);q.set('dir',k===old?(dir==='asc'?'desc':'asc'):'asc');history.replaceState(null,'','?'+q);render();$('body').querySelector('[data-sort="'+k+'"]')?.focus();return}if(b.dataset.detail)detail(b.dataset.detail);if(b.dataset.fav){let o=db.offers.find(x=>x.id===b.dataset.fav);(local.flags[o.id]??={}).fav=!selected(o);persist();render()}});
+$('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(sortKeys.has(b.dataset.sort)){const q=new URLSearchParams(location.search),k=b.dataset.sort,old=sortKeys.has(q.get('sort'))?q.get('sort'):(current()==='wybrane'?'coverage':'area_m2'),dir=q.get('dir')==='asc'?'asc':'desc';q.set('widok',current());q.set('sort',k);q.set('dir',k===old?(dir==='asc'?'desc':'asc'):'asc');history.replaceState(null,'','?'+q);render();$('body').querySelector('[data-sort="'+k+'"]')?.focus();return}if(b.dataset.detail)detail(b.dataset.detail);if(b.dataset.fav){let o=db.offers.find(x=>x.id===b.dataset.fav);(local.flags[o.id]??={}).fav=!selected(o);persist();render()}});
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({test_only:test,flags:local.flags},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=test?'test-zmiany.json':'DOM-zmiany-lokalne.json';a.click();URL.revokeObjectURL(a.href)};
 (async()=>{try{cfg=await get('portal-config.json');if(test){db=await get('testowe-dane.json');if(!db.test_only)throw Error('Niepoprawne dane testowe');choices=db.choices||{}}else{[db,choices]=await Promise.all(['DOM-oferty.json','DOM-wybory.json'].map(get));if(db.test_only)throw Error('Dane testowe w produkcji');try{report=await get('stan.json')}catch{}}if(!Array.isArray(db.offers))throw Error('Brak listy ofert');render()}catch(e){$('body').textContent='Nie udało się wczytać danych: '+e.message+' . Otwórz przez GitHub Pages lub lokalny serwer HTTP.'}})();
 }

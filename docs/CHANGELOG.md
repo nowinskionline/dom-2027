@@ -61,6 +61,8 @@ UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane
 ## 2.7.0 · 01.01.2027 · [Issue #3](https://github.com/nowinskionline/dom-2027/issues/3)
 Wycofano komentarze użytkownika i lokalne notatki z UI, eksportu, synchronizacji oraz Pages. Historyczny JSON zachowano w archive/; build korzysta z dwóch aktywnych JSON. Opisy ofert, oceny AI, uzasadnienia wyborów i flagi pozostają. Discovery w GPT; zaakceptowane PBI w GitHub Issues; Portal → Backlog. Dodano TC-02.
 
+## 2.8.0 — 01.01.2027 · #5
+Kalibracja 17 ocen. Cena 20 pkt, usunięto ciszę, układ ma cztery niezależne składniki. Kompletność steruje kolejnością Wybranych. Dopłaty przeniesiono do ceny. W E4, F71 i przy Alternatywy nie przyznano punktów za niepotwierdzone sypialnie. Bez zmian bazy i ręcznych wyborów.
 
 ## 01.01.2027 · UC-016 · Reguły biznesowe (#4)
 Dodano statyczne opisy etapów i macierz decyzji oraz Markdown dla AI. Progi importu z konfiguracji. Bez zmiany danych, ocen i harmonogramów.
