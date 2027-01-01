@@ -64,3 +64,7 @@ Discovery w GPT. Uzgodnione PBI mają jedno GitHub Issue z problemem, rezultatem
 
 ## TC-02 — usunięcie komentarzy (#3)
 Po budowie: testy portal.test.js, test_comments_retired.py i test tc01.py (jeśli dostępna przeglądarka). Sprawdź brak pliku komentarzy w site/ i brak zależności runtime; szczegóły nadal zawierają opis i uzasadnienie wyboru, akcje działają, eksport obejmuje tylko flagi. Porównaj ofertę, wybory i oceny z bazą. Statyczny Portal ma link do Issues. Po publikacji Verify published release potwierdza zgodność plików i HTTP 404 dla dawnego pliku komentarzy.
+
+
+## UC-016 — Reguły biznesowe (#4)
+Portal → Reguły biznesowe prowadzi do reguly-biznesowe.html, z pełnym tekstem bez JavaScriptu i łączem do docs/BUSINESS-RULES.md. Opisuje cele etapów, kontrakty, macierz decyzji oraz aktualny MVP ocen. Progi z criteria są uzupełniane przy budowie. Zmiana dokumentacji nie zmienia reguł wykonawczych, danych ani harmonogramu.

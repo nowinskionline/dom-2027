@@ -17,7 +17,7 @@ if '--library' in sys.argv:
 if actual!=state['files']:raise SystemExit('Reconcile Library and GitHub before publishing')
 if '--www' in sys.argv:
     base=sys.argv[sys.argv.index('--www')+1].rstrip('/')+'/'
-    for name in sorted(set(files+[f.name for f in Path('site').glob('*.html')]+['index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md'])):
+    for name in sorted(set(files+[f.name for f in Path('site').glob('*.html')]+['docs/BUSINESS-RULES.md','index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md'])):
         if urlopen(base+name+'?v='+os.getenv('GITHUB_SHA','check'),timeout=20).read()!=Path('site',name).read_bytes():raise SystemExit('Mismatch '+name)
     try:
         with urlopen(base+'DOM-komentarze.json?v='+os.getenv('GITHUB_SHA','check'),timeout=20):
@@ -39,6 +39,8 @@ state['publication']='DOM '+version+' · '+os.getenv('GITHUB_SHA','lokalnie')[:8
 
 # Public AI kit derived from the same release as the portal.
 criteria=json.loads((out/'portal-config.json').read_text())['criteria']
+from business_rules import render as render_business_rules
+render_business_rules(out, criteria)
 room_rule=f"Minimum {criteria['min_rooms']} pokoje. Od {criteria['three_rooms_from_m2']} m² wystarczą 3 pokoje bez weryfikacji przebudowy. Cena ogłoszenia do {criteria['max_price_per_m2']} zł/m² bez dodatkowych opłat."
 rules=dict(criteria, instructions=[
     'Wyłącznie mieszkania. Pomiń domy i segmenty. Wymagaj potwierdzenia dzielnicy, metrażu, ceny i liczby pokoi.',
