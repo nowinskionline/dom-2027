@@ -66,3 +66,6 @@ Kalibracja 17 ocen. Cena 20 pkt, usunięto ciszę, układ ma cztery niezależne 
 
 ## 01.01.2027 · UC-016 · Reguły biznesowe (#4)
 Dodano statyczne opisy etapów i macierz decyzji oraz Markdown dla AI. Progi importu z konfiguracji. Bez zmiany danych, ocen i harmonogramów.
+
+## 2.9.0 — 01.01.2027 · #7
+Osobny raport Wybrane przez AI z 10 ocenami. Najnowszy raport dostępny przy ręcznych wyborach, pełna lista w Raportach.
