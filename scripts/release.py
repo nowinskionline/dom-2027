@@ -3,7 +3,8 @@ from pathlib import Path
 from html import escape
 import hashlib,json,os,shutil,sys
 from urllib.request import urlopen
-files=['DOM-oferty.json','DOM-wybory.json','DOM-komentarze.json']
+from urllib.error import HTTPError
+files=['DOM-oferty.json','DOM-wybory.json']
 def digest(b):return hashlib.sha256(b).hexdigest()
 def hashes(root):return {n:digest((Path(root)/n).read_bytes()) for n in files}
 p=Path('portal/stan.json')
@@ -18,6 +19,11 @@ if '--www' in sys.argv:
     base=sys.argv[sys.argv.index('--www')+1].rstrip('/')+'/'
     for name in sorted(set(files+[f.name for f in Path('site').glob('*.html')]+['index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md'])):
         if urlopen(base+name+'?v='+os.getenv('GITHUB_SHA','check'),timeout=20).read()!=Path('site',name).read_bytes():raise SystemExit('Mismatch '+name)
+    try:
+        with urlopen(base+'DOM-komentarze.json?v='+os.getenv('GITHUB_SHA','check'),timeout=20):
+            raise SystemExit('Retired comments file still published')
+    except HTTPError as exc:
+        if exc.code!=404:raise
     print('WWW verified')
     sys.exit()
 out=Path('site')
@@ -28,7 +34,7 @@ for f in [*Path('portal').glob('*.html'),Path('portal/app.js'),Path('podsumowani
 for n in ['ARCHITECTURE','OPERATIONS','USE-CASES','CHANGELOG','PRODUCT']:
     shutil.copy(Path('docs',n+'.md'),out/'docs')
 version=json.loads(Path('config/portal-config.json').read_text())['version']
-state['publication']='DOM '+version+' · '+os.getenv('GITHUB_SHA','lokalnie')[:8]+' · kontrola plików 3/3 przy budowie'
+state['publication']='DOM '+version+' · '+os.getenv('GITHUB_SHA','lokalnie')[:8]+f' · kontrola plików {len(files)}/{len(files)} przy budowie'
 (out/'stan.json').write_text(json.dumps(state,ensure_ascii=False))
 
 # Public AI kit derived from the same release as the portal.

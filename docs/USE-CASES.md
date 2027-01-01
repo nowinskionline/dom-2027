@@ -1,4 +1,4 @@
-# Use cases — v2.5
+# Use cases — v2.7
 Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../config/portal-config.json. Wszystkie UC są aktywne w swoich trybach.
 ## UC-001 — Wybrane
 Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie metraż malejąco.
@@ -7,9 +7,9 @@ Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, bez ręcznego rejecte
 ## UC-003 — Wszystkie
 Cel: pełna baza. Reguła: jeden komponent tabeli, metraż malejąco; cztery statusy: Aktywne, Do weryfikacji, Ukryte, Do zadzwonienia. Akceptacja: można wybrać każdy filtr; duplikat potencjalny nie ginie, potwierdzony URL nie jest dodawany drugi raz; historia jest zachowana; ręcznie odrzucone widoczne w pełnej bazie z tagiem, bez zmiany statusu źródłowego. Rezerwowane i nieaktywne stare rekordy widoczne jako Ukryte.
 ## UC-004 — Import i walidacja
-Cel: niewielki koszt tygodniowy (2 cykle zamiast 7). Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; komentarze i historia nie ulegają zmianie. Harmonogram i kontrola w OPERATIONS.md.
-## UC-005 — Komentarze i wybory
-Cel: uwagi i ręczne decyzje po ID. Reguła: wspólne komentarze z JSON, lokalne notatki/wybory/statusy eksportowane i importowane na żądanie. Akceptacja: lokalny zapis nie obiecuje synchronizacji; UUID i historia wspólnych komentarzy zachowane. Selekcja po offer_id + source; powód zachowany; cofnięcie przez zmianę/usunięcie decyzji wspólnej, nie przez gwiazdkę. Automatyzacja nie nadpisuje manual.
+Cel: niewielki koszt tygodniowy (2 cykle zamiast 7). Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; wybory i historia nie ulegają zmianie. Harmonogram i kontrola w OPERATIONS.md.
+## UC-005 — Wybory i statusy
+Cel: ręczne decyzje po ID. Reguła: lokalne wybory/statusy eksportowane i importowane na żądanie. Komentarze użytkownika oraz notatki lokalne wycofane. Akceptacja: portal działa bez pliku komentarzy; lokalny zapis nie obiecuje synchronizacji; eksport zawiera flagi bez notatek; historyczne komentarze zachowane w archiwum. Selekcja po offer_id + source; powód zachowany; cofnięcie przez zmianę/usunięcie decyzji wspólnej, nie przez gwiazdkę. Automatyzacja nie nadpisuje manual.
 ## UC-006 — Dashboard, dokumentacja, wizja, wersje
 Cel: widoczność stanu bez nowej automatyzacji. Akceptacja: każdy widok ma 3–5 zdań opisu z konfiguracji; dashboard pokazuje liczby, kompletność i wersje; brak potwierdzenia nie oznacza sukcesu.
 ## UC-007 — Testy
@@ -58,3 +58,9 @@ Statyczny raport z 24.12.2026: TOP 10 GPT i TOP 10 Gemini obok siebie, pełna tr
 
 ## TC-01 — odczyt portalu bez JavaScriptu
 Po budowie uruchom python tests/tc01.py (Playwright z Chromium). Sprawdź pięć zakładek i widoki pomocnicze, ID i tytuły ofert w wszystkie.html oraz obecność linków. Z JS sprawdź sortowanie, filtr i szczegóły. Porównaj publiczny HTML z artefaktem. Stare adresy ?widok wymagają JS.
+
+## UC-015 — Backlog zmian
+Discovery w GPT. Uzgodnione PBI mają jedno GitHub Issue z problemem, rezultatem, zakresem i kryteriami. Portal → Backlog prowadzi do Issues również bez JS. Po GO realizacja; Done po potwierdzonych testach i WWW. Bez powielania historycznego backlogu.
+
+## TC-02 — usunięcie komentarzy (#3)
+Po budowie: testy portal.test.js, test_comments_retired.py i test tc01.py (jeśli dostępna przeglądarka). Sprawdź brak pliku komentarzy w site/ i brak zależności runtime; szczegóły nadal zawierają opis i uzasadnienie wyboru, akcje działają, eksport obejmuje tylko flagi. Porównaj ofertę, wybory i oceny z bazą. Statyczny Portal ma link do Issues. Po publikacji Verify published release potwierdza zgodność plików i HTTP 404 dla dawnego pliku komentarzy.

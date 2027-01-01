@@ -98,3 +98,54 @@ assert.equal(checkPrice(18000,'2-------'),3);
 assert.equal(checkPrice(18000,'20------'),2);
 assert.match(sortHeader('rating','desc',true),/data-sort="rating"/);
 assert.doesNotMatch(sortHeader('area_m2','desc'),/data-sort="rating"/);
+
+// UC-005 / TC-02: browser-facing behavior with deterministic legacy storage and data.
+(async()=>{
+ const {start}=require('../portal/app.js');
+ const cfg=require('../config/portal-config.json');
+ const demo={offers:offers,updated_at:'test'};
+ const calls=[],els=new Map(),storage=new Map([
+   ['domV2',JSON.stringify({flags:{},notes:{'TEST-001':'archiwalna notatka'}})]
+ ]);
+ const elem=id=>{
+   if(!els.has(id))els.set(id,{querySelectorAll:()=>[],querySelector:()=>null,
+     addEventListener(type,fn){this[type]=fn},showModal(){this.open=true},close(){this.open=false}});
+   return els.get(id);
+ };
+ const doc={getElementById:elem,createElement:()=>({click(){}})};
+ const loc={pathname:'/wszystkie.html',search:'',hash:''};
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+   getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)
+ }});
+ global.fetch=async p=>{
+   calls.push(p);
+   const payload={'portal-config.json':cfg,'DOM-oferty.json':demo,'DOM-wybory.json':choices,'stan.json':{}}[p];
+   assert.ok(payload,'Unexpected resource '+p);
+   return {ok:true,json:async()=>payload};
+ };
+ start(doc,loc);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(calls,['portal-config.json','DOM-oferty.json','DOM-wybory.json','stan.json']);
+ assert.match(elem('body').innerHTML,/data-id="TEST-001"/);
+ const click=dataset=>elem('body').click({target:{closest:()=>({dataset})}});
+ click({detail:'TEST-003'});
+ assert.equal(elem('dialog').open,true);
+ assert.match(elem('dialog').innerHTML,/id="hide"/);
+ assert.match(elem('dialog').innerHTML,/id="call"/);
+ assert.doesNotMatch(elem('dialog').innerHTML,/komentarz|notatka|textarea|saveNote/i);
+ elem('hide').onclick();
+ assert.equal(JSON.parse(storage.get('domV2')).flags['TEST-003'].hidden,true);
+ click({detail:'TEST-003'});elem('hide').onclick();
+ click({detail:'TEST-003'});elem('call').onclick();
+ assert.equal(JSON.parse(storage.get('domV2')).flags['TEST-003'].call,true);
+ click({fav:'TEST-003'});
+ const saved=JSON.parse(storage.get('domV2'));
+ assert.equal(saved.flags['TEST-003'].fav,false);
+ assert.equal(saved.notes['TEST-001'],'archiwalna notatka');
+ let exported;
+ URL.createObjectURL=blob=>{exported=blob;return 'blob:test'};
+ URL.revokeObjectURL=()=>{};
+ elem('export').onclick();
+ assert.deepEqual(JSON.parse(await exported.text()),{test_only:false,flags:saved.flags});
+ console.log('OK: TC-02, brak żądania komentarzy, szczegóły, flagi, eksport, zachowana dawna pamięć.');
+})().catch(err=>{console.error(err);process.exitCode=1});

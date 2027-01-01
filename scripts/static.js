@@ -5,7 +5,7 @@ const read=name=>fs.readFileSync('site/'+name,'utf8');
 const json=name=>JSON.parse(read(name+'.json'));
 const template=read('index.html').replace('</head>','<noscript><style>button,#filters fieldset,footer{display:none}th button{display:inline;color:inherit;background:none;border:none}</style></noscript></head>');
 const snapshot={cfg:json('portal-config'),db:json('DOM-oferty'),choices:json('DOM-wybory'),
-  comments:json('DOM-komentarze'),report:json('stan'),md:read('podsumowanie-rozmow.md')};
+  report:json('stan'),md:read('podsumowanie-rozmow.md')};
 if(snapshot.db.test_only) throw Error('Fixture in production');
 for(const view of Object.keys(snapshot.cfg.views)){
   const file=(view==='wybrane'?'index':view)+'.html';

@@ -57,3 +57,6 @@ Zachowujemy historię, dwie kolumny i treść Wiedzy. DOM-09/10 odroczone.
 
 ## 2.6.0 · 01.01.2027
 UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane pokazują gwiazdki, plusy, minusy i braki. Automatyczna publikacja zachowuje oceny bez ponownej analizy. Poprzedni ranking pozostaje wyłączony.
+
+## 2.7.0 · 01.01.2027 · [Issue #3](https://github.com/nowinskionline/dom-2027/issues/3)
+Wycofano komentarze użytkownika i lokalne notatki z UI, eksportu, synchronizacji oraz Pages. Historyczny JSON zachowano w archive/; build korzysta z dwóch aktywnych JSON. Opisy ofert, oceny AI, uzasadnienia wyborów i flagi pozostają. Discovery w GPT; zaakceptowane PBI w GitHub Issues; Portal → Backlog. Dodano TC-02.

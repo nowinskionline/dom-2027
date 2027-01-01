@@ -38,5 +38,12 @@ with sync_playwright() as pw:
     assert p.locator('tr[data-id]').count()==2
     p.click('[data-detail="TEST-001"]')
     assert p.locator('dialog').is_visible()
+    assert p.locator('#note,#saveNote').count()==0
+    assert p.locator('#hide,#call').count()==2
+    p.click('#close')
+    with p.expect_download() as downloaded:
+        p.click('#export')
+    payload=json.loads(Path(downloaded.value.path()).read_text())
+    assert set(payload)=={'test_only','flags'} and payload['test_only']
     assert not errors,errors
     browser.close()

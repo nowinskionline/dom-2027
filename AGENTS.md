@@ -1,3 +1,7 @@
 # DOM 2027
 Pracuj po polsku na aktualnym main nowinskionline/dom-2027. Odczytaj właściwy przypadek w docs/USE-CASES.md. Wizja jest w docs/PRODUCT.md, podział ról w docs/ARCHITECTURE.md, synchronizacja i publikacja w docs/OPERATIONS.md. DOT i Walidator stosują max_price_per_m2 i three_rooms_from_m2 bez weryfikacji przebudowy. Builder generuje HTML podczas publikacji. Progi czytaj z config/portal-config.json. Przy sprzecznościach starych kopii z tym modelem nie uruchamiaj dawnych migracji, generatora ani rankingu.
 Przed zapisem odczytaj najnowsze wspólne pliki po nazwie i wersji. Brak lub konflikt tego samego pola zgłoś, zachowaj historię i ID. Testuj zmieniony zakres na kopii. Aktualizuj właściwy przypadek i historię zmian. Nie publikuj korespondencji, danych dostępowych, prywatnych odpowiedzi ani sugestii. UC-008 wyłącznie na żądanie. Nie zmieniaj ręcznych wyborów ani nie uruchamiaj automatycznego rankingu.
+
+## Zmiany produktowe i stan od 01.01.2027 · #3
+Discovery prowadzimy w GPT. Dopiero po uzgodnieniu PBI zapisuj je jako GitHub Issue w nowinskionline/dom-2027. Szczegóły workflow w docs/OPERATIONS.md. Nie przenoś luźnych rozmów ani prywatnych danych do publicznych Issues.
+Aktywne wspólne pliki to DOM-oferty.json oraz DOM-wybory.json. Zachowuj historię, opisy ofert, ręczne decyzje, uzasadnienia i oceny w konfiguracji. Moduł komentarzy użytkownika i notatek lokalnych jest wycofany. Nie wczytuj, nie edytuj i nie publikuj jego pliku archiwalnego, nawet jeśli starszy skill lub instrukcja wymienia DOM-komentarze.json. Nie odtwarzaj modułu.
