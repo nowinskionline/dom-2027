@@ -7,7 +7,7 @@ Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, bez ręcznego rejecte
 ## UC-003 — Wszystkie
 Cel: pełna baza. Reguła: jeden komponent tabeli, metraż malejąco; cztery statusy: Aktywne, Do weryfikacji, Ukryte, Do zadzwonienia. Akceptacja: można wybrać każdy filtr; duplikat potencjalny nie ginie, potwierdzony URL nie jest dodawany drugi raz; historia jest zachowana; ręcznie odrzucone widoczne w pełnej bazie z tagiem, bez zmiany statusu źródłowego. Rezerwowane i nieaktywne stare rekordy widoczne jako Ukryte.
 ## UC-004 — Import i walidacja
-Cel: niewielki koszt tygodniowy (2 cykle zamiast 7). Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; wybory i historia nie ulegają zmianie. Harmonogram i kontrola w OPERATIONS.md.
+Cel: niewielki koszt tygodniowy (2 cykle zamiast 7). Reguła: tylko nowe oferty, Otodom i alerty/podstawowe wydajne źródła, bez starego researchu. Akceptacja: ten sam URL/ID nie powiela wpisu; brak danych nie jest zgadywany; cena za m² wyliczana; brak obowiązku ulicy/numeru; DOT nie odrzuca z powodu braku windy, także powyżej parteru (elevator_or_ground wyłącznie w UC-002); wybory i historia nie ulegają zmianie. Harmonogram i kontrola w OPERATIONS.md.
 ## UC-005 — Wybory i statusy
 Cel: ręczne decyzje po ID. Reguła: lokalne wybory/statusy eksportowane i importowane na żądanie. Komentarze użytkownika oraz notatki lokalne wycofane. Akceptacja: portal działa bez pliku komentarzy; lokalny zapis nie obiecuje synchronizacji; eksport zawiera flagi bez notatek; historyczne komentarze zachowane w archiwum. Selekcja po offer_id + source; powód zachowany; cofnięcie przez zmianę/usunięcie decyzji wspólnej, nie przez gwiazdkę. Automatyzacja nie nadpisuje manual.
 ## UC-006 — Dashboard, dokumentacja, wizja, wersje
@@ -70,6 +70,7 @@ Po budowie: testy portal.test.js, test_comments_retired.py i test tc01.py (jeśl
 
 ## UC-016 — Reguły biznesowe (#4)
 Portal → Reguły biznesowe prowadzi do reguly-biznesowe.html, z pełnym tekstem bez JavaScriptu i łączem do docs/BUSINESS-RULES.md. Opisuje cele etapów, kontrakty, macierz decyzji oraz aktualny MVP ocen. Progi z criteria są uzupełniane przy budowie. Zmiana dokumentacji nie zmienia reguł wykonawczych, danych ani harmonogramu.
+
 
 ## UC-017 — Raporty w Wybranych (#7)
 Wybrane otwierają listę ręczną. Obok jest najnowszy raport oraz odsyłacz do archiwum. Kolejne raporty dodawaj na początku selectionReports i jako widok views pod tym samym unikalnym kluczem. Builder tworzy osobny HTML. Raport zachowuje listę ID i własne reviews. Zmiana ceny lub metrażu unieważnia ocenę. Brak rekordu w bazie pomija ofertę. Raport nie modyfikuje wyborów, ocen ręcznej listy ani harmonogramu.

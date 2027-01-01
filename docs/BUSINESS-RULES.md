@@ -4,7 +4,7 @@ Celem procesu jest wyłonienie mieszkań wartych rozważenia, przy możliwie ma�
 
 ## 1A · DOT — wyszukiwanie i wstępna selekcja
 
-Cel: szybko znaleźć nowe ogłoszenia mieszczące się w podstawowym zakresie poszukiwań. DOT przegląda najbardziej wydajne źródła metodą Pareto, bez obietnicy kompletności rynku. Na wejściu ma publiczne ogłoszenia oraz poprzedni eksport. Na wyjściu zapisuje mieszkania.json z nowymi faktami, stałymi ID i zachowaną historią. Zasady wyszukiwania wynikają z config/portal-config.json i docs/OPERATIONS.md. Nie analizuje jakości życia, nie nadaje ocen, nie przeszukuje ponownie starych rekordów. Braki zapisuje jako null. Aktualny prompt wykonywanego zadania DOT nie został bezpośrednio odczytany; opis dotyczy obowiązującego kontraktu, nie dowodu wykonania każdego filtra.
+Cel: szybko znaleźć nowe ogłoszenia mieszczące się w podstawowym zakresie poszukiwań. DOT przegląda najbardziej wydajne źródła metodą Pareto, bez obietnicy kompletności rynku. Na wejściu ma publiczne ogłoszenia oraz poprzedni eksport. Na wyjściu zapisuje mieszkania.json z nowymi faktami, stałymi ID i zachowaną historią. Zasady wyszukiwania wynikają z config/portal-config.json i docs/OPERATIONS.md. Nie analizuje jakości życia, nie nadaje ocen, nie przeszukuje ponownie starych rekordów. Braki zapisuje jako null. DOT nie stosuje elevator_or_ground podczas wyszukiwania: zbiera również oferty na piętrach bez windy, aby umożliwić ich późniejsze ręczne przejrzenie. Zapisany prompt przekazany przez użytkownika 01.01.2027 potwierdza przejście na bieżącą konfigurację; wyjątek windy jest decyzją operacyjną wymagającą odzwierciedlenia w zadaniu DOT. Nie udawaj weryfikacji wykonania bez raportu z przebiegu.
 
 ## 1B · Walidator — kontrola przyjęcia do bazy
 
@@ -31,7 +31,7 @@ Cel: pomóc porównać wskazane mieszkania pod względem funkcjonalności, otocz
 | Cena do @@MAX_PER_M2@@ zł/m² — unikanie przepłacania | Pomija powyżej | Odrzuca powyżej | Wyklucza powyżej | Ocenia cenę/m² |
 | Minimum @@MIN_ROOMS@@ pokoje; 3 od @@THREE_FROM@@ m² — funkcjonalność rodzinna | Pomija poza regułą | Odrzuca poza regułą | Wyklucza poza regułą | Ocenia układ |
 | Dzielnice z konfiguracji — ograniczenie obszaru poszukiwań | Pomija poza listą | Odrzuca poza listą | Wyklucza poza listą | Ocenia otoczenie |
-| Winda lub parter — komfort dostępu | Zbiera informację; nie potwierdzono aktualnego promptu | Brak windy sam nie odrzuca; null kieruje do weryfikacji | @@ELEVATOR@@ | Ocenia dostęp |
+| Winda lub parter — komfort dostępu | Nie odrzuca; także piętra bez windy | Brak windy sam nie odrzuca; null kieruje do weryfikacji | @@ELEVATOR@@ | Ocenia dostęp |
 | Garaż — codzienna logistyka | Zbiera, jeśli dostępne | Nie odrzuca | Nie wyklucza | Ocenia |
 | Druga łazienka — równoległe potrzeby rodziny | Zbiera, jeśli dostępne | Nie odrzuca | Nie wyklucza | Ocenia układ |
 | Szkoła, szyny, usługi i zieleń — jakość otoczenia | Bez głębokiego researchu | Nie odrzuca | Nie wyklucza | Ocenia |
