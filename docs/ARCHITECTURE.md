@@ -58,3 +58,7 @@ Kod i dokumentacja wykonawcza są na main. Library zachowuje zgodne kopie robocz
 - testowe-dane.json: pięć syntetycznych lokali; nigdy produkcja.
 ## Warstwa analizy
 Puste katalogi analysis/analizator/ oraz analysis/bilans-zycia/ zawierają tylko .gitkeep. Brak wykonania, harmonogramu i zapisu ocen. Progi czyta 1B. Portal odwołuje się do jego modułu criteria.js.
+
+
+## 2.6.0 · 01.01.2027
+UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane pokazują gwiazdki, plusy, minusy i braki. Automatyczna publikacja zachowuje oceny bez ponownej analizy. Poprzedni ranking pozostaje wyłączony.

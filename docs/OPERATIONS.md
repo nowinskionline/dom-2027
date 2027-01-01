@@ -23,3 +23,7 @@ Ręczny import przez GPT opisuje UC-011. Zmiany 1C zachowują ID i UUID. 2A prze
 Library jest źródłem trzech aktywnych JSON, main jest źródłem kodu, kontraktu, konfiguracji i dokumentacji. W Library identyfikuj pliki po nazwie i stałym ID. Porównaj stan obu stron z ostatnim portal/stan.json. Niezależne zmiany scal po ID i UUID, konflikt pola zatrzymuje zapis. Zachowaj historię. Zapisuj z expected_current_version. Ponownie odczytaj wersje tuż przed publikacją. Nigdy nie zastępuj nieznanej wersji.
 Na kopii uruchom python scripts/release.py --library KATALOG ze świeżymi trzema plikami Library. Różnica zatrzymuje budowę. Jeden commit z oczekiwanym SHA main, bez force. Publikuj tylko zmienione źródła, bez site/. Workflow składa site/ i sprawdza WWW po publikacji. Panel identyfikuje wydanie i kontrolę przy budowie. Potwierdzeniem WWW jest dopiero zielony krok Verify published release. Błąd ponów bez ponownego importu. Przy braku zmian i zaległości nie wykonuj wdrożenia.
 Import zewnętrzny wymaga Python i jsonschema[format] 4.x. Użyj python scripts/external.py PACZKA na kopii, dla jawnej korekty jednej oferty dodaj --update ID. Po sprawdzeniu źródła i różnic powtórz z --apply. Nie przyjmuj zmian decyzji ani statusów z paczki. Test python tests/test_external.py.
+
+
+## 2.6.0 · 01.01.2027
+UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane pokazują gwiazdki, plusy, minusy i braki. Automatyczna publikacja zachowuje oceny bez ponownej analizy. Poprzedni ranking pozostaje wyłączony.

@@ -53,3 +53,7 @@ Dodano statyczne porównanie pełnych TOP 10 GPT i Gemini w dwóch kolumnach, da
 DOM-01/03/04/05/06/11/13. Statyczne widoki z linkami w tytułach. Wybrane domyślnie, Wszystkie z filtrem kwalifikacji, Raporty z miejscem na nowe zestawienia i archiwum, Wiedza, Portal z narzędziami.
 DOM-07/08. DOT, import nowych ofert i filtr korzystają z nowych progów. Cena ogłoszenia do 20 000 zł/m² bez doliczania garażu. Minimum 4 pokoje poniżej 100 m², od 100 m² minimum 3 bez sprawdzania przebudowy.
 Zachowujemy historię, dwie kolumny i treść Wiedzy. DOM-09/10 odroczone.
+
+
+## 2.6.0 · 01.01.2027
+UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane pokazują gwiazdki, plusy, minusy i braki. Automatyczna publikacja zachowuje oceny bez ponownej analizy. Poprzedni ranking pozostaje wyłączony.

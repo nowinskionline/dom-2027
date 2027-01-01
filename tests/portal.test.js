@@ -88,3 +88,13 @@ for(const [area_m2,price_pln,rooms,ok] of [
  [90,1800000,4,true],[90,1800001,4,false],[99.99,1700000,3,false],
  [100,2000000,3,true],[110,2200000,3,true],[120,2200001,4,false],[110,1800000,2,false]
 ])assert.equal(matches({...offers[0],area_m2,price_pln,rooms},criteria),ok);
+
+const {review}=require('../portal/app.js');
+function checkPrice(price,states='--------'){
+ return review({id:'x',area_m2:1,price_pln:price},{reviews:{x:{price,area:1,states}}}).rating;
+}
+assert.deepEqual([15000,15001,17500,17501].map(x=>checkPrice(x)),[5,2.5,2.5,0]);
+assert.equal(checkPrice(18000,'2-------'),3);
+assert.equal(checkPrice(18000,'20------'),2);
+assert.match(sortHeader('rating','desc',true),/data-sort="rating"/);
+assert.doesNotMatch(sortHeader('area_m2','desc'),/data-sort="rating"/);

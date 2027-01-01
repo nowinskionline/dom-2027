@@ -10,7 +10,20 @@ function selectedRows(rows,choices={},flags={},filter='all'){
 const columns=[
  ['title','ID / nazwa'],['district','Dzielnica / adres'],['area_m2','m²'],['price_pln','Cena PLN'],['price_per_m2','PLN/m²'],['rooms','Pokoje'],['floor','Piętro'],['elevator','Winda'],['market','Rynek'],['added_on','Dodano'],['status','Status']
 ];
-const sortKeys=new Set(columns.map(([key])=>key));
+const sortKeys=new Set(['rating',...columns.map(([key])=>key)]);
+function review(o,cfg){
+ const r=cfg.reviews?.[o.id];
+ if(!r||o.price_pln!==r.price||o.area_m2!==r.area)return null;
+ const unit=r.price/r.area,states=[...r.states],weights=[20,20,20,15,10,5,5,5];
+ states[3]=unit<=15000?'2':unit<=17500?'1':'0';
+ let have=0,total=0;
+ const gaps=[];
+ states.forEach((v,i)=>{
+ if(v==='-')gaps.push(['układ','szkoła','szyny','cena','usługi','zieleń','garaż i winda','cisza'][i]);
+ else {have+=weights[i];total+=weights[i]*Number(v)}
+ });
+ return {...r,gaps,rating:Math.round(5*total/have)/2};
+}
 function sorted(rows,key='area_m2',direction='desc',choices={},flags={}){
   if(!sortKeys.has(key))key='area_m2';
   const value=o=>{
@@ -31,8 +44,9 @@ function sorted(rows,key='area_m2',direction='desc',choices={},flags={}){
     return (direction==='asc'?cmp:-cmp)||tie;
   });
 }
-function sortHeader(key,direction){
-  return columns.map(([k,label])=>'<th scope="col"'+(key===k?' aria-sort="'+(direction==='asc'?'ascending':'descending')+'"':'')+'><button type="button" class="sort-head" data-sort="'+k+'">'+label+' <span aria-hidden="true">'+(key===k?(direction==='asc'?'↑':'↓'):'↕')+'</span></button></th>').join('')+'<th scope="col">Akcje</th>';
+function sortHeader(key,direction,chosen=false){
+  const heads=columns.slice();if(chosen)heads.splice(1,0,["rating","Ocena AI"]);
+  return heads.map(([k,label])=>'<th scope="col"'+(key===k?' aria-sort="'+(direction==='asc'?'ascending':'descending')+'"':'')+'><button type="button" class="sort-head" data-sort="'+k+'">'+label+' <span aria-hidden="true">'+(key===k?(direction==='asc'?'↑':'↓'):'↕')+'</span></button></th>').join('')+'<th scope="col">Akcje</th>';
 }
 // Markdown knowledge source: safe, limited renderer for headings, paragraphs and three-column tables.
 function knowledgeHtml(md){
@@ -68,7 +82,7 @@ function knowledgeHtml(md){
   }
   return out;
 }
-if(typeof module!=='undefined')module.exports={status,matches,sorted,missing,manualSelection,isSelected,selectedRows,knowledgeHtml,sortHeader};
+if(typeof module!=='undefined')module.exports={review,status,matches,sorted,missing,manualSelection,isSelected,selectedRows,knowledgeHtml,sortHeader};
 function start(document,location,snapshot){
 
 const $=id=>document.getElementById(id);
@@ -78,6 +92,15 @@ const key=test?'domV2Test':'domV2';
 let local=read(key,{flags:{},notes:{}}),cfg,db,choices={},comments={},report=null;
 const oldFlags=test?{}:read('domFlags',{}),oldNotes=test?{}:read('domLocalNotes',{});
 const flags=()=>Object.fromEntries(db.offers.map(o=>[o.id,{hidden:oldFlags['id:'+o.id]?.hidden===true,...local.flags[o.id]}]));
+function cell(o){
+ const r=review(o,cfg);
+ if(!r)return '<td>Brak aktualnej oceny</td>';
+ const score=String(r.rating).replace('.',',')+'/5';
+ const line=(a,sign,color)=>a.map(t=>'<div style="color:'+color+'">'+sign+' '+esc(t)+'</div>').join('');
+ return '<td style="min-width:255px;white-space:normal;line-height:1.45"><strong><span aria-hidden="true" style="color:#a16500;letter-spacing:1px;background:linear-gradient(to right,#a16500 '+r.rating*20+'%,#cbd2d3 0);background-clip:text;-webkit-text-fill-color:transparent">★★★★★</span> '+score+'</strong>'+
+ (r.gaps.length?'<details><summary style="cursor:pointer;color:#895419">Niepełne dane · '+(8-r.gaps.length)+'/8</summary>Pominięto: '+esc(r.gaps.join(', '))+'</details>':'')+
+ line(r.plus,'+','#16634c')+line(r.minus,'−','#993c32')+'</td>';
+}
 const selected=o=>isSelected(o,choices,local.flags);
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(local))}catch{alert('Nie udało się zapisać lokalnie. Eksportuj zmiany przed zamknięciem.')}};
 const esc=v=>String(v??'—').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -100,14 +123,15 @@ function render(){
    const sf=Object.hasOwn(cfg.selection_filters,requested)?requested:'all';
    let rows=v==='wybrane'?selectedRows(db.offers,choices,local.flags,sf):sorted(db.offers.filter(o=>v==='kryteria'?matches(o,cfg.criteria,choices,f):s==='all'||status(o,choices,f)===s));
    const q=new URLSearchParams(location.search),sortKey=sortKeys.has(q.get('sort'))?q.get('sort'):'area_m2',sortDir=q.get('dir')==='asc'?'asc':'desc';
+   if(v==='wybrane')rows=rows.map(o=>({...o,rating:review(o,cfg)?.rating}));
    rows=sorted(rows,sortKey,sortDir,choices,f);
    if(v==='wybrane'){
-     $('filters').innerHTML='<fieldset class="selection-chips"><legend class="sr-only">Grupa wybranych</legend>'+Object.entries(cfg.selection_filters).map(([k,label])=>'<label class="selection-chip"><input type="radio" name="selection" value="'+esc(k)+'" '+(k===sf?'checked':'')+'><span>'+esc(label)+' ('+selectedRows(db.offers,choices,local.flags,k).length+')</span></label>').join('')+'</fieldset>';
+     $('filters').innerHTML='<fieldset class="selection-chips"><legend class="sr-only">Grupa wybranych</legend>'+Object.entries(cfg.selection_filters).map(([k,label])=>'<label class="selection-chip"><input type="radio" name="selection" value="'+esc(k)+'" '+(k===sf?'checked':'')+'><span>'+esc(label)+' ('+selectedRows(db.offers,choices,local.flags,k).length+')</span></label>').join('')+'</fieldset><small>Ocena AI · '+esc(cfg.reviewDate)+' · Braki pomijamy. Odległości orientacyjne, nie trasy piesze. Bez numeru budynku opis dotyczy okolicy ulicy.</small>';
      $('filters').querySelectorAll('input').forEach(input=>input.onchange=()=>{const p=new URLSearchParams(location.search);p.set('widok','wybrane');p.set('selection',input.value);history.replaceState(null,'','?'+p);render();$('filters').querySelector('input:checked')?.focus();});
    }
    if(['wszystkie','kryteria'].includes(v))$('filters').innerHTML=['all',...Object.keys(statusLabels)].map(k=>'<a class="chip '+(v==='wszystkie'&&k===s?'on':'')+'" href="'+href('wszystkie',k)+'">'+(statusLabels[k]||'Wszystkie')+'</a>').join('')+'<a class="chip '+(v==='kryteria'?'on':'')+'" href="'+href('kryteria')+'">Spełniające kryteria</a>';
    $('count').textContent=rows.length+' mieszkań';
-   $('body').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr>'+sortHeader(sortKey,sortDir)+'</tr></thead><tbody>'+rows.map(o=>{
+   $('body').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr>'+sortHeader(sortKey,sortDir,v==='wybrane')+'</tr></thead><tbody>'+rows.map(o=>{
       const st=status(o,choices,f),u=url(o.url),manual=manualSelection(o,choices);
       const tag=manual?'<small><span class="tag selection-'+esc(manual.category)+'">'+esc(cfg.selection_tags[manual.category]||manual.category)+'</span></small>':'';
       const title=esc(o.title||o.name||o.id);
@@ -115,7 +139,7 @@ function render(){
       const notes=(comments.user_comments?.[o.id]||[]).map(n=>n.text);
       const details=[o.summary||o.description||o.comment,manual?.reason,...notes].filter(Boolean);
       const extra=snapshot&&details.length?'<details><summary>Więcej</summary>'+details.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'';
-      return '<tr data-id="'+esc(o.id)+'"><td>'+name+extra+'<small>'+esc(o.id)+'</small></td><td><strong>'+esc(o.district)+'</strong><small>'+esc(o.address||[o.street,o.building_number].filter(Boolean).join(' ')||'—')+'</small></td><td class="num">'+fmt(o.area_m2)+'</td><td class="num">'+fmt(o.price_pln)+'</td><td class="num">'+fmt(number(o.area_m2)&&o.area_m2>0&&number(o.price_pln)?Math.round(o.price_pln/o.area_m2):null)+'</td><td>'+fmt(o.rooms)+'</td><td>'+(o.floor===0?'Parter':fmt(o.floor))+'</td><td>'+(o.elevator===true?'Tak':o.elevator===false?'Nie':'—')+'</td><td>'+esc(o.market)+'</td><td>'+esc(o.added_on||o.first_seen)+'</td><td><span class="tag '+st+'">'+statusLabels[st]+'</span>'+tag+'</td><td><button '+(manual?.category==='rejected'?'disabled title="Cofnij odrzucenie w decyzjach wspólnych" ':'')+'data-fav="'+esc(o.id)+'" aria-label="'+(selected(o)?'Usuń z wybranych':'Dodaj do wybranych')+'">'+(selected(o)?'★':'☆')+'</button> <button data-detail="'+esc(o.id)+'">Szczegóły</button></td></tr>';
+      return '<tr data-id="'+esc(o.id)+'"><td>'+name+extra+'<small>'+esc(o.id)+'</small></td>'+(v==='wybrane'?cell(o):'')+'<td><strong>'+esc(o.district)+'</strong><small>'+esc(o.address||[o.street,o.building_number].filter(Boolean).join(' ')||'—')+'</small></td><td class="num">'+fmt(o.area_m2)+'</td><td class="num">'+fmt(o.price_pln)+'</td><td class="num">'+fmt(number(o.area_m2)&&o.area_m2>0&&number(o.price_pln)?Math.round(o.price_pln/o.area_m2):null)+'</td><td>'+fmt(o.rooms)+'</td><td>'+(o.floor===0?'Parter':fmt(o.floor))+'</td><td>'+(o.elevator===true?'Tak':o.elevator===false?'Nie':'—')+'</td><td>'+esc(o.market)+'</td><td>'+esc(o.added_on||o.first_seen)+'</td><td><span class="tag '+st+'">'+statusLabels[st]+'</span>'+tag+'</td><td><button '+(manual?.category==='rejected'?'disabled title="Cofnij odrzucenie w decyzjach wspólnych" ':'')+'data-fav="'+esc(o.id)+'" aria-label="'+(selected(o)?'Usuń z wybranych':'Dodaj do wybranych')+'">'+(selected(o)?'★':'☆')+'</button> <button data-detail="'+esc(o.id)+'">Szczegóły</button></td></tr>';
     }).join('')+'</tbody></table></div>':'<div class="empty">Brak mieszkań w tym widoku.</div>';
  }else{
  $('count').textContent='';

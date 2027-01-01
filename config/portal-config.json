@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -88,5 +88,238 @@
     "preferred": "Ręcznie wskazane najlepsze",
     "undecided": "Ręczne – do zdecydowania",
     "rejected": "Ręcznie usunięte"
+  },
+  "reviewDate": "2027-01-01",
+  "reviews": {
+    "EXT-8f2311d0c1": {
+      "states": "221-122-",
+      "plus": [
+        "4 sypialnie i 2 łazienki",
+        "SP 94 ok. 454 m",
+        "Park 93 m, sklep 247 m"
+      ],
+      "minus": [
+        "Do WKD ok. 684 m w linii prostej",
+        "Garaż +35 tys. zł",
+        "Blisko arterii"
+      ],
+      "price": 2100000,
+      "area": 125
+    },
+    "EXT-e8515edb07": {
+      "states": "111---2-",
+      "plus": [
+        "123 m² i 2 łazienki",
+        "W okolicy tramwaj i usługi"
+      ],
+      "minus": [
+        "Parking na platformach za dopłatą"
+      ],
+      "price": 2090000,
+      "area": 123.43
+    },
+    "DOM-0001": {
+      "states": "11---12-",
+      "plus": [
+        "2 łazienki",
+        "SP ok. 700 m wg oferty",
+        "14 404 zł/m²"
+      ],
+      "minus": [
+        "Dwa poziomy, gabinet na dole",
+        "Garaż +50 tys. zł"
+      ],
+      "price": 1750000,
+      "area": 121.49
+    },
+    "DOM-0005": {
+      "states": "21----2-",
+      "plus": [
+        "Salon 34,4 m² i 2 łazienki",
+        "W okolicy szkoła, sklepy i park"
+      ],
+      "minus": [
+        "Garaż +60 tys. zł"
+      ],
+      "price": 1890000,
+      "area": 119.45
+    },
+    "EXT-95afc9e626": {
+      "states": "112-112-",
+      "plus": [
+        "Parter z ogródkiem",
+        "Tramwaj i szkoła w okolicy",
+        "13 739 zł/m²"
+      ],
+      "minus": [
+        "Do sprawdzenia koszt garażu"
+      ],
+      "price": 1580000,
+      "area": 115
+    },
+    "DOM-0020": {
+      "states": "211-112-",
+      "plus": [
+        "3 sypialnie, 2 łazienki i pralnia",
+        "Szkoła i sklepy w okolicy",
+        "Metro Kabaty ok. 600 m"
+      ],
+      "minus": [
+        "Odświeżenie",
+        "Podwójny garaż +80 tys. zł"
+      ],
+      "price": 1899000,
+      "area": 113
+    },
+    "DOM-0041": {
+      "states": "111---1-",
+      "plus": [
+        "Pralnia przy WC",
+        "W okolicy SP 321 i tramwaj"
+      ],
+      "minus": [
+        "Jedna łazienka",
+        "Parking ogólnodostępny"
+      ],
+      "price": 1780000,
+      "area": 110.72
+    },
+    "GPT-4482c0dd-f166-42ef-a872-84ecf249ea44": {
+      "states": "----111-",
+      "plus": [
+        "Dwa balkony i winda",
+        "W okolicy Park Szczęśliwicki",
+        "W okolicy sklepy i plac zabaw"
+      ],
+      "minus": [
+        "19 901 zł/m²",
+        "Warunki parkingu do ustalenia"
+      ],
+      "price": 2200000,
+      "area": 110.55
+    },
+    "DOM-0014": {
+      "states": "11----2-",
+      "plus": [
+        "4 pokoje i 2 łazienki",
+        "Sklepy w okolicy",
+        "W okolicy niepubliczna SP H2H"
+      ],
+      "minus": [
+        "18 991 zł/m²",
+        "Dwa miejsca +130 tys. zł"
+      ],
+      "price": 2089000,
+      "area": 110
+    },
+    "DOM-0006": {
+      "states": "211---2-",
+      "plus": [
+        "4 sypialnie i 2 łazienki",
+        "Szkoły i metro wg oferty",
+        "Garderoba i schowek"
+      ],
+      "minus": [
+        "Hol 16,92 m²",
+        "17 728 zł/m²"
+      ],
+      "price": 1899000,
+      "area": 107.12
+    },
+    "GPT-f00e879f-6db0-4266-8a32-b0d156bc5504": {
+      "states": "-10-----",
+      "plus": [
+        "5 pokoi, 14 500 zł/m²",
+        "Szkoły w okolicy wg dewelopera"
+      ],
+      "minus": [
+        "Odbiór III kw. 2028",
+        "Stacja Ursus 1,5 km"
+      ],
+      "price": 1550775,
+      "area": 106.95
+    },
+    "DOM-0063": {
+      "states": "111---1-",
+      "plus": [
+        "5 pokoi, 12 500 zł/m²",
+        "Metro Stokłosy ok. 600 m",
+        "W okolicy SP 319"
+      ],
+      "minus": [
+        "Jedna łazienka"
+      ],
+      "price": 1306250,
+      "area": 104.5
+    },
+    "EXT-0f93e92760": {
+      "states": "2-1-10--",
+      "plus": [
+        "Salon z aneksem 37,21 m²",
+        "2 łazienki i pralnia",
+        "Tramwaj ok. 535 m od inwestycji"
+      ],
+      "minus": [
+        "Odbiór II kw. 2028",
+        "19 300 zł/m²"
+      ],
+      "price": 1997936,
+      "area": 103.52
+    },
+    "DOM-0156": {
+      "states": "--1---1-",
+      "plus": [
+        "13 550 zł/m²",
+        "W okolicy tramwaj i sklepy",
+        "Balkon i winda"
+      ],
+      "minus": [
+        "Rodzaj miejsca postojowego do ustalenia"
+      ],
+      "price": 1368500,
+      "area": 101
+    },
+    "DOM-0106": {
+      "states": "1-1-102-",
+      "plus": [
+        "5 pokoi i 2 łazienki",
+        "Balkon 14,26 m²",
+        "Tramwaj ok. 535 m od inwestycji"
+      ],
+      "minus": [
+        "Salon z aneksem 26,96 m²",
+        "Odbiór IV kw. 2027"
+      ],
+      "price": 1710420,
+      "area": 98.3
+    },
+    "EXT-c07dca5d1e": {
+      "states": "121-101-",
+      "plus": [
+        "SP 357 ok. 495 m",
+        "Plac zabaw 223 m",
+        "Taras i 14 403 zł/m²"
+      ],
+      "minus": [
+        "Jedna łazienka",
+        "Wysoki parter bez windy",
+        "Park ok. 753 m"
+      ],
+      "price": 1400000,
+      "area": 97.2
+    },
+    "DOM-0008": {
+      "states": "111---1-",
+      "plus": [
+        "4 pokoje i winda",
+        "W okolicy szkoła i tramwaj"
+      ],
+      "minus": [
+        "Jedna łazienka i osobne WC",
+        "Stałe miejsce do potwierdzenia"
+      ],
+      "price": 1380000,
+      "area": 90.1
+    }
   }
 }

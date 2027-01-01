@@ -1,5 +1,5 @@
 # Use cases — v2.5
-Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../config/portal-config.json. Wszystkie UC są aktywne poza UC-008.
+Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../config/portal-config.json. Wszystkie UC są aktywne w swoich trybach.
 ## UC-001 — Wybrane
 Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie metraż malejąco.
 ## UC-002 — Spełniające kryteria
@@ -14,8 +14,11 @@ Cel: uwagi i ręczne decyzje po ID. Reguła: wspólne komentarze z JSON, lokalne
 Cel: widoczność stanu bez nowej automatyzacji. Akceptacja: każdy widok ma 3–5 zdań opisu z konfiguracji; dashboard pokazuje liczby, kompletność i wersje; brak potwierdzenia nie oznacza sukcesu.
 ## UC-007 — Testy
 Cel: mały kontekst bez rzeczywistych ofert. Reguła: testowe-dane.json zawiera 5 fikcyjnych ofert i test_only=true; ?test=1 ładuje wyłącznie fixture, izolowany zapis w przeglądarce. Akceptacja: testy granic, sortowania, statusów, trzech kategorii selekcji, cofnięcia, veto i odrzucenia fixture przez importer.
-## UC-008 — Analizator (WSTRZYMANY)
-Nie uruchamiać. Dotychczasowe kryteria, oceny i rewizje zachować w archiwum. Powrót tylko na wyraźne polecenie.
+## UC-008 — Ocena AI na żądanie
+W Wybranych jedna sortowalna kolumna, do 3 plusów i minusów. Bez rekomendacji i zmian decyzji. Jednorazowy przegląd 01.01.2027, obie grupy. Archiwum pozostaje bez zmian.
+portal-config.json → reviews wg ID, cena i metraż muszą się zgadzać. Stany 0/1/2 dają 0/50/100%, minus oznacza brak danych. Cena obliczana z oferty. Kolejność i wagi: układ 20, SP 20, szyny 20, cena 15, życie po 16 10, zieleń 5, garaż i winda 5, cisza 5. Wynik = 5 × punkty / suma znanych wag, zaokrąglenie do 0,5. Braki widoczne na liście. Cena do 15000 pełna, do 17500 połowa, wyżej zero.
+Roboczo SP i szyny do 500/800 m, zieleń 300/700 m. Ogólna informacja o bliskości bez pomiaru najwyżej połowa. Układ rodzinny z 3 sypialniami i 2 łazienkami pełny, kompromis połowa. Garaż i dostęp bez schodów po połowie. Okolica do 700 m: sklep, piekarnia/kawiarnia, restauracja, plac zabaw, park. 4–5 pełne, 2–3 połowa, 0–1 zero tylko po weryfikacji. Nie zakładaj ciszy na podstawie reklamy.
+Źródła: karty ofert, opisy sprzedających, Dom Development i SprawdzAdres.pl. Punkty orientacyjne ulic (nie adresy lokali): Klimczaka 10, Alternatywy 4, Przy Bażantarni 11, Szareckiego 8, Bohaterów Września 22, Przerwana 11, ZWM 10, Banderii 4, Kochanowskiego 22. Brak pomiaru tras pieszych.
 
 ## UC-009 — Wiedza
 Cel: porównywanie artykułu, pytań i odpowiedzi oraz wniosków obok siebie. Akceptacja: osobna zakładka i URL, trzy kolumny z pełną treścią i linkami, zachowane cykle i uwagi, poziome przewijanie na telefonie, brak rozwijanych sekcji; bez automatycznych zmian Analizatora. Brak pliku daje czytelny błąd.
