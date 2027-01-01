@@ -70,3 +70,8 @@ Po budowie: testy portal.test.js, test_comments_retired.py i test tc01.py (jeśl
 
 ## UC-016 — Reguły biznesowe (#4)
 Portal → Reguły biznesowe prowadzi do reguly-biznesowe.html, z pełnym tekstem bez JavaScriptu i łączem do docs/BUSINESS-RULES.md. Opisuje cele etapów, kontrakty, macierz decyzji oraz aktualny MVP ocen. Progi z criteria są uzupełniane przy budowie. Zmiana dokumentacji nie zmienia reguł wykonawczych, danych ani harmonogramu.
+
+
+## UC-017 — Raporty w Wybranych (#7)
+Wybrane otwierają listę ręczną. Obok jest najnowszy raport oraz odsyłacz do archiwum. Kolejne raporty dodawaj na początku selectionReports i jako widok views pod tym samym unikalnym kluczem. Builder tworzy osobny HTML. Raport zachowuje listę ID i własne reviews. Zmiana ceny lub metrażu unieważnia ocenę. Brak rekordu w bazie pomija ofertę. Raport nie modyfikuje wyborów, ocen ręcznej listy ani harmonogramu.
+Raport z 01.01.2027 obejmuje dziesięć propozycji z przeglądu 64 ofert. Ocena UC-008, dodatkowe pole garage null oznacza potwierdzoną windę i nieznany garaż (2,5 znanej wagi). Wartość 5 oznacza oba elementy. check zawiera pytanie do weryfikacji, source opcjonalny adres źródła. Kontrola obejmuje karty, gwiazdki, braki, ostrzeżenie poniżej 60%, kolejność i powrót.

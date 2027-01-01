@@ -70,3 +70,7 @@ Dodano statyczne opisy etapów i macierz decyzji oraz Markdown dla AI. Progi imp
 
 ## 01.01.2027 · UC-004 · Zakres wyszukiwania DOT
 Doprecyzowano, że elevator_or_ground ogranicza wyłącznie kwalifikację w portalu. DOT ma wyszukiwać również lokale bez windy, Walidator przyjmuje je na dotychczasowych zasadach. Bez zmiany kodu, progów, bazy i harmonogramów.
+
+
+## 2.9.0 — 01.01.2027 · #7
+Osobny raport Wybrane przez AI z 10 ocenami. Najnowszy raport dostępny przy ręcznych wyborach, pełna lista w Raportach.

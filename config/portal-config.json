@@ -1,5 +1,5 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -61,6 +61,10 @@
     "portal": {
       "title": "Portal",
       "description": ""
+    },
+    "wybrane-ai-20270101": {
+      "title": "Wybrane przez AI",
+      "description": "1 stycznia 2027 · 10 propozycji spoza ręcznych Wybranych. Kolejność według kompletności danych. Odległości orientacyjne, bez pomiaru tras pieszych i potwierdzenia obwodu szkoły."
     }
   },
   "maintenance": {
@@ -410,6 +414,227 @@
         null
       ],
       "unknown": "stałe miejsce"
+    }
+  },
+  "selectionReports": {
+    "wybrane-ai-20270101": {
+      "date": "01.01.2027",
+      "reviews": {
+        "DOM-0013": {
+          "price": 1999000,
+          "area": 133,
+          "states": "-----",
+          "layout": [
+            null,
+            null,
+            4,
+            null
+          ],
+          "garage": 5,
+          "plus": [
+            "133 m² i dwie łazienki",
+            "Dwa balkony i garaż"
+          ],
+          "minus": [],
+          "check": "Sprawdź wielkość salonu i sypialni oraz łączną cenę z garażem.",
+          "cost": "",
+          "source": ""
+        },
+        "DOM-0162": {
+          "price": 1590000,
+          "area": 102.2,
+          "states": "-----",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Oddzielna kuchnia, taras i balkon",
+            "Według ogłoszenia gotowe do zamieszkania"
+          ],
+          "minus": [],
+          "check": "Ustal dokładny adres, liczbę łazienek i możliwość zakupu miejsca.",
+          "cost": "Czynsz 1 700 zł/mies.",
+          "source": ""
+        },
+        "DOM-0103": {
+          "price": 1690000,
+          "area": 110,
+          "states": "-----",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": 5,
+          "plus": [
+            "Pięć pokoi na 110 m²",
+            "Miejsce w garażu przynależy do lokalu"
+          ],
+          "minus": [],
+          "check": "Sprawdź stronę okien na 10. piętrze, drugą łazienkę oraz cenę miejsca.",
+          "cost": "",
+          "source": ""
+        },
+        "DOM-0183": {
+          "price": 1399000,
+          "area": 92,
+          "states": "-----",
+          "layout": [
+            null,
+            null,
+            4,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Salon z aneksem i trzy pozostałe pokoje",
+            "Dwie łazienki, taras i komórka w cenie"
+          ],
+          "minus": [],
+          "check": "Potwierdź cenę u właściciela i warunki parkingu.",
+          "cost": "OLX 1 399 000 zł · Adresowo 1 350 000 zł",
+          "source": "https://adresowo.pl/o/mieszkanie-warszawa-ursus-ul-dzieci-warszawy-4-pokojowe-e7t6s8"
+        },
+        "DOM-0160": {
+          "price": 1950000,
+          "area": 120,
+          "states": "2222-",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Dwustronne, osobna kuchnia i balkon",
+            "SP 221 ok. 101 m, tramwaj Norblin ok. 414 m",
+            "Plac zabaw 95 m i park 136 m",
+            "Sklep 45 m, piekarnia 198 m"
+          ],
+          "minus": [],
+          "check": "Sprawdź garaż, łazienki i faktyczne dojście do szkoły.",
+          "cost": "",
+          "source": "https://sprawdzadres.pl/mazowieckie/warszawa/zelazna/67"
+        },
+        "DOM-0107": {
+          "price": 1649000,
+          "area": 99.97,
+          "states": "0221-",
+          "layout": [
+            null,
+            null,
+            4,
+            null
+          ],
+          "garage": 5,
+          "plus": [
+            "Pięć pokoi i dwie łazienki",
+            "Stacja Warszawa Aleje Jerozolimskie ok. 400 m",
+            "Sklep 160 m, plac zabaw 186 m",
+            "Park 375 m i piekarnia 527 m"
+          ],
+          "minus": [
+            "Lokal wymaga wykończenia",
+            "Najbliższa wskazana SP ok. 981 m"
+          ],
+          "check": "Sprawdź publiczną szkołę obwodową i przejście do stacji.",
+          "cost": "Garaż z boksem +60 000 zł",
+          "source": "https://sprawdzadres.pl/mazowieckie/warszawa/jutrzenki/182"
+        },
+        "DOM-0049": {
+          "price": 1440000,
+          "area": 96.1,
+          "states": "-----",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Cztery pokoje poniżej 15 tys. zł/m²",
+            "Dwa balkony i miejsce postojowe"
+          ],
+          "minus": [],
+          "check": "Ustal rodzaj miejsca, liczbę łazienek i dojście do Fortu Bema.",
+          "cost": "",
+          "source": ""
+        },
+        "DOM-0182": {
+          "price": 1791062,
+          "area": 105.98,
+          "states": "-----",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Pięć pokoi na 105,98 m²",
+            "Dwa balkony i taras ponad 100 m²"
+          ],
+          "minus": [],
+          "check": "Sprawdź metraż salonu, łazienki i parking. Deklarowany odbiór w III kwartale 2028.",
+          "cost": "",
+          "source": ""
+        },
+        "DOM-0154": {
+          "price": 1890000,
+          "area": 116.2,
+          "states": "-2---",
+          "layout": [
+            0,
+            46.4,
+            4,
+            null
+          ],
+          "garage": 5,
+          "plus": [
+            "Salon 46,4 m² z oknami na dwóch ścianach",
+            "Dwie łazienki i garaż",
+            "Przystanek tramwajowy ok. 30 m od budynku"
+          ],
+          "minus": [
+            "Obecnie trzy pokoje. Czwarty wymaga podziału salonu"
+          ],
+          "check": "Potwierdź projekt podziału i wielkość salonu po zmianie. Ocena dotyczy obecnego układu.",
+          "cost": "Garaż +50 000 zł",
+          "source": "https://www.niepelnosprawnik.pl/dAgBE5XeBDo?l=pl"
+        },
+        "DOM-0097": {
+          "price": 1364850,
+          "area": 90.99,
+          "states": "2022-",
+          "layout": [
+            null,
+            null,
+            4,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Dwie łazienki na 91 m²",
+            "Niepubliczna SP H2H ok. 67 m",
+            "Plac zabaw 82 m i park 111 m",
+            "Sklep 115 m, piekarnia 361 m"
+          ],
+          "minus": [
+            "Stacja Opacz ok. 1,3 km"
+          ],
+          "check": "Ustal dostępność lokalu, publiczną szkołę obwodową i przydział miejsca.",
+          "cost": "",
+          "source": "https://sprawdzadres.pl/mazowieckie/warszawa/ryzowa/36"
+        }
+      }
     }
   }
 }
