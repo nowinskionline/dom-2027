@@ -90,12 +90,12 @@ for(const [area_m2,price_pln,rooms,ok] of [
 ])assert.equal(matches({...offers[0],area_m2,price_pln,rooms},criteria),ok);
 
 const {review}=require('../portal/app.js');
-function checkPrice(price,states='--------'){
- return review({id:'x',area_m2:1,price_pln:price},{reviews:{x:{price,area:1,states}}}).rating;
+function checkPrice(price,states='-----'){
+ return review({id:'x',area_m2:1,price_pln:price},{reviews:{x:{price,area:1,layout:[],states}}}).rating;
 }
 assert.deepEqual([15000,15001,17500,17501].map(x=>checkPrice(x)),[5,2.5,2.5,0]);
-assert.equal(checkPrice(18000,'2-------'),3);
-assert.equal(checkPrice(18000,'20------'),2);
+assert.equal(checkPrice(18000,'2----'),2.5);
+assert.equal(checkPrice(18000,'20---'),1.5);
 assert.match(sortHeader('rating','desc',true),/data-sort="rating"/);
 assert.doesNotMatch(sortHeader('area_m2','desc'),/data-sort="rating"/);
 
@@ -149,3 +149,12 @@ assert.doesNotMatch(sortHeader('area_m2','desc'),/data-sort="rating"/);
  assert.deepEqual(JSON.parse(await exported.text()),{test_only:false,flags:saved.flags});
  console.log('OK: TC-02, brak żądania komentarzy, szczegóły, flagi, eksport, zachowana dawna pamięć.');
 })().catch(err=>{console.error(err);process.exitCode=1});
+const calibration=require('../config/portal-config.json');
+for(const [id,rating,coverage] of [['DOM-0106',2.5,70],['EXT-0f93e92760',2,67],['DOM-0005',3,51]]){
+ const row=calibration.reviews[id];
+ if(!row)continue;
+ const result=review({id,price_pln:row.price,area_m2:row.area},calibration);
+ assert.equal(result.coverage,coverage);
+ assert.equal(result.rating,rating);
+ assert.equal(row.layout[0],null);
+}

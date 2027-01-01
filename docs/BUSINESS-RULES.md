@@ -34,7 +34,7 @@ Cel: pomóc porównać wskazane mieszkania pod względem funkcjonalności, otocz
 | Winda lub parter — komfort dostępu | Zbiera informację; nie potwierdzono aktualnego promptu | Brak windy sam nie odrzuca; null kieruje do weryfikacji | @@ELEVATOR@@ | Ocenia dostęp |
 | Garaż — codzienna logistyka | Zbiera, jeśli dostępne | Nie odrzuca | Nie wyklucza | Ocenia |
 | Druga łazienka — równoległe potrzeby rodziny | Zbiera, jeśli dostępne | Nie odrzuca | Nie wyklucza | Ocenia układ |
-| Szkoła, szyny, usługi, zieleń i cisza — jakość otoczenia | Bez głębokiego researchu | Nie odrzuca | Nie wyklucza | Ocenia |
+| Szkoła, szyny, usługi i zieleń — jakość otoczenia | Bez głębokiego researchu | Nie odrzuca | Nie wyklucza | Ocenia |
 | Duplikat ID/URL — spójność historii | Pomija znane | Pomija znane | Nie jest testem kwalifikacji | Nie usuwa rekordów |
 | Brak wymaganych danych — wiarygodność | null | Do weryfikacji, jeśli brak potwierdzonej niezgodności | Wyklucza brak wymaganej aktywności lub faktów | Pomija metrykę bez danych |
 | Ręczne rejected — decyzja użytkownika | Nie zmienia | Nie zmienia | Wyklucza | Nie zmienia |
@@ -47,16 +47,15 @@ Cena dotyczy samego lokalu, bez doliczania garażu. Progi są włączne. Wyjąte
 
 | Kryterium | Waga MVP | Cel i interpretacja biznesowa |
 |---|---:|---|
-| Układ | 20 | Sprawdza możliwość równoległego funkcjonowania rodziny, prywatność i użyteczność pomieszczeń. Trzy sypialnie i dwie łazienki to pełna ocena; kompromis to połowa. |
+| Układ | 20 | Sprawdza możliwość równoległego funkcjonowania rodziny, prywatność i użyteczność pomieszczeń. Trzy niezależne sypialnie 8 pkt, dwie łazienki 4, przestrzeń gospodarcza 2. Salon z kuchnią poniżej 25 m² daje 0 pkt, od 25, 30 i 35 m² odpowiednio 2, 4 i 6 pkt. |
 | Szkoła podstawowa | 20 | Ułatwia codzienne dojścia i przyszłą samodzielność dzieci. Progi robocze 500/800 m. |
 | Transport szynowy | 20 | Ogranicza zależność od samochodu i czas dojazdów. Tramwaj, metro, kolej i WKD; progi 500/800 m. |
-| Cena za m² | 15 | Porównuje wartość oferowanej powierzchni. Do 15 000 zł/m² pełna ocena, do 17 500 połowa, wyżej zero. |
+| Cena za m² | 20 | Porównuje wartość oferowanej powierzchni. Do 15 000 zł/m² pełna ocena, do 17 500 połowa, wyżej zero. |
 | Życie po 16 | 10 | Sprawdza dostęp do codziennych wyjść bez auta: sklep, piekarnia/kawiarnia, restauracja, plac zabaw, park. W promieniu 700 m: 4–5 kategorii pełna ocena, 2–3 połowa, 0–1 zero po weryfikacji. |
 | Zieleń | 5 | Ułatwia spacery, rekreację i odpoczynek blisko domu. Progi 300/700 m. |
 | Garaż i dostęp bez schodów | 5 | Ogranicza trudności z parkowaniem i przemieszczaniem się z dziećmi oraz bagażem. Każdy element odpowiada połowie wagi. |
-| Cisza i mikrolokalizacja | 5 | Uwzględnia hałas i bezpośrednie otoczenie budynku. Brak ścisłych progów; nie zakładaj ciszy z reklamy. |
 
-Skala 0/1/2 oznacza zero, połowę i pełną wagę. Brak danych usuwa wagę z mianownika. Ocena = 5 × zdobyte punkty / suma znanych wag, zaokrąglona do 0,5. Wagi opisują wdrożony UC-008; nie są nową akceptacją reguł ani wdrożeniem zmian omawianych w discovery. Odległości są robocze i nie zawsze mierzone trasą pieszą.
+Poza układem skala 0/1/2 oznacza zero, połowę i pełną wagę. Brak danych usuwa wagę z mianownika. Ocena = 5 × zdobyte punkty / suma znanych wag, zaokrąglona do 0,5. Każdy składnik układu rozliczamy osobno. Kompletność to suma znanych wag ze 100. Wybrane sortujemy po niej malejąco. Poniżej 60% pokazujemy ostrzeżenie. Hałas i termin mogą pojawić się w opisie bez punktów. Dopłaty prezentujemy przy cenie. Pokazujemy do czterech zalet i do czterech wad. Odległości są robocze i nie zawsze mierzone trasą pieszą.
 
 ## Przypadki graniczne
 

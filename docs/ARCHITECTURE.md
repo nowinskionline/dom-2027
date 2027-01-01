@@ -65,3 +65,6 @@ UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane
 
 ## 2.7.0 · 01.01.2027 · [Issue #3](https://github.com/nowinskionline/dom-2027/issues/3)
 Dwa aktywne JSON (oferty i wybory). Builder i Publisher nie wymagają pliku komentarzy. GitHub Issues to jedyny backlog zmian produktu; discovery w GPT, po akceptacji PBI z kryteriami. Link dostępny pod Portal. Nie powstaje dodatkowa baza zgłoszeń. Oceny AI i ich uzasadnienia zachowane.
+
+## Aktywna ocena na żądanie · UC-008 · 2.8
+Szybkie oceny Wybranych działają niezależnie od projektowanych modułów analysis/. Konfiguracja reviews przechowuje składniki i opis. Funkcja review w portal/app.js liczy wynik i kompletność dla obu wersji widoku. Reguły i format danych opisuje UC-008. DOT i Walidator nie przyznają ocen.

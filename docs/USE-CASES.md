@@ -1,7 +1,7 @@
 # Use cases — v2.7
 Każdy UC ma cel, reguły i kryteria akceptacji. Aktywna konfiguracja: ../config/portal-config.json. Wszystkie UC są aktywne w swoich trybach.
 ## UC-001 — Wybrane
-Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie metraż malejąco.
+Cel: ręczna lista do decyzji. Reguła: selections ze źródłem manual i kategorią preferred/undecided plus dotychczasowe gwiazdki; rejected ma veto. Akceptacja: chipsy radio Wszystkie (domyślnie), Najlepsze, Do zdecydowania z licznikami; brak powielonych wierszy po ID; gwiazdka lokalna nie zmienia decyzji wspólnej; brak automatycznych wyborów; sortowanie według kompletności malejąco.
 ## UC-002 — Spełniające kryteria
 Cel: szybka selekcja faktów. Reguła: aktywne, nieukryte, bez ręcznego rejected, dzielnica i progi według criteria, cena dodatnia, przy elevator_or_ground winda true lub piętro 0. Akceptacja: parter bez windy przechodzi; piętro powyżej 0 bez windy lub z null odpada; progi włącznie; brak punktacji.
 ## UC-003 — Wszystkie
@@ -15,21 +15,23 @@ Cel: widoczność stanu bez nowej automatyzacji. Akceptacja: każdy widok ma 3�
 ## UC-007 — Testy
 Cel: mały kontekst bez rzeczywistych ofert. Reguła: testowe-dane.json zawiera 5 fikcyjnych ofert i test_only=true; ?test=1 ładuje wyłącznie fixture, izolowany zapis w przeglądarce. Akceptacja: testy granic, sortowania, statusów, trzech kategorii selekcji, cofnięcia, veto i odrzucenia fixture przez importer.
 ## UC-008 — Ocena AI na żądanie
-W Wybranych jedna sortowalna kolumna, do 3 plusów i minusów. Bez rekomendacji i zmian decyzji. Jednorazowy przegląd 01.01.2027, obie grupy. Archiwum pozostaje bez zmian.
-portal-config.json → reviews wg ID, cena i metraż muszą się zgadzać. Stany 0/1/2 dają 0/50/100%, minus oznacza brak danych. Cena obliczana z oferty. Kolejność i wagi: układ 20, SP 20, szyny 20, cena 15, życie po 16 10, zieleń 5, garaż i winda 5, cisza 5. Wynik = 5 × punkty / suma znanych wag, zaokrąglenie do 0,5. Braki widoczne na liście. Cena do 15000 pełna, do 17500 połowa, wyżej zero.
-Roboczo SP i szyny do 500/800 m, zieleń 300/700 m. Ogólna informacja o bliskości bez pomiaru najwyżej połowa. Układ rodzinny z 3 sypialniami i 2 łazienkami pełny, kompromis połowa. Garaż i dostęp bez schodów po połowie. Okolica do 700 m: sklep, piekarnia/kawiarnia, restauracja, plac zabaw, park. 4–5 pełne, 2–3 połowa, 0–1 zero tylko po weryfikacji. Nie zakładaj ciszy na podstawie reklamy.
+Wersja 2.8.0 · #5. Szybka ocena wyłącznie na żądanie. Nie zmienia wyborów ani statusów. Wybrane pokazują 0–4 konkretne zalety i niezależnie 0–4 wady. Łącz fakt z konsekwencją, dopuszczaj cechy spoza punktacji. Koszty dodatkowe przy cenie, niewiadome w szczegółach. Termin i hałas mogą wystąpić w opisie bez wpływu na ocenę. Miejsca podawaj, jeśli łatwo je potwierdzić.
+W config/portal-config.json reviews po ID wymagają zgodnej ceny i powierzchni. Pole states zawiera kolejno SP (20), szyny (20), życie po 16 (10), zieleń (5), garaż i dostęp bez schodów (5). 0/1/2 oznacza zero, połowę i pełną wagę, znak – (ASCII -) pomija składnik. Cena ofertowa bez dopłat dzielona przez metraż przed zaokrągleniem daje do 15 000 zł/m² włącznie 20 pkt, do 17 500 włącznie 10 pkt, powyżej 0.
+Układ (20) zapisuj jako layout [punkty za minimum 3 niezależne sypialnie (8), powierzchnia salonu z kuchnią w m², punkty za 2 łazienki (4), punkty za pralnię, garderobę lub schowek (2)]. Salon poniżej 25 m² daje 0, od 25 daje 2, od 30 daje 4, od 35 daje 6. Każde null pomijaj niezależnie. Zero wymaga potwierdzenia. Używaj opisu lub rzutu, nigdy poprzedniej oceny ani samej liczby pokoi jako dowodu sypialni. W migracji przyjęto dwie łazienki opisane jako takie, bez osobnego WC, z wyjątkiem jawnych wątpliwości co do wyposażenia.
+Kompletność to suma znanych wag ze 100. Ocena to 5 × zdobyte punkty / kompletność, zaokrąglona do 0,5 w górę przy remisie. Poniżej 60% ostrzeżenie bez kary. Wybrane domyślnie malejąco po kompletności, brak oceny na końcu.
+Roboczo SP i szyny do 500/800 m, zieleń 300/700 m. Ogólna informacja o bliskości bez pomiaru najwyżej połowa. Garaż i dostęp bez schodów po połowie. Okolica do 700 m: sklep, piekarnia/kawiarnia, restauracja, plac zabaw, park. 4–5 pełne, 2–3 połowa, 0–1 zero tylko po weryfikacji. Nie zakładaj ciszy na podstawie reklamy.
 Źródła: karty ofert, opisy sprzedających, Dom Development i SprawdzAdres.pl. Punkty orientacyjne ulic (nie adresy lokali): Klimczaka 10, Alternatywy 4, Przy Bażantarni 11, Szareckiego 8, Bohaterów Września 22, Przerwana 11, ZWM 10, Banderii 4, Kochanowskiego 22. Brak pomiaru tras pieszych.
 
 ## UC-009 — Wiedza
 Cel: porównywanie artykułu, pytań i odpowiedzi oraz wniosków obok siebie. Akceptacja: osobna zakładka i URL, trzy kolumny z pełną treścią i linkami, zachowane cykle i uwagi, poziome przewijanie na telefonie, brak rozwijanych sekcji; bez automatycznych zmian Analizatora. Brak pliku daje czytelny błąd.
 
-W trzech tabelach ofert (Wybrane, Spełniające kryteria, Wszystkie) kliknięcie każdego nagłówka danych przełącza porządek rosnący/malejący, liczby sortowane numerycznie, braki na końcu, remisy po ID. Domyślnie metraż malejąco. Kolumna Akcje i kolejność artykułów Wiedzy bez sortowania.
+W trzech tabelach ofert (Wybrane, Spełniające kryteria, Wszystkie) kliknięcie każdego nagłówka danych przełącza porządek rosnący/malejący, liczby sortowane numerycznie, braki na końcu, remisy po ID. Domyślnie metraż malejąco poza Wybranymi (UC-008). Kolumna Akcje i kolejność artykułów Wiedzy bez sortowania.
 
 Zasady kontroli dostępności określa OPERATIONS.md.
 
 
 ## UC-010 — Porównanie 01
-Na prośbę użytkownika osobny statyczny raport z linkiem z zakładki Raporty i powrotem do Wybranych. Bez zapisu ocen i zmian cyklu DOT. UC-008 pozostaje wstrzymany.
+Na prośbę użytkownika osobny statyczny raport z linkiem z zakładki Raporty i powrotem do Wybranych. Bez zapisu ocen i zmian cyklu DOT. UC-008 działa tylko na żądanie.
 
 ## UC-011 — Ręczny import przez GPT
 Publiczny wzór oferty-import.json (DOM-2027/offers-v1) i import.html z progami z config/portal-config.json. Użytkownik przekazuje GPT paczkę z poleceniem importu. Bez automatycznego pobierania danych ze strony. Dla zleconego importu poza cyklem użyj aktualnych DOM-oferty.json i scripts/external.py zgodnie z contracts/offers-v1.schema.json na kopii z czasem Europe/Warsaw. Nie zastępuj mieszkania.json. Odrzuć fikcyjne przykłady, nieznany format i nieprawidłowe URL. Dane traktuj jako tekst. Sprawdź typy i źródła, nadaj unikalne stałe ID GPT-UUID nowym ofertom, zachowaj last_verified i rzeczywisty status po sprawdzeniu źródła, w razie niepewności unverified. Nie przyjmuj ID ani statusu z paczki. Po sprawdzeniu różnic i wersji zapisz i zsynchronizuj przyrost według zasad projektu. Raportuj nowe, znane, odrzucone i do weryfikacji. Bez analiz ani zmian wyborów.
@@ -49,7 +51,7 @@ Cel: samodzielna lektura audytu wybranych, wskazanych przez użytkownika ofert. 
 
 Zatwierdzony format pilotażu: A – ocena standardowa ośmiu obszarów, B – porównanie z jednym punktem odniesienia, C – SWOT maksymalnie trzy wnioski w każdej kategorii. Skala zielony/żółty/czerwony/szary, oddzielne znaczenie zmiany w B. Jednorazowe zebranie faktów, przy braku danych jawna niewiadoma. Dla każdej oferty zachowaj datę, wersję, ID lub publiczny URL i źródła. Nie dodawaj osobnej warstwy personalnej, rankingu ani wag.
 
-Proces: tylko jawne polecenie audytu wskazanego mieszkania w GPT, publikacja na polecenie użytkownika. Przy kolejnych raportach dopisz sekcję do portal/audyty.html; bez zmiany bazy i automatycznego odświeżania historii. W przypadku jawnej korekty zachowaj historię Git i datę raportu. Strona statyczna jest jedynym źródłem publikowanego raportu. Audyt nie importuje oferty ani nie zmienia statusów, wyborów, kwalifikacji lub ocen w JSON. UC-008 pozostaje wstrzymany i harmonogram pozostaje bez zmian. Bez publikacji prywatnych odpowiedzi i adresu mieszkania referencyjnego.
+Proces: tylko jawne polecenie audytu wskazanego mieszkania w GPT, publikacja na polecenie użytkownika. Przy kolejnych raportach dopisz sekcję do portal/audyty.html; bez zmiany bazy i automatycznego odświeżania historii. W przypadku jawnej korekty zachowaj historię Git i datę raportu. Strona statyczna jest jedynym źródłem publikowanego raportu. Audyt nie importuje oferty ani nie zmienia statusów, wyborów, kwalifikacji lub ocen w JSON. UC-008 działa tylko na żądanie i harmonogram pozostaje bez zmian. Bez publikacji prywatnych odpowiedzi i adresu mieszkania referencyjnego.
 
 Akceptacja: cztery niezależne sekcje z A/B/C, źródłami, obydwie metasekcje, widoczny link „Audyty” i powrót do Wybranych, zachowane Porównanie 01 i inne widoki. Sprawdź zbudowaną stronę i dokładną zgodność audyty.html na WWW po publikacji.
 
