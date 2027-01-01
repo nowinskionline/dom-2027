@@ -66,3 +66,7 @@ Kalibracja 17 ocen. Cena 20 pkt, usunięto ciszę, układ ma cztery niezależne 
 
 ## 01.01.2027 · UC-016 · Reguły biznesowe (#4)
 Dodano statyczne opisy etapów i macierz decyzji oraz Markdown dla AI. Progi importu z konfiguracji. Bez zmiany danych, ocen i harmonogramów.
+
+
+## 01.01.2027 · UC-004 · Zakres wyszukiwania DOT
+Doprecyzowano, że elevator_or_ground ogranicza wyłącznie kwalifikację w portalu. DOT ma wyszukiwać również lokale bez windy, Walidator przyjmuje je na dotychczasowych zasadach. Bez zmiany kodu, progów, bazy i harmonogramów.
