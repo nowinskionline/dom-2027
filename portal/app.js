@@ -18,27 +18,33 @@ function review(o,cfg){
  const unit=r.price/r.area;
  const [beds,living,baths,storage]=r.layout;
  const [school,rail,life,green,access]=[...r.states];
+ const modern=cfg.areaModel===true;
+ const weight=modern?15:20;
+ const breakdown=[];
  let points=0,coverage=0;
  const gaps=[];
  function add(label,max,value){
    if(value==null||value==='-'){gaps.push(label);return}
    coverage+=max;
-   points+=typeof value==='string'?Number(value)*max/2:value;
+   const earned=typeof value==='string'?Number(value)*max/2:value;
+   points+=earned;
+   breakdown.push(label+' '+Number(earned.toFixed(2))+'/'+max);
  }
  add('3 niezależne sypialnie',8,beds);
  add('metraż salonu z kuchnią',6,living==null?null:living>=35?6:living>=30?4:living>=25?2:0);
  add('2 pełne łazienki',4,baths);
  add('przestrzeń gospodarcza',2,storage);
- add('szkoła',20,school);
- add('szyny',20,rail);
- add('cena',20,unit<=15000?20:unit<=17500?10:0);
- add('życie po 16',10,life);
+ if(modern)add('metraż',20,Math.max(0,Math.min(20,(r.area-90)*0.7,14+(r.area-110)*0.6)));
+ add('szkoła',weight,school);
+ add('szyny',weight,rail);
+ add('cena',weight,unit<=15000?weight:unit<=17500?weight/2:0);
+ add('życie po 16',modern?5:10,life);
  add('zieleń',5,green);
  if(r.garage===null){
    add('dostęp (winda lub parter)',2.5,2.5);
    add('garaż',2.5,null);
  }else add('garaż i dostęp',5,r.garage??access);
- return {...r,gaps,coverage,rating:Math.round(10*points/coverage)/2};
+ return {...r,gaps,coverage,breakdown,raw:points/coverage,rating:Math.round(10*points/coverage)/2};
 }
 function sorted(rows,key='area_m2',direction='desc',choices={},flags={}){
   if(!sortKeys.has(key))key='area_m2';
@@ -148,6 +154,16 @@ function render(){
      const title=url(o.url)?'<a href="'+url(o.url)+'" target="_blank" rel="noopener">'+esc(o.title)+'</a>':esc(o.title);
      return '<article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;padding:20px 0;border-bottom:1px solid #ccd5de"><div><h2 style="margin:0 0 6px;font-size:17px">'+title+'</h2><small>'+esc(o.id)+' · '+esc(o.district)+' · '+esc(o.market)+'</small><p>'+fmt(o.area_m2)+' m² · '+fmt(o.rooms)+' pok. · '+(o.floor===0?'parter':fmt(o.floor)+'. piętro')+'</p><b>'+fmt(o.price_pln)+' zł</b> · '+fmt(Math.round(o.price_pln/o.area_m2))+' zł/m²<small>'+esc(r?.cost||'')+'</small></div><div>'+cell(o,batch).replace(/^<td[^>]*>|<\/td>$/g,'')+(r?'<p><b>Do sprawdzenia</b> '+esc(r.check)+'</p>'+(url(r.source)?'<a href="'+url(r.source)+'">Źródło dodatkowe</a>':''):'')+'</div></article>';
    }).join('');
+   if(batch.areaModel){
+     const rows=batch.audit.map(([id,reason])=>{
+       const o=db.offers.find(x=>x.id===id);
+       if(!o)return '';
+       const r=review(o,{areaModel:true,reviews:batch.all});
+       const label=r?.rating!=null?fmt(r.rating)+'/5 · '+fmt(r.coverage)+'%'+(r.coverage<60?' · mało danych':''):'bez oceny';
+       return '<li style="margin:12px 0">'+(url(o.url)?'<a href="'+url(o.url)+'">'+esc(o.title)+'</a>':esc(o.title))+' · '+esc(id)+' · '+fmt(o.area_m2)+' m² · <b>'+label+'</b> · '+esc(reason)+'<small>'+esc(r?.breakdown?.join(' · ')||r?.hold||'Dane uległy zmianie')+'</small></li>';
+     }).join('');
+     $('body').innerHTML+='<details style="margin:22px 0"><summary style="cursor:pointer"><b>Jak czytać oceny? Wagi i wyniki wszystkich ofert ('+batch.audit.length+')</b></summary><p>'+esc(batch.legend)+'</p><p>Przy każdej ofercie podajemy punkty zdobyte i możliwe dla potwierdzonych kryteriów. Odległości są orientacyjne. <a href="reguly-biznesowe.html">Szczegóły punktacji</a></p><ol>'+rows+'</ol></details>';
+   }
    return;
  }
  if(['wybrane','kryteria','wszystkie'].includes(v)){

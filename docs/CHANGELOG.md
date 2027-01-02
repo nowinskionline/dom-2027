@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.10.0 — 02.01.2027 (#9)
+Metraż do 20 pkt, wyjątki poniżej 100 m², aktualizacja ocen ręcznych Wybranych i osobny raport AI 02 z rozwijanymi wynikami 64 ofert. AI 01 bez zmiany ocen.
 ## 2.9.2 — 02.01.2027 · UC-017 (#7)
 Korekta raportu AI: wykluczono Wolę i Śródmieście, zmieniono tytuł i datę, dodano trzy ocenione oferty z Bielan i Ursusa. Zachowano 10 propozycji, dotychczasowy URL i pozostałe oceny, bez zmian danych, wyborów i kryteriów globalnych.
 ## 2.2.1 — 21.12.2026 (plan publikacji)

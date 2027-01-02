@@ -4,7 +4,7 @@ Celem procesu jest wyłonienie mieszkań wartych rozważenia, przy możliwie ma�
 
 ## 1A · DOT — wyszukiwanie i wstępna selekcja
 
-Cel: szybko znaleźć nowe ogłoszenia mieszczące się w podstawowym zakresie poszukiwań. DOT przegląda najbardziej wydajne źródła metodą Pareto, bez obietnicy kompletności rynku. Na wejściu ma publiczne ogłoszenia oraz poprzedni eksport. Na wyjściu zapisuje mieszkania.json z nowymi faktami, stałymi ID i zachowaną historią. Zasady wyszukiwania wynikają z config/portal-config.json i docs/OPERATIONS.md. Nie analizuje jakości życia, nie nadaje ocen, nie przeszukuje ponownie starych rekordów. Braki zapisuje jako null. DOT nie stosuje elevator_or_ground podczas wyszukiwania: zbiera również oferty na piętrach bez windy, aby umożliwić ich późniejsze ręczne przejrzenie. Zapisany prompt przekazany przez użytkownika 01.01.2027 potwierdza przejście na bieżącą konfigurację; wyjątek windy jest decyzją operacyjną wymagającą odzwierciedlenia w zadaniu DOT. Nie udawaj weryfikacji wykonania bez raportu z przebiegu.
+Cel: szybko znaleźć nowe ogłoszenia mieszczące się w podstawowym zakresie poszukiwań. DOT przegląda najbardziej wydajne źródła metodą Pareto, bez obietnicy kompletności rynku. Na wejściu ma publiczne ogłoszenia oraz poprzedni eksport. Na wyjściu zapisuje mieszkania.json z nowymi faktami, stałymi ID i zachowaną historią. Zasady wyszukiwania wynikają z config/portal-config.json i docs/OPERATIONS.md. Nie analizuje jakości życia, nie nadaje ocen, nie przeszukuje ponownie starych rekordów. Braki zapisuje jako null. Aktualny prompt wykonywanego zadania DOT nie został bezpośrednio odczytany; opis dotyczy obowiązującego kontraktu, nie dowodu wykonania każdego filtra.
 
 ## 1B · Walidator — kontrola przyjęcia do bazy
 
@@ -26,12 +26,12 @@ Cel: pomóc porównać wskazane mieszkania pod względem funkcjonalności, otocz
 
 | Reguła i cel | DOT (kontrakt) | Walidator (nowa oferta) | Kwalifikacja | Analizator MVP |
 |---|---|---|---|---|
-| Minimum @@MIN_AREA@@ m² — przestrzeń rodzinna | Pomija poniżej | Odrzuca poniżej | Wyklucza poniżej | Ocenia układ |
+| Minimum @@MIN_AREA@@ m² — przestrzeń rodzinna | Pomija poniżej | Odrzuca poniżej | Wyklucza poniżej | Ocenia metraż |
 | Cena > 0 i do @@MAX_PRICE@@ zł — zakres budżetu lokalu | Pomija poza zakresem | Odrzuca poza zakresem | Wyklucza poza zakresem | Ocenia cenę/m² |
 | Cena do @@MAX_PER_M2@@ zł/m² — unikanie przepłacania | Pomija powyżej | Odrzuca powyżej | Wyklucza powyżej | Ocenia cenę/m² |
 | Minimum @@MIN_ROOMS@@ pokoje; 3 od @@THREE_FROM@@ m² — funkcjonalność rodzinna | Pomija poza regułą | Odrzuca poza regułą | Wyklucza poza regułą | Ocenia układ |
 | Dzielnice z konfiguracji — ograniczenie obszaru poszukiwań | Pomija poza listą | Odrzuca poza listą | Wyklucza poza listą | Ocenia otoczenie |
-| Winda lub parter — komfort dostępu | Nie odrzuca; także piętra bez windy | Brak windy sam nie odrzuca; null kieruje do weryfikacji | @@ELEVATOR@@ | Ocenia dostęp |
+| Winda lub parter — komfort dostępu | Zbiera informację; nie potwierdzono aktualnego promptu | Brak windy sam nie odrzuca; null kieruje do weryfikacji | @@ELEVATOR@@ | Ocenia dostęp |
 | Garaż — codzienna logistyka | Zbiera, jeśli dostępne | Nie odrzuca | Nie wyklucza | Ocenia |
 | Druga łazienka — równoległe potrzeby rodziny | Zbiera, jeśli dostępne | Nie odrzuca | Nie wyklucza | Ocenia układ |
 | Szkoła, szyny, usługi i zieleń — jakość otoczenia | Bez głębokiego researchu | Nie odrzuca | Nie wyklucza | Ocenia |
@@ -47,15 +47,16 @@ Cena dotyczy samego lokalu, bez doliczania garażu. Progi są włączne. Wyjąte
 
 | Kryterium | Waga MVP | Cel i interpretacja biznesowa |
 |---|---:|---|
+| Metraż | 20 | Od 90 do 110 m² po 0,7 pkt za metr ponad 90, dalej 0,6 pkt za metr do 120 m². Maksimum 20. |
 | Układ | 20 | Sprawdza możliwość równoległego funkcjonowania rodziny, prywatność i użyteczność pomieszczeń. Trzy niezależne sypialnie 8 pkt, dwie łazienki 4, przestrzeń gospodarcza 2. Salon z kuchnią poniżej 25 m² daje 0 pkt, od 25, 30 i 35 m² odpowiednio 2, 4 i 6 pkt. |
-| Szkoła podstawowa | 20 | Ułatwia codzienne dojścia i przyszłą samodzielność dzieci. Progi robocze 500/800 m. |
-| Transport szynowy | 20 | Ogranicza zależność od samochodu i czas dojazdów. Tramwaj, metro, kolej i WKD; progi 500/800 m. |
-| Cena za m² | 20 | Porównuje wartość oferowanej powierzchni. Do 15 000 zł/m² pełna ocena, do 17 500 połowa, wyżej zero. |
-| Życie po 16 | 10 | Sprawdza dostęp do codziennych wyjść bez auta: sklep, piekarnia/kawiarnia, restauracja, plac zabaw, park. W promieniu 700 m: 4–5 kategorii pełna ocena, 2–3 połowa, 0–1 zero po weryfikacji. |
+| Szkoła podstawowa | 15 | Ułatwia codzienne dojścia i przyszłą samodzielność dzieci. Progi robocze 500/800 m. |
+| Transport szynowy | 15 | Ogranicza zależność od samochodu i czas dojazdów. Tramwaj, metro, kolej i WKD; progi 500/800 m. |
+| Cena za m² | 15 | Porównuje wartość oferowanej powierzchni. Do 15 000 zł/m² pełna ocena, do 17 500 połowa, wyżej zero. |
+| Życie po 16 | 5 | Sprawdza dostęp do codziennych wyjść bez auta: sklep, piekarnia/kawiarnia, restauracja, plac zabaw, park. W promieniu 700 m: 4–5 kategorii pełna ocena, 2–3 połowa, 0–1 zero po weryfikacji. |
 | Zieleń | 5 | Ułatwia spacery, rekreację i odpoczynek blisko domu. Progi 300/700 m. |
 | Garaż i dostęp bez schodów | 5 | Ogranicza trudności z parkowaniem i przemieszczaniem się z dziećmi oraz bagażem. Każdy element odpowiada połowie wagi. |
 
-Poza układem skala 0/1/2 oznacza zero, połowę i pełną wagę. Brak danych usuwa wagę z mianownika. Ocena = 5 × zdobyte punkty / suma znanych wag, zaokrąglona do 0,5. Każdy składnik układu rozliczamy osobno. Kompletność to suma znanych wag ze 100. Wybrane sortujemy po niej malejąco. Poniżej 60% pokazujemy ostrzeżenie. Hałas i termin mogą pojawić się w opisie bez punktów. Dopłaty prezentujemy przy cenie. Pokazujemy do czterech zalet i do czterech wad. Odległości są robocze i nie zawsze mierzone trasą pieszą.
+Poza układem i metrażem skala 0/1/2 oznacza zero, połowę i pełną wagę. Brak danych usuwa wagę z mianownika. Ocena = 5 × zdobyte punkty / suma znanych wag, zaokrąglona do 0,5. Każdy składnik układu rozliczamy osobno. Kompletność to suma znanych wag ze 100. Wybrane sortujemy po niej malejąco. Poniżej 60% pokazujemy ostrzeżenie. Hałas i termin mogą pojawić się w opisie bez punktów. Dopłaty prezentujemy przy cenie. Pokazujemy do czterech zalet i do czterech wad. Odległości są robocze i nie zawsze mierzone trasą pieszą.
 
 ## Przypadki graniczne
 
@@ -70,3 +71,6 @@ Poza układem skala 0/1/2 oznacza zero, połowę i pełną wagę. Brak danych us
 ## Źródła i utrzymanie
 
 Progi kwalifikacji: portal-config.json (criteria). Kod przyjęcia DOT: scripts/dom_daily.py; import zewnętrzny: scripts/external.py; kwalifikacja: scripts/criteria.js. Opis operacyjny: docs/OPERATIONS.md. Oceny: docs/USE-CASES.md (UC-008) i portal-config.json (reviews). Zmiana progów importu jest widoczna w tym dokumencie podczas budowy wydania. Reguły ocen mają opis wersji MVP i wymagają aktualizacji dokumentacji po zatwierdzonej zmianie UC-008.
+
+## Raport AI 02 i ręczne Wybrane od 2.10.0
+Metraż do 20 pkt. Od 90 do 110 m² każdy dodatkowy metr daje 0,7 pkt, dalej 0,6 pkt do 120 m². Układ do 20 pkt za trzy niezależne sypialnie (8), salon z kuchnią (6), dwie łazienki (4) i schowek, garderobę lub pralnię (2). Szkoła, szyny i cena za m² po 15 pkt. Życie po 16, zieleń i dostęp z garażem po 5 pkt. Poniżej 100 m² wymagamy parteru z prywatnym ogródkiem albo trzech niezależnych sypialni, salonu z kuchnią od 30 m², dwóch pełnych łazienek i przestrzeni gospodarczej łącznie. Braki pomijamy. Gwiazdki to 5 × udział zdobytych punktów w znanych wagach, zaokrąglony do pół gwiazdki. Kompletność to suma znanych wag. Poniżej 60% wynik jest niepewny. TOP 10 według oceny przed zaokrągleniem, przy remisie decydują kompletność i ID. Wyjątki dotyczą selekcji AI. Pierwszy raport zachowuje poprzednie wagi.

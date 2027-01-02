@@ -150,7 +150,7 @@ assert.doesNotMatch(sortHeader('area_m2','desc'),/data-sort="rating"/);
  console.log('OK: TC-02, brak żądania komentarzy, szczegóły, flagi, eksport, zachowana dawna pamięć.');
 })().catch(err=>{console.error(err);process.exitCode=1});
 const calibration=require('../config/portal-config.json');
-for(const [id,rating,coverage] of [['DOM-0106',3,80],['EXT-0f93e92760',2.5,75],['DOM-0005',3,57]]){
+for(const [id,rating,coverage] of [['DOM-0106',2.5,85],['EXT-0f93e92760',2.5,80],['DOM-0005',3.5,67]]){
  const row=calibration.reviews[id];
  if(!row)continue;
  const result=review({id,price_pln:row.price,area_m2:row.area},calibration);
@@ -178,3 +178,14 @@ for(const [id,rating] of [['DOM-0003',3],['DOM-0165',2.5],['DOM-0078',2.5]]){
  assert.equal(result.rating,rating);
 }
 console.log('OK: UC-017, 10 ocen spoza ręcznych Wybranych, bez Woli i Śródmieścia.');
+
+const areaReport=calibration.selectionReports['wybrane-ai-metraz'];
+const {rankArea}=require('../scripts/area-report');
+const ranked=rankArea(reportOffers,calibration.criteria,reportChoices,areaReport.all);
+assert.deepEqual(ranked.map(x=>x.id),areaReport.audit.map(x=>x[0]));
+assert.deepEqual(ranked.filter(x=>x.eligible).slice(0,10).map(x=>x.id),Object.keys(areaReport.reviews));
+for(const [area,score] of [[90,0],[95,3.5],[100,7],[110,14],[115,17],[120,20],[133,20]]){
+ const v=review({id:'x',area_m2:area,price_pln:area*18000},{areaModel:true,reviews:{x:{price:area*18000,area,layout:[],states:'-----'}}});
+ assert.equal(v.coverage,35);
+ assert.equal(v.raw,score/35);
+}
