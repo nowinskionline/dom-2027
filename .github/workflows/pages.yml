@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/release.py
+      - run: node tests/navigation.test.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true

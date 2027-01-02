@@ -17,7 +17,7 @@ if '--library' in sys.argv:
 if actual!=state['files']:raise SystemExit('Reconcile Library and GitHub before publishing')
 if '--www' in sys.argv:
     base=sys.argv[sys.argv.index('--www')+1].rstrip('/')+'/'
-    for name in sorted(set(files+[f.name for f in Path('site').glob('*.html')]+['docs/BUSINESS-RULES.md','index.html','app.js','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md'])):
+    for name in sorted(set(files+[f.name for f in Path('site').glob('*.html')]+['docs/BUSINESS-RULES.md','index.html','app.js','navigation.js','navigation.css','criteria.js','portal-config.json','stan.json','offers-v1.schema.json','import.html','architektura.html','audyty.html','porownanie-ai.html','oferty-import.json','validator.json','import.schema.json','researcher.md'])):
         if urlopen(base+name+'?v='+os.getenv('GITHUB_SHA','check'),timeout=20).read()!=Path('site',name).read_bytes():raise SystemExit('Mismatch '+name)
     try:
         with urlopen(base+'DOM-komentarze.json?v='+os.getenv('GITHUB_SHA','check'),timeout=20):
@@ -28,7 +28,7 @@ if '--www' in sys.argv:
     sys.exit()
 out=Path('site')
 out.mkdir(exist_ok=False)
-for f in [*Path('portal').glob('*.html'),Path('portal/app.js'),Path('podsumowanie-rozmow.md'),Path('scripts/criteria.js'),Path('tests/testowe-dane.json'),Path('AGENTS.md'),Path('config/portal-config.json'),*Path('contracts').glob('*.json'),*(Path('data')/n for n in files)]:
+for f in [*Path('portal').glob('*.html'),Path('portal/app.js'),Path('portal/navigation.js'),Path('portal/navigation.css'),Path('podsumowanie-rozmow.md'),Path('scripts/criteria.js'),Path('tests/testowe-dane.json'),Path('AGENTS.md'),Path('config/portal-config.json'),*Path('contracts').glob('*.json'),*(Path('data')/n for n in files)]:
     shutil.copy(f,out/f.name)
 (out/'docs').mkdir()
 for n in ['ARCHITECTURE','OPERATIONS','USE-CASES','CHANGELOG','PRODUCT']:

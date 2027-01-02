@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.11.0 — 02.01.2027 · UC-018 (#10)
+Wspólny responsywny sidebar, statyczne linki z oznaczeniem bieżącej strony, katalog raportów i dokumentacji na wszystkich stronach. Zachowane adresy, dane, oceny i procesy.
 ## 2.10.0 — 02.01.2027 (#9)
 Metraż do 20 pkt, wyjątki poniżej 100 m², aktualizacja ocen ręcznych Wybranych i osobny raport AI 02 z rozwijanymi wynikami 64 ofert. AI 01 bez zmiany ocen.
 ## 2.9.2 — 02.01.2027 · UC-017 (#7)

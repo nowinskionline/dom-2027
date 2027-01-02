@@ -1,0 +1,55 @@
+/* Shared, statically rendered navigation. No JavaScript is needed to open it. */
+body.dom-layout{margin:0;max-width:none;padding:0;min-width:0}
+.dom-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.dom-side{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow-y:auto;background:#fff;border-right:1px solid #dfe6e2;padding:18px 12px;color:#203530;font:14px/1.45 system-ui,-apple-system,sans-serif;z-index:5}
+.dom-side *{box-sizing:border-box}
+.dom-menu-toggle{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%)}
+.dom-brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 22px}
+.dom-brand{display:block;color:#164d3c!important;text-decoration:none!important;font:750 20px/1.15 system-ui;letter-spacing:-.7px;white-space:nowrap;margin:0!important}
+.dom-menu-label{display:grid;place-items:center;min-width:36px;min-height:36px;border:1px solid #dbe5e0;border-radius:8px;color:#164d3c;cursor:pointer;background:#fff;font-size:20px;line-height:1}
+.dom-menu-toggle:focus-visible+.dom-brand-row .dom-menu-label{outline:2px solid #20664e;outline-offset:3px}
+.dom-menu-label:hover{background:#edf4ef}
+.dom-menu-label .dom-menu-text{font-size:13px;font-weight:650;display:none}
+.dom-side nav.dom-nav{display:block;background:transparent;border:0;padding:0;margin:0;font:inherit}
+.dom-side .dom-nav-group{display:block;border-top:1px solid #e6ece8;padding:15px 0 12px;margin:0}
+.dom-side .dom-nav-group:first-child{border-top:0;padding-top:0}
+.dom-nav-heading{display:block;margin:0 10px 7px;font:700 11px/1.4 system-ui;letter-spacing:.075em;text-transform:uppercase;color:#697c74}
+.dom-side a.dom-nav-link,.dom-side a.dom-nav-child{display:flex;align-items:center;gap:10px;padding:10px 10px;margin:2px 0!important;min-height:40px;border-radius:8px;color:#40534a;background:none;font:550 14px/1.35 system-ui;text-decoration:none;overflow-wrap:anywhere}
+.dom-side a.dom-nav-link:hover,.dom-side a.dom-nav-child:hover{background:#f1f5f2}
+.dom-side a.dom-nav-link.dom-active,.dom-side a.dom-nav-child[aria-current="page"]{background:#dcece3;color:#144f39;font-weight:700}
+.dom-side a.dom-nav-child{margin-left:18px!important;padding-left:9px;min-height:36px;font-size:12px;border-left:2px solid #bad6c5;border-radius:0 7px 7px 0}
+.dom-side a.dom-nav-link:focus-visible,.dom-side a.dom-nav-child:focus-visible,.dom-brand:focus-visible{outline:2px solid #20664e;outline-offset:2px}
+.dom-nav-icon{display:inline-grid;place-items:center;min-width:20px;width:20px;color:#236553;font-size:19px;font-weight:500;line-height:1}
+.dom-content{min-width:0;width:100%;margin:0 auto}
+.dom-context{font:500 12px/1.5 system-ui;color:#5d7169;padding:16px 30px 0;overflow-wrap:anywhere}
+.dom-content>.dom-context+header{margin-top:0}
+.dom-content .dom-context span:last-child{color:#24523f}
+body[data-dom-page="architektura"] .dom-content{max-width:980px;padding:22px}
+body[data-dom-page="porownanie-01"] .dom-content{max-width:1080px;padding:24px}
+body[data-dom-page="reguly-biznesowe"] .dom-content{max-width:1180px;padding:22px}
+body:is([data-dom-page="architektura"],[data-dom-page="porownanie-01"],[data-dom-page="reguly-biznesowe"]) .dom-context{padding:0 0 15px}
+.dom-content>.dom-context+header:not(.page-bar){margin-top:0}
+.dom-content .dom-local-nav{font-size:14px}
+.dom-content .dom-local-nav a:first-child{margin-right:0}
+.dom-skip{position:absolute;left:8px;top:-100px;background:#fff;color:#16543d;padding:10px;z-index:20}
+.dom-skip:focus{top:8px}
+@media(min-width:901px){
+  .dom-shell:has(.dom-menu-toggle:checked){grid-template-columns:64px minmax(0,1fr)}
+  .dom-menu-toggle:checked~nav,.dom-menu-toggle:checked+.dom-brand-row .dom-brand{display:none}
+  .dom-menu-toggle:checked+.dom-brand-row{justify-content:center;margin:0}
+}
+@media(max-width:900px){
+  .dom-shell{display:block}
+  .dom-side{position:relative;height:auto;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid #dfe6e2;padding:10px 16px}
+  .dom-brand-row{margin:0}
+  .dom-menu-label{display:flex;gap:7px;align-items:center;padding:7px 11px}
+  .dom-menu-label .dom-menu-text{display:inline}
+  .dom-menu-toggle:not(:checked)~nav{display:none}
+  .dom-menu-toggle:checked~nav{display:block;margin-top:16px}
+  .dom-context{padding:10px 16px 0}
+  body:is([data-dom-page="architektura"],[data-dom-page="porownanie-01"],[data-dom-page="reguly-biznesowe"]) .dom-content{padding:16px}
+}
+@media print{body.dom-layout .dom-shell{display:block}.dom-side,.dom-context,.dom-skip{display:none!important}.dom-content{max-width:none!important;padding:0!important}}
+.dom-content .dom-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-bottom:24px}
+.dom-content .dom-catalog .chip{display:block;white-space:normal;margin:0;padding:16px;border:1px solid #dce5df;border-radius:10px;color:#164d3c;background:#fff;font-weight:650}
+.dom-content .dom-catalog .chip:hover{background:#edf4ef}

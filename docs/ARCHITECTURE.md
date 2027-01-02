@@ -68,3 +68,7 @@ Dwa aktywne JSON (oferty i wybory). Builder i Publisher nie wymagają pliku kome
 
 ## Aktywna ocena na żądanie · UC-008 · 2.8
 Szybkie oceny Wybranych działają niezależnie od projektowanych modułów analysis/. Konfiguracja reviews przechowuje składniki i opis. Funkcja review w portal/app.js liczy wynik i kompletność dla obu wersji widoku. Reguły i format danych opisuje UC-008. DOT i Walidator nie przyznają ocen.
+
+
+## 2.11 · 02.01.2027 · UC-018 (#10)
+2A Builder renderuje wspólny panel nawigacyjny na wszystkich użytkowych HTML po wygenerowaniu widoków, w tym stronach archiwalnych i importowych. portal/navigation.js jest jednym rejestrem menu i opisów stron; portal/navigation.css odpowiada za układ. Raporty są odkrywane z selectionReports z konfiguracji; nie dodajemy zakładek dla instancji raportów. Wspólny HTML działa bez JS, a app.js uaktualnia zaznaczenie menu dla starych linków z widokiem. Strony historyczne zachowują adresy i treść, z odrębnymi kotwicami lokalnymi. Bez nowych frameworków lub procesów.

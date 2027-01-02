@@ -1,4 +1,5 @@
 'use strict';
+const navAPI=typeof module!=='undefined'?require('./navigation.js'):window.DOMNavigation;
 const statusLabels={active:'Aktywne',unverified:'Do weryfikacji',hidden:'Ukryte',call:'Do zadzwonienia'};
 const missing=v=>v===null||v===undefined||v==='';
 const norm=v=>String(v??'').trim().toLocaleLowerCase('pl');
@@ -133,21 +134,20 @@ const fmt=v=>number(v)?new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2}).
 const url=v=>{try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?esc(u.href):null}catch{return null}};
 const get=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error(p+' – HTTP '+r.status);return r.json()};
 const aliases={heart:'wybrane',all:'wszystkie',criteria:'kryteria',status:'statusdom',vision:'wizja'};
-function current(){let v=new URLSearchParams(location.search).get('widok')||location.hash.slice(1)||location.pathname.split('/').pop().replace('.html','')||'wybrane';v=aliases[v]||v;return cfg.views[v]?v:'wybrane'}
-function href(v,s){const p=new URLSearchParams();p.set('widok',v);if(test)p.set('test','1');if(s){p.set('status',s);const q=new URLSearchParams(location.search);for(const k of ['sort','dir'])if(q.has(k))p.set(k,q.get(k))}return (v==='wybrane'?'index':v)+'.html'+(test||s?'?'+p:'');}
+function current(){const path=location.pathname.split('/').pop().replace('.html','');const hash=location.hash.slice(1);const legacy=aliases[hash]||hash;let v=new URLSearchParams(location.search).get('widok')||((!path||path==='index')&&cfg.views[legacy]?legacy:path)||'wybrane';v=aliases[v]||v;return cfg.views[v]?v:'wybrane'}
+function href(v,s){const p=new URLSearchParams();if(test)p.set('test','1');if(s){p.set('status',s);const q=new URLSearchParams(location.search);for(const k of ['sort','dir'])if(q.has(k))p.set(k,q.get(k))}return (v==='wybrane'?'index':v)+'.html'+(p.size?'?'+p:'');}
 function render(){
  const v=current(),view=cfg.views[v],f=flags(),s=new URLSearchParams(location.search).get('status')||'all';
- const main=['wybrane','wszystkie','raporty','wiedza','portal'];
  const reports=cfg.selectionReports||{},batch=reports[v];
  const links=Object.entries(reports).map(([id,b])=>'<a class="chip '+(v===id?'on':'')+'" href="'+href(id)+'">'+esc(cfg.views[id].title)+' · '+esc(b.date)+' ('+Object.keys(b.reviews).length+')</a>');
  const reportNav=links.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;width:100%"><a class="chip '+(!batch?'on':'')+'" href="'+href('wybrane')+'">Moje wybrane</a>'+links.slice(0,1).join('')+'<a href="'+href('raporty')+'">Wszystkie raporty</a></div>':'';
- const active=batch?'wybrane':v==='kryteria'?'wszystkie':main.includes(v)?v:'portal';
- $('nav').innerHTML=main.map(k=>'<a '+(active===k?'aria-current="page"':'')+' href="'+href(k)+'">'+(k==='wszystkie'?'Wszystkie':cfg.views[k].title)+'</a>').join('');
+ $('nav').innerHTML=navAPI.renderMenu(v,cfg,test);
+ $('nav-context').innerHTML=navAPI.context(v,cfg);
  $('title').textContent=view.title;$('desc').textContent=view.description;$('version').textContent='v'+cfg.version+(test?' · TRYB TESTOWY':'');
  $('meta').textContent='Dane: '+(db.updated_at||'brak daty');
  $('filters').innerHTML='';$('body').innerHTML='';
  if(batch){
-   $('filters').innerHTML=reportNav;
+   $('filters').innerHTML='';
    const items=db.offers.filter(o=>Object.hasOwn(batch.reviews,o.id)).map(o=>({o,r:review(o,batch)})).sort((a,b)=>(b.r?.coverage??-1)-(a.r?.coverage??-1));
    $('count').textContent=items.length+' mieszkań';
    $('body').innerHTML='<p>Gwiazdki uwzględniają tylko znane dane. <a href="reguly-biznesowe.html">Zasady oceny</a></p>'+items.map(({o,r})=>{
@@ -177,7 +177,7 @@ function render(){
      $('filters').innerHTML=reportNav+'<fieldset class="selection-chips"><legend class="sr-only">Grupa wybranych</legend>'+Object.entries(cfg.selection_filters).map(([k,label])=>'<label class="selection-chip"><input type="radio" name="selection" value="'+esc(k)+'" '+(k===sf?'checked':'')+'><span>'+esc(label)+' ('+selectedRows(db.offers,choices,local.flags,k).length+')</span></label>').join('')+'</fieldset><small>Ocena AI · '+esc(cfg.reviewDate)+' · Braki pomijamy. Odległości orientacyjne, nie trasy piesze. Bez numeru budynku opis dotyczy okolicy ulicy.</small>';
      $('filters').querySelectorAll('input').forEach(input=>input.onchange=()=>{const p=new URLSearchParams(location.search);p.set('widok','wybrane');p.set('selection',input.value);history.replaceState(null,'','?'+p);render();$('filters').querySelector('input:checked')?.focus();});
    }
-   if(['wszystkie','kryteria'].includes(v))$('filters').innerHTML=['all',...Object.keys(statusLabels)].map(k=>'<a class="chip '+(v==='wszystkie'&&k===s?'on':'')+'" href="'+href('wszystkie',k)+'">'+(statusLabels[k]||'Wszystkie')+'</a>').join('')+'<a class="chip '+(v==='kryteria'?'on':'')+'" href="'+href('kryteria')+'">Spełniające kryteria</a>';
+   if(v==='wszystkie')$('filters').innerHTML=['all',...Object.keys(statusLabels)].map(k=>'<a class="chip '+(v==='wszystkie'&&k===s?'on':'')+'" href="'+href('wszystkie',k)+'">'+(statusLabels[k]||'Wszystkie')+'</a>').join('');
    $('count').textContent=rows.length+' mieszkań';
    $('body').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr>'+sortHeader(sortKey,sortDir,v==='wybrane')+'</tr></thead><tbody>'+rows.map(o=>{
       const st=status(o,choices,f),u=url(o.url),manual=manualSelection(o,choices);
@@ -193,7 +193,7 @@ function render(){
  if(v==='portal'){
    $('body').innerHTML='<ul class="docs">'+['statusdom','dokumentacja','wizja','wersje'].map(k=>'<li><a href="'+href(k)+'">'+cfg.views[k].title+'</a></li>').join('')+'<li><a href="architektura.html">Architektura</a></li><li><a href="reguly-biznesowe.html">Reguły biznesowe</a></li><li><a href="import.html">Import i kryteria</a></li><li><a href="DOM-oferty.json">Oferty JSON</a></li><li><a href="https://github.com/nowinskionline/dom-2027/issues">Backlog (GitHub Issues)</a></li></ul>';
  }else if(v==='raporty'){
-   $('body').innerHTML='<h2>Wybrane</h2>'+links.join(' ')+'<h2>Archiwum</h2><ul class="docs"><li><a href="porownanie-01.html">Porównanie 01</a></li><li><a href="porownanie-ai.html">Porównanie AI</a></li><li><a href="audyty.html">Audyty</a></li></ul>';
+   $('body').innerHTML='<h2>Raporty AI</h2><div class="dom-catalog">'+links.join(' ')+'</div><h2 id="porownania">Porównania i audyty · archiwum</h2><ul class="docs"><li><a href="porownanie-01.html">Porównanie 01</a></li><li><a href="porownanie-ai.html">Porównanie AI</a></li><li><a href="audyty.html">Audyty</a></li></ul>';
  }else if(v==='wiedza'){
  if(snapshot){$('body').innerHTML=knowledgeHtml(snapshot.md);return}
  $('body').textContent='Wczytywanie wiedzy…';
@@ -202,9 +202,9 @@ function render(){
  const statuses=Object.keys(statusLabels).map(k=>[statusLabels[k],db.offers.filter(o=>status(o,choices,f)===k).length]);
  const fields=['id','added_on','title','url','district','area_m2','price_pln','rooms','floor','elevator','market'],act=db.offers.filter(o=>status(o,choices,f)==='active');
  $('body').innerHTML='<div class="stats">'+[['Wszystkie',db.offers.length],['Spełniające',db.offers.filter(o=>matches(o,cfg.criteria,choices,f)).length],...statuses].map(([k,n])=>'<div><small>'+k+'</small><b>'+n+'</b></div>').join('')+'</div><h2>Kompletność aktywnych</h2><table>'+fields.map(k=>'<tr><td>'+k+'</td><td>'+act.filter(o=>!missing(o[k])).length+' / '+act.length+'</td></tr>').join('')+'</table><h2>Zadania i pliki</h2><p>DOT: '+esc(report?.dot||'brak potwierdzenia')+' · Publikacja: '+esc(report?.publication||'brak potwierdzenia')+'</p><p>Ostatnia zmiana ofert: '+esc(db.updated_at)+' · Wybory: '+esc(choices.updated_at)+' · Portal '+esc(cfg.version)+'</p>';
- }else if(v==='dokumentacja')$('body').innerHTML='<ul class="docs"><li><a href="architektura.html">Architektura · mapa i zakres</a></li>'+['PRODUCT','USE-CASES','ARCHITECTURE','OPERATIONS','CHANGELOG','BUSINESS-RULES'].map(x=>'<li><a href="docs/'+x+'.md">'+x+'.md</a></li>').join('')+'<li><a href="AGENTS.md">AGENTS.md</a></li></ul>';
+ }else if(v==='dokumentacja')$('body').innerHTML='<h2>Produkt i projekt</h2><ul class="docs"><li><a href="wizja.html">Wizja</a></li><li><a href="architektura.html">Architektura · mapa i zakres</a></li><li><a href="reguly-biznesowe.html">Reguły biznesowe</a></li><li><a href="wersje.html">Historia wersji</a></li><li><a href="portal.html">Portal · mapa narzędzi</a></li><li><a href="https://github.com/nowinskionline/dom-2027/issues">Backlog (GitHub Issues)</a></li></ul><h2>Pliki źródłowe</h2><ul class="docs">'+['PRODUCT','USE-CASES','ARCHITECTURE','OPERATIONS','CHANGELOG','BUSINESS-RULES'].map(x=>'<li><a href="docs/'+x+'.md">'+x+'.md</a></li>').join('')+'<li><a href="AGENTS.md">AGENTS.md</a></li></ul>';
  else if(v==='wizja')$('body').innerHTML='<h2>Teraz: fakty i wybory</h2><p>Prosta baza, walidacja i ręczna lista. Żadnej punktacji.</p><h2>Później: finaliści</h2><p>Porównanie pełnego kosztu, układu, dojazdu i życia po 16:00; telefony i karta oględzin. Analizator pozostaje w archiwum. Wspólna prywatna baza to opcja tylko po potwierdzeniu potrzeby.</p><a href="docs/PRODUCT.md">Wizja produktu</a>';
- else $('body').innerHTML='<h2>2.9</h2><p>Raporty AI dostępne z Wybranych.</p><h2>2.8</h2><p>Ocena AI uwzględnia siedem kryteriów. Wybrane pokazują najpierw oferty z najpełniejszymi danymi.</p><h2>2.7</h2><p>Usunięcie komentarzy użytkownika, backlog w GitHub Issues.</p><h2>2.6</h2><p>Ocena AI wyłącznie na żądanie.</p><h2>2.5</h2><p>Statyczne widoki, pięć zakładek i limity ceny za metr oraz liczby pokoi.</p><h2>2.4</h2><p>Kontrola spójności danych, schemat importu i katalogi analizy.</p><h2>2.3</h2><p>Mapa architektury, wspólne progi Walidatora oraz rozdzielenie odpowiedzialności za dane i publikację.</p><h2>2.2.1</h2><p>Sortowanie kolumn tabel ofert; kontrola aktywności tylko w Wybranych.</p><h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
+ else $('body').innerHTML='<h2>2.11</h2><p>Wspólna nawigacja boczna i statyczne linki na wszystkich stronach.</p><h2>2.10</h2><p>Raport AI metrażowy i zaktualizowane oceny.</p><h2>2.9</h2><p>Raporty AI dostępne z Wybranych.</p><h2>2.8</h2><p>Ocena AI uwzględnia siedem kryteriów. Wybrane pokazują najpierw oferty z najpełniejszymi danymi.</p><h2>2.7</h2><p>Usunięcie komentarzy użytkownika, backlog w GitHub Issues.</p><h2>2.6</h2><p>Ocena AI wyłącznie na żądanie.</p><h2>2.5</h2><p>Statyczne widoki, pięć zakładek i limity ceny za metr oraz liczby pokoi.</p><h2>2.4</h2><p>Kontrola spójności danych, schemat importu i katalogi analizy.</p><h2>2.3</h2><p>Mapa architektury, wspólne progi Walidatora oraz rozdzielenie odpowiedzialności za dane i publikację.</p><h2>2.2.1</h2><p>Sortowanie kolumn tabel ofert; kontrola aktywności tylko w Wybranych.</p><h2>2.2.0</h2><p>Wiedza: tabela rozmów, źródeł i hipotez, bez zmiany Analizatora.</p><h2>2.1.0</h2><p>Ręczna selekcja: najlepsze, do zdecydowania i odrzucone. Filtry i tagi bez rankingu.</p><h2>2.0.0</h2><p>Trzy tabele, import Pareto, filtr bez AI, jeden HTML, pięć ofert testowych. Analizator wstrzymany.</p><h2>1.x</h2><p>Ranking, TOP 20 i rozbudowana analiza – archiwum.</p><a href="docs/CHANGELOG.md">Pełna historia zmian</a>';
  }
 }
 function detail(id){const o=db.offers.find(x=>x.id===id);if(!o)return;const manual=manualSelection(o,choices);

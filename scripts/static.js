@@ -28,3 +28,42 @@ for(const view of Object.keys(snapshot.cfg.views)){
   if(slots.size)throw Error('Missing slots '+[...slots.keys()]);
   fs.writeFileSync('site/'+file,html);
 }
+
+// Apply the same chrome to generated views and standalone historical reports.
+// Canonical HTML links are emitted at build time; old query URLs remain supported
+// by app.js. We never modify the original standalone report content on disk.
+const navigation=require('../portal/navigation.js');
+for(const name of fs.readdirSync('site').filter(x=>x.endsWith('.html')).sort()){
+  const page=name==='index.html'?'wybrane':name.slice(0,-5);
+  const cfg=snapshot.cfg;
+  let doc=read(name);
+  if(!/<body\b/i.test(doc)){
+    // Two older documents used implicit HTML head and body tags.
+    doc=doc.replace(/(<html\b[^>]*>)/i,'$1<head>')
+      .replace(/<\/style>/i,'</style></head><body>')
+      .replace(/<\/html>/i,'</body></html>');
+  }
+  doc=doc.replace(/<\/head>/i,'<link rel="stylesheet" href="navigation.css?v=2.11"></head>');
+  const mainNav=doc.match(/<nav id="nav"[^>]*>[\s\S]*?<\/nav>/);
+  if(mainNav)doc=doc.replace(mainNav[0],'');
+  else {
+    // Preserve local section anchors and Markdown links, not competing global menus.
+    doc=doc.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,old=>{
+      const local=[...old.matchAll(/<a\b[^>]*href="(?:#[^"]+|docs\/[^"]+)"[^>]*>[\s\S]*?<\/a>/g)].map(x=>x[0]);
+      return local.length?'<nav class="dom-local-nav" aria-label="Na tej stronie">'+local.join(' ')+'</nav>':'';
+    });
+  }
+  doc=doc.replace(/<div id="nav-context"[^>]*>[\s\S]*?<\/div>/,'');
+  // Fix older intra-portal links only; do not mutate external offer URLs.
+  doc=doc.replace(/href="(?:\.\/|index\.html)?\?widok=([a-z0-9-]+)"/g,(m,id)=>Object.hasOwn(cfg.views,id)?'href="'+(id==='wybrane'?'index':id)+'.html"':m)
+    .replace(/href="\.\/"/g,'href="index.html"');
+  const menu='<nav class="dom-nav" id="nav" aria-label="Nawigacja główna">'+navigation.renderMenu(page,cfg)+'</nav>';
+  const shell='<a class="dom-skip" href="#dom-content">Przejdź do treści</a><div class="dom-shell"><div class="dom-side">'+
+    '<input type="checkbox" class="dom-menu-toggle" id="dom-menu-toggle" aria-label="Przełącz menu nawigacji">'+
+    '<div class="dom-brand-row"><a class="dom-brand" href="index.html">DOM 2027</a><label class="dom-menu-label" for="dom-menu-toggle" title="Przełącz menu"><span aria-hidden="true">☰</span><span class="dom-menu-text">Menu</span></label></div>'+
+    menu+'</div><div class="dom-content" id="dom-content"><div class="dom-context" id="nav-context" aria-label="Bieżąca strona">'+navigation.context(page,cfg)+'</div>';
+  if(!/<body\b[^>]*>/i.test(doc)||!/<\/body>/i.test(doc))throw Error('No body for '+name);
+  doc=doc.replace(/<body\b[^>]*>/i,'<body class="dom-layout" data-dom-page="'+page+'">'+shell)
+    .replace(/<\/body>/i,'</div></div></body>');
+  fs.writeFileSync('site/'+name,doc);
+}
