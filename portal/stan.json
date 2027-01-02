@@ -2,7 +2,7 @@
   "dot": "01.01.2027 06:00 Europe/Warsaw: eksport v14 potwierdzony zapisem pliku. Dodano 16 ofert, w tym 12 do weryfikacji. 175 znanych, 0 odrzuconych, 0 konfliktów. Kontrola 16 Wybranych (15 URL) bez nowych potwierdzonych wycofań.",
   "publication": "DOM 2.5.0",
   "files": {
-    "DOM-oferty.json": "ac11284801071e1e2761f11cf5d38a30b1f54b46ca888a40104ee9d0d469529b",
+    "DOM-oferty.json": "8dcbe1b50393bc0fb63c5522cc412310e9624ca7ce05e7bd053cb9ab6aefd3c1",
     "DOM-wybory.json": "702ea97687a59abbcff25c5790d15bdc4f8172aaaba1ac875f42613f2e8a290c"
   }
 }
