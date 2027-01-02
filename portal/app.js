@@ -14,6 +14,7 @@ const sortKeys=new Set(['coverage','rating',...columns.map(([key])=>key)]);
 function review(o,cfg){
  const r=cfg.reviews?.[o.id];
  if(!r||o.price_pln!==r.price||o.area_m2!==r.area)return null;
+ if(r.hold)return {...r,coverage:null,rating:null,gaps:[]};
  const unit=r.price/r.area;
  const [beds,living,baths,storage]=r.layout;
  const [school,rail,life,green,access]=[...r.states];
@@ -110,13 +111,14 @@ const flags=()=>Object.fromEntries(db.offers.map(o=>[o.id,{hidden:oldFlags['id:'
 function cell(o,source=cfg){
  const r=review(o,source);
  if(!r)return '<td>Brak aktualnej oceny</td>';
+ if(r.hold)return '<td><strong>'+esc(r.hold)+'</strong></td>';
  const score=String(r.rating).replace('.',',')+'/5';
  const line=(a,sign,color)=>a.map(t=>'<div style="color:'+color+'">'+sign+' '+esc(t)+'</div>').join('');
  return '<td style="min-width:255px;white-space:normal;line-height:1.45"><strong><span aria-hidden="true" style="color:#a16500;letter-spacing:1px;background:linear-gradient(to right,#a16500 '+r.rating*20+'%,#cbd2d3 0);background-clip:text;-webkit-text-fill-color:transparent">★★★★★</span> '+score+'</strong>'+
  '<div>Kompletność danych '+fmt(r.coverage)+'%</div>'+
  (r.coverage<60?'<small style="color:#895419">Ocena oparta na ograniczonych danych.</small>':'')+
  (r.gaps.length||r.unknown?'<details><summary>Braki danych</summary>'+esc([...r.gaps,r.unknown].filter(Boolean).join(', '))+'</details>':'')+
- line(r.plus,'+','#16634c')+line(r.minus,'−','#993c32')+'</td>';
+ line(r.plus,'+','#16634c')+line(r.minus,'−','#993c32')+([...(source===cfg?[r.source]:[]),...(r.evidence||[])].filter(x=>x&&url(x)).map((x,i)=>'<small><a href="'+url(x)+'">Źródło '+(i+1)+'</a></small> ').join(''))+'</td>';
 }
 const selected=o=>isSelected(o,choices,local.flags);
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(local))}catch{alert('Nie udało się zapisać lokalnie. Eksportuj zmiany przed zamknięciem.')}};

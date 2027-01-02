@@ -150,11 +150,14 @@ assert.doesNotMatch(sortHeader('area_m2','desc'),/data-sort="rating"/);
  console.log('OK: TC-02, brak żądania komentarzy, szczegóły, flagi, eksport, zachowana dawna pamięć.');
 })().catch(err=>{console.error(err);process.exitCode=1});
 const calibration=require('../config/portal-config.json');
-for(const [id,rating,coverage] of [['DOM-0106',2.5,70],['EXT-0f93e92760',2,67],['DOM-0005',3,51]]){
+for(const [id,rating,coverage] of [['DOM-0106',3,80],['EXT-0f93e92760',2.5,75],['DOM-0005',3,57]]){
  const row=calibration.reviews[id];
  if(!row)continue;
  const result=review({id,price_pln:row.price,area_m2:row.area},calibration);
  assert.equal(result.coverage,coverage);
  assert.equal(result.rating,rating);
- assert.equal(row.layout[0],null);
+ assert.equal(row.layout[0],id==='DOM-0005'?null:8);
 }
+
+const reportAI=calibration.selectionReports['wybrane-ai-20270101'];
+assert.equal(review({id:'DOM-0103',price_pln:1690000,area_m2:110},reportAI).rating,null);

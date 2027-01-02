@@ -74,3 +74,6 @@ Doprecyzowano, że elevator_or_ground ogranicza wyłącznie kwalifikację w port
 
 ## 2.9.0 — 01.01.2027 · #7
 Osobny raport Wybrane przez AI z 10 ocenami. Najnowszy raport dostępny przy ręcznych wyborach, pełna lista w Raportach.
+
+## 2.9.1 — 02.01.2027 · UC-008
+Jednorazowy przegląd 17 ręcznych wyborów i 10 pozycji raportu AI. Uzupełniono źródła, układy, otoczenie i koszty. DOM-0103 pozostaje w raporcie bez oceny z uwagi na użytkowe przeznaczenie. Wagi bez zmian.
