@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.13.0 — 02.01.2027 · UC-020 (#12)
+Plan oglądania: trzy tygodnie i 12 wskazanych lokali, statyczne tabele z kartami na mobile; dane z dwóch istniejących JSON, bez prywatnych informacji i zmian ocen.
 ## 2.12.0 — 02.01.2027 · UC-019 (#11)
 Dziennik oględzin w sekcji Mieszkania: statyczna tabela z widokiem kart na telefonie, datowane opinie, trzy decyzje; aktualizacja przez GPT. Niezależny od bazy i wycofanego modułu komentarzy.
 ## 2.11.0 — 02.01.2027 · UC-018 (#10)

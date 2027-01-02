@@ -7,6 +7,7 @@
       ['wybrane','Wybrane','★','index.html'],
       ['kryteria','Spełniające kryteria','✓','kryteria.html'],
       ['wszystkie','Wszystkie','≡','wszystkie.html'],
+      ['plan-ogladania','Plan oglądania','▦','plan-ogladania.html'],
       ['dziennik-ogledzin','Dziennik oględzin','▤','dziennik-ogledzin.html']
     ]],
     ['Analizy',[
@@ -65,3 +66,4 @@
   if(typeof module!=='undefined')module.exports=api;
   else root.DOMNavigation=api;
 })(typeof window==='undefined'?globalThis:window);
+

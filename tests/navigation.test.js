@@ -14,8 +14,9 @@ const hrefs=html=>[...html.matchAll(/\bhref="([^"]+)"/g)].map(m=>m[1]);
 const target=h=>h.split(/[?#]/)[0];
 const navs={};
 const root=groups.flatMap(([,items])=>items.map(x=>x[3]));
-assert.equal(root.length,10);
+assert.equal(root.length,11);
 assert.ok(root.includes('dziennik-ogledzin.html'));
+assert.ok(root.includes('plan-ogladania.html'));
 for(const [file,html] of Object.entries(docs)){
   assert.equal((html.match(/<nav class="dom-nav" id="nav"/g)||[]).length,1,file);
   assert.match(html,/<link rel="stylesheet" href="navigation.css\?v=2.11">/);
@@ -69,4 +70,4 @@ for(const [file,query,hash,href] of [
   const el=render(file,query,hash);
   assert.ok(el.get('nav').innerHTML.includes('aria-current="page" href="'+href+'"'),file+query+hash);
 }
-console.log('OK: '+filenames.length+' HTML, 10 common links, all pages ≤2 clicks, current page, static links, legacy URLs, test mode.');
+console.log('OK: '+filenames.length+' HTML, 11 common links, all pages ≤2 clicks, current page, static links, legacy URLs, test mode.');

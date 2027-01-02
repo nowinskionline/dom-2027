@@ -29,6 +29,12 @@ for(const view of Object.keys(snapshot.cfg.views)){
   fs.writeFileSync('site/'+file,html);
 }
 
+// Build the public viewing plan from the shared offer IDs, not copied prices.
+const {renderPlan}=require('./viewing-plan.js');
+const plan=read('plan-ogladania.html');
+if(!plan.includes('<!-- PLAN_SECTIONS -->'))throw Error('Missing viewing plan section marker');
+fs.writeFileSync('site/plan-ogladania.html',plan.replace('<!-- PLAN_SECTIONS -->',renderPlan(snapshot.db,snapshot.choices)));
+
 // Apply the same chrome to generated views and standalone historical reports.
 // Canonical HTML links are emitted at build time; old query URLs remain supported
 // by app.js. We never modify the original standalone report content on disk.

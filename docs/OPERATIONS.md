@@ -37,3 +37,7 @@ UC-008 aktywny wyłącznie na żądanie. 17 ocen w konfiguracji portalu. Wybrane
 
 ## Dziennik oględzin (UC-019)
 Przy zleceniu wpisu odczytaj najnowszy portal/dziennik-ogledzin.html na main. Dopisz nowe mieszkanie lub datowaną opinię do istniejącego data-visit-id; zachowaj poprzednie wpisy i nie zgaduj ceny, metrażu ani URL. Tylko treść przekazana do publikacji w dzienniku. Bez zmian aktywnych JSON, archiwalnych komentarzy, ocen, harmonogramu i bez odrębnego zadania. Publikuj właściwy plik w standardowym cyklu lub od razu na żądanie; sprawdź WWW.
+
+
+## Plan oglądania (UC-020)
+Na jawne zlecenie uzupełnij viewing_plan w DOM-wybory.json: zachowaj minione tygodnie, aktualizuj wyłącznie wskazane tygodnie i ID. Nowe rzeczywiste oferty importuj do DOM-oferty.json zgodnie z UC-011; wyraźnie wskazane wyjątki poza limitem zapisuj ręcznie ze statusem unverified, bez zmiany kryteriów ani selekcji. Zdjęcia tylko z potwierdzonego publicznego ogłoszenia; jeśli nie można wyświetlić, podaj klikalny link do źródła. Builder generuje stronę z bieżących danych przy wydaniu; nie powstaje dodatkowe zadanie.

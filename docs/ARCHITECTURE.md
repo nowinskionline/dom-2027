@@ -75,3 +75,7 @@ Szybkie oceny Wybranych działają niezależnie od projektowanych modułów anal
 
 ## 2.12 · 02.01.2027 · UC-019 (#11)
 Dziennik oględzin to samodzielny statyczny widok i źródło wpisów w portal/dziennik-ogledzin.html. 2A aktualizuje tylko ten HTML na zlecenie użytkownika w GPT, zachowując data-visit-id i datowaną historię opinii. 2B publikuje go z pozostałymi stronami. Brak dodatkowego JSON, zapisu z przeglądarki, automatyzacji i zależności od modułu komentarzy lub bazy ofert.
+
+
+## Plan oglądania (UC-020)
+Pole viewing_plan w DOM-wybory.json: tygodnie (week_start ISO, opcjonalne label, items z offer_id i opcjonalnym alternative). Bez zmiany selections. scripts/viewing-plan.js renderuje publiczne kolumny z DOM-oferty.json, przy budowie statycznej plan-ogladania.html; nie powiela pól ofertowych w planie i nie odczytuje prywatnych opinii.
