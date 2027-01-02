@@ -72,3 +72,6 @@ Szybkie oceny Wybranych działają niezależnie od projektowanych modułów anal
 
 ## 2.11 · 02.01.2027 · UC-018 (#10)
 2A Builder renderuje wspólny panel nawigacyjny na wszystkich użytkowych HTML po wygenerowaniu widoków, w tym stronach archiwalnych i importowych. portal/navigation.js jest jednym rejestrem menu i opisów stron; portal/navigation.css odpowiada za układ. Raporty są odkrywane z selectionReports z konfiguracji; nie dodajemy zakładek dla instancji raportów. Wspólny HTML działa bez JS, a app.js uaktualnia zaznaczenie menu dla starych linków z widokiem. Strony historyczne zachowują adresy i treść, z odrębnymi kotwicami lokalnymi. Bez nowych frameworków lub procesów.
+
+## 2.12 · 02.01.2027 · UC-019 (#11)
+Dziennik oględzin to samodzielny statyczny widok i źródło wpisów w portal/dziennik-ogledzin.html. 2A aktualizuje tylko ten HTML na zlecenie użytkownika w GPT, zachowując data-visit-id i datowaną historię opinii. 2B publikuje go z pozostałymi stronami. Brak dodatkowego JSON, zapisu z przeglądarki, automatyzacji i zależności od modułu komentarzy lub bazy ofert.

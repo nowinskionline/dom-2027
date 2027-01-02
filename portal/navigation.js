@@ -6,7 +6,8 @@
     ['Mieszkania',[
       ['wybrane','Wybrane','★','index.html'],
       ['kryteria','Spełniające kryteria','✓','kryteria.html'],
-      ['wszystkie','Wszystkie','≡','wszystkie.html']
+      ['wszystkie','Wszystkie','≡','wszystkie.html'],
+      ['dziennik-ogledzin','Dziennik oględzin','▤','dziennik-ogledzin.html']
     ]],
     ['Analizy',[
       ['raporty','Raporty AI','▥','raporty.html'],

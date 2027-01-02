@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dziennik oględzin · DOM 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#203530;background:#f6f8f6}
+body{margin:0}
+.journal{padding:18px 30px 40px;max-width:1440px;margin:0 auto}
+.journal h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.7px;margin:0 0 8px}
+.journal-intro{margin:0 0 24px;color:#51665a}
+.journal-table{border:1px solid #dfe6e2;border-radius:12px;border-spacing:0;table-layout:fixed;width:100%;background:#fff;text-align:left}
+.journal-table th{padding:13px 15px;font-size:13px;color:#51665a;background:#edf3ee}
+.journal-table th:first-child{border-top-left-radius:11px;width:25%}
+.journal-table th:nth-child(2){width:13%}
+.journal-table th:nth-child(3){width:10%}
+.journal-table th:nth-child(4){width:35%}
+.journal-table th:last-child{border-top-right-radius:11px;width:17%}
+.journal-table td{padding:18px 15px;vertical-align:top;border-top:1px solid #dfe6e2;overflow-wrap:anywhere}
+.journal-name{font-weight:700}
+.journal-name a{color:#16543d;text-decoration:underline;text-underline-offset:3px}
+.journal-name a:focus-visible{outline:2px solid #16543d;outline-offset:3px}
+.journal-sub{display:block;color:#667970;font-size:13px;margin-top:3px;font-weight:400}
+.journal-number{font-variant-numeric:tabular-nums}
+.journal-opinions{list-style:none;padding:0;margin:0}
+.journal-opinions li+li{margin-top:13px;padding-top:13px;border-top:1px solid #e6ece8}
+.journal-opinions time{display:block;font-size:13px;color:#667970;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.journal-opinions p{margin:0}
+.journal-status{display:inline-block;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:700;line-height:1.3}
+.journal-status.rejected{background:#fce9e7;color:#9e342b}
+.journal-status.undecided{background:#fff0d6;color:#81510a}
+.journal-status.interested{background:#dcefe1;color:#24603b}
+@media(max-width:1050px){
+  .journal{padding:16px 16px 32px}
+  .journal-table{display:block;border:0;border-radius:0;background:transparent}
+  .journal-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .journal-table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .journal-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #dfe6e2;border-radius:12px;background:#fff;padding:16px;gap:12px;min-width:0}
+  .journal-table td{padding:0;border:0;display:block;min-width:0}
+  .journal-table td:first-child,.journal-table td:nth-child(4),.journal-table td:last-child{grid-column:1/-1}
+  .journal-table td:first-child{font-size:18px}
+  .journal-table td:not(:first-child)::before{content:attr(data-label);display:block;color:#667970;font-size:12px;font-weight:600;margin-bottom:3px}
+  .journal-table td:nth-child(4),.journal-table td:last-child{border-top:1px solid #e6ece8;padding-top:12px}
+}
+</style>
+</head>
+<body>
+<main class="journal">
+<h1>Dziennik oględzin</h1>
+<p class="journal-intro">Własne opinie i decyzje po wizytach w mieszkaniach.</p>
+<table class="journal-table" aria-label="Dziennik oględzin mieszkań">
+<thead><tr><th scope="col">Nazwa</th><th scope="col">Cena</th><th scope="col">Metraż</th><th scope="col">Opinie</th><th scope="col">Decyzja</th></tr></thead>
+<tbody>
+<!-- Nowe mieszkania dodawaj na początku; nowe datowane opinie na początku listy danego mieszkania. Nie usuwaj wcześniejszych opinii. -->
+<tr data-visit-id="visit-20270102-01">
+<td class="journal-name" data-label="Nazwa">Lechicka / Leżajska 4<span class="journal-sub">Włochy, Warszawa · adres do potwierdzenia</span></td>
+<td class="journal-number" data-label="Cena">—</td>
+<td class="journal-number" data-label="Metraż">—</td>
+<td data-label="Opinie"><ul class="journal-opinions"><li><time datetime="2027-01-02">02.01.2027</time><p>Generalnie mieszkanie wydaje się klaustrofobiczne. Schody zbyt strome. No i brak windy.</p></li></ul></td>
+<td data-label="Decyzja"><span class="journal-status rejected">Odpada</span></td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

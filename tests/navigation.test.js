@@ -14,7 +14,8 @@ const hrefs=html=>[...html.matchAll(/\bhref="([^"]+)"/g)].map(m=>m[1]);
 const target=h=>h.split(/[?#]/)[0];
 const navs={};
 const root=groups.flatMap(([,items])=>items.map(x=>x[3]));
-assert.equal(root.length,9);
+assert.equal(root.length,10);
+assert.ok(root.includes('dziennik-ogledzin.html'));
 for(const [file,html] of Object.entries(docs)){
   assert.equal((html.match(/<nav class="dom-nav" id="nav"/g)||[]).length,1,file);
   assert.match(html,/<link rel="stylesheet" href="navigation.css\?v=2.11">/);
@@ -45,6 +46,12 @@ for(const key of Object.keys(cfg.selectionReports||{})){
   assert.ok(docs['raporty.html'].includes('href="'+key+'.html"'));
   assert.ok(renderMenu(key,cfg).includes('aria-current="page"'));
 }
+const journal=docs['dziennik-ogledzin.html'];
+assert.match(journal,/<table class="journal-table"/);
+assert.match(journal,/<tr data-visit-id="[^"]+">/);
+assert.match(journal,/<time datetime="\d{4}-\d{2}-\d{2}">/);
+assert.match(journal,/<span class="journal-status (?:rejected|undecided|interested)">/);
+assert.doesNotMatch(journal,/<script\b|<form\b/);
 assert.ok(!fs.existsSync(path.join(site,'DOM-komentarze.json')));
 const snapshot={cfg,db:require('../tests/testowe-dane.json'),choices:{},report:{},md:'dummy'};
 function render(pathname,search='',hash=''){
@@ -62,4 +69,4 @@ for(const [file,query,hash,href] of [
   const el=render(file,query,hash);
   assert.ok(el.get('nav').innerHTML.includes('aria-current="page" href="'+href+'"'),file+query+hash);
 }
-console.log('OK: '+filenames.length+' HTML, 9 common links, all pages ≤2 clicks, current page, static links, legacy URLs, test mode.');
+console.log('OK: '+filenames.length+' HTML, 10 common links, all pages ≤2 clicks, current page, static links, legacy URLs, test mode.');

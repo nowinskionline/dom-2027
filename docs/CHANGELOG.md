@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.12.0 — 02.01.2027 · UC-019 (#11)
+Dziennik oględzin w sekcji Mieszkania: statyczna tabela z widokiem kart na telefonie, datowane opinie, trzy decyzje; aktualizacja przez GPT. Niezależny od bazy i wycofanego modułu komentarzy.
 ## 2.11.0 — 02.01.2027 · UC-018 (#10)
 Wspólny responsywny sidebar, statyczne linki z oznaczeniem bieżącej strony, katalog raportów i dokumentacji na wszystkich stronach. Zachowane adresy, dane, oceny i procesy.
 ## 2.10.0 — 02.01.2027 (#9)
