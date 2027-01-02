@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T21:48:18.790557+01:00",
+  "updated_at": "2027-01-02T21:58:20.604335+01:00",
   "blacklist": [
     {
       "type": "street",
@@ -530,6 +530,9 @@
         },
         {
           "offer_id": "GPT-d57516b6-f0e4-46df-90c6-8bf0298a99fe"
+        },
+        {
+          "offer_id": "GPT-4482c0dd-f166-42ef-a872-84ecf249ea44"
         }
       ]
     }
