@@ -160,4 +160,21 @@ for(const [id,rating,coverage] of [['DOM-0106',3,80],['EXT-0f93e92760',2.5,75],[
 }
 
 const reportAI=calibration.selectionReports['wybrane-ai-20270101'];
-assert.equal(review({id:'DOM-0103',price_pln:1690000,area_m2:110},reportAI).rating,null);
+const reportOffers=require('../data/DOM-oferty.json').offers;
+const reportChoices=require('../data/DOM-wybory.json');
+const reportRules=require('../scripts/criteria.js');
+assert.match(calibration.views['wybrane-ai-20270101'].title,/bez Woli i Śródmieścia/);
+assert.equal(Object.keys(reportAI.reviews).length,10);
+for(const [id,r] of Object.entries(reportAI.reviews)){
+ const o=reportOffers.find(o=>o.id===id);
+ assert.ok(o && !['Wola','Śródmieście'].includes(o.district),id);
+ assert.ok(reportRules.matches(o,calibration.criteria,reportChoices),id);
+ assert.ok(!reportRules.isSelected(o,reportChoices),id);
+ assert.ok(review(o,reportAI)?.rating>0,id);
+}
+for(const [id,rating] of [['DOM-0003',3],['DOM-0165',2.5],['DOM-0078',2.5]]){
+ const result=review(reportOffers.find(o=>o.id===id),reportAI);
+ assert.equal(result.coverage,77.5);
+ assert.equal(result.rating,rating);
+}
+console.log('OK: UC-017, 10 ocen spoza ręcznych Wybranych, bez Woli i Śródmieścia.');

@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.9.2 — 02.01.2027 · UC-017 (#7)
+Korekta raportu AI: wykluczono Wolę i Śródmieście, zmieniono tytuł i datę, dodano trzy ocenione oferty z Bielan i Ursusa. Zachowano 10 propozycji, dotychczasowy URL i pozostałe oceny, bez zmian danych, wyborów i kryteriów globalnych.
 ## 2.2.1 — 21.12.2026 (plan publikacji)
 W trzech tabelach ofert (Wybrane, Spełniające kryteria, Wszystkie) kliknięcie każdego nagłówka danych przełącza porządek rosnący/malejący, liczby sortowane numerycznie, braki na końcu, remisy po ID. Domyślnie metraż malejąco. Kolumna Akcje i kolejność artykułów Wiedzy bez sortowania. Kontrola aktualności ofert tylko w Wybranych w istniejącym cyklu.
 ## 2.2.0 — 21.12.2026 (plan publikacji)

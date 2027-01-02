@@ -1,5 +1,5 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -63,8 +63,8 @@
       "description": ""
     },
     "wybrane-ai-20270101": {
-      "title": "Wybrane przez AI",
-      "description": "1 stycznia 2027 · 10 propozycji spoza ręcznych Wybranych. Kolejność według kompletności danych. Odległości orientacyjne, bez pomiaru tras pieszych i potwierdzenia obwodu szkoły. Dane uzupełnione 02.01.2027. Jedna oferta użytkowa bez oceny."
+      "title": "Wybrane przez AI – bez Woli i Śródmieścia",
+      "description": "2 stycznia 2027 · 10 propozycji spoza ręcznych Wybranych, z wyłączeniem Woli i Śródmieścia. Kolejność według kompletności danych. Odległości orientacyjne, bez pomiaru tras pieszych i potwierdzenia obwodu szkoły."
     }
   },
   "maintenance": {
@@ -451,7 +451,7 @@
   },
   "selectionReports": {
     "wybrane-ai-20270101": {
-      "date": "01.01.2027",
+      "date": "02.01.2027",
       "reviews": {
         "DOM-0013": {
           "price": 1999000,
@@ -499,29 +499,6 @@
           "cost": "Czynsz 1 700 zł/mies.",
           "source": "https://sprawdzadres.pl/mazowieckie/warszawa/bitwy-warszawskiej-1920-r/23"
         },
-        "DOM-0103": {
-          "price": 1690000,
-          "area": 110,
-          "states": "2222-",
-          "layout": [
-            null,
-            null,
-            null,
-            2
-          ],
-          "garage": 5,
-          "plus": [
-            "Al. Jana Pawła II 70, tramwaj Stawki ok. 130 m",
-            "Schowek 1,71 m² w cenie"
-          ],
-          "minus": [
-            "Ogłoszenie dotyczy lokalu użytkowego z możliwością zmiany przeznaczenia."
-          ],
-          "check": "Potwierdź przeznaczenie, warunki adaptacji i pełną cenę brutto.",
-          "cost": "Cena netto. Według oferty z 23% VAT wychodzi 2 078 700 zł. Garaż dodatkowo 70 000 zł.",
-          "source": "https://sprawdzadres.pl/mazowieckie/warszawa/aleja-jana-pawla-ii/70",
-          "hold": "Lokal użytkowy. Ocena mieszkania wstrzymana."
-        },
         "DOM-0183": {
           "price": 1399000,
           "area": 92,
@@ -542,28 +519,6 @@
           "check": "Potwierdź bieżącą cenę, dopłatę do garażu i niezależność pokoi.",
           "cost": "OLX 1 399 000 zł · Adresowo 1 350 000 zł",
           "source": "https://adresowo.pl/o/mieszkanie-warszawa-ursus-ul-dzieci-warszawy-4-pokojowe-e7t6s8"
-        },
-        "DOM-0160": {
-          "price": 1950000,
-          "area": 120,
-          "states": "2222-",
-          "layout": [
-            null,
-            null,
-            null,
-            null
-          ],
-          "garage": 5,
-          "plus": [
-            "Dwustronne, osobna kuchnia i balkon",
-            "SP 221 ok. 101 m, tramwaj Norblin ok. 414 m",
-            "Plac zabaw 95 m i park 136 m",
-            "Sklep 45 m, piekarnia 198 m"
-          ],
-          "minus": [],
-          "check": "Potwierdź cenę garażu i układ łazienek.",
-          "cost": "",
-          "source": "https://sprawdzadres.pl/mazowieckie/warszawa/zelazna/67"
         },
         "DOM-0107": {
           "price": 1649000,
@@ -645,30 +600,6 @@
             "https://www.domd.pl/pl-pl/warszawa/lista-inwestycji/osiedle-przy-forcie"
           ]
         },
-        "DOM-0154": {
-          "price": 1890000,
-          "area": 116.2,
-          "states": "-222-",
-          "layout": [
-            0,
-            46.4,
-            4,
-            null
-          ],
-          "garage": 5,
-          "plus": [
-            "Salon 46,4 m² z oknami na dwóch ścianach",
-            "Dwie łazienki i garaż",
-            "Przystanek tramwajowy ok. 30 m od budynku",
-            "Park ok. 73 m, plac zabaw 97 m, piekarnia 111 m"
-          ],
-          "minus": [
-            "Obecnie trzy pokoje. Czwarty wymaga podziału salonu"
-          ],
-          "check": "Potwierdź szkołę podstawową i możliwości wydzielenia dodatkowej sypialni.",
-          "cost": "Garaż +50 000 zł",
-          "source": "https://sprawdzadres.pl/mazowieckie/warszawa/aleja-jana-pawla-ii/61"
-        },
         "DOM-0097": {
           "price": 1364850,
           "area": 90.99,
@@ -694,6 +625,93 @@
           "source": "https://sprawdzadres.pl/mazowieckie/warszawa/ryzowa/36",
           "evidence": [
             "https://jeff.cdn.resimo.io/jeffv4/EolianPark/Panarea/PDF/A-96.pdf#page=1"
+          ]
+        },
+        "DOM-0003": {
+          "price": 1503126.98,
+          "area": 92.22,
+          "states": "-120-",
+          "layout": [
+            8,
+            25.4,
+            4,
+            2
+          ],
+          "garage": null,
+          "plus": [
+            "Ogródek 51,66 m², taras 8 m² i balkon 5,4 m²",
+            "Gabinet, dwa pokoje, dwie łazienki, osobne WC i schowek",
+            "Tramwaj Popiela ok. 556 m",
+            "Sklep 203 m, piekarnia 222 m, restauracja 495 m, plac zabaw 676 m"
+          ],
+          "minus": [
+            "Salon z aneksem 25,4 m²",
+            "Park wskazany ok. 790 m",
+            "Układ dwukondygnacyjny – sprawdź wygodę schodów z małymi dziećmi"
+          ],
+          "check": "Potwierdź dostępność garażu i najbliższą publiczną SP. Karta lokalu podaje 92,22 m², rzut 92,46 m² – ustal metraż rozliczeniowy.",
+          "cost": "",
+          "source": "https://develia.pl/pl/mieszkania/warszawa/rokokowa-vita/rvi-b20-l1/",
+          "evidence": [
+            "https://develia.pl/wp-content/uploads/2026/03/B20.L1.pdf",
+            "https://sprawdzadres.pl/mazowieckie/warszawa/rokokowa/132"
+          ]
+        },
+        "DOM-0165": {
+          "price": 1972953,
+          "area": 106.6,
+          "states": "2111-",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "106,6 m², cztery pokoje i ogródek",
+            "SP wskazana ok. 289 m, plac zabaw 118 m",
+            "Park Chomicza ok. 310 m, sklep 48 m",
+            "Parter, autobus ok. 81 m, zewnętrzne rolety"
+          ],
+          "minus": [
+            "Cena ok. 18,5 tys. zł/m²",
+            "Tramwaj ok. 746 m",
+            "Stan deweloperski; dostępność w październiku 2028 według ogłoszenia"
+          ],
+          "check": "Potwierdź rzut, łazienki, metraż salonu, dostępność i koszt miejsca w garażu.",
+          "cost": "",
+          "source": "https://www.otodom.pl/pl/oferta/4-pokojowe-mieszkanie-106m2-ogrodek-bez-prowizji-ID4Eus5",
+          "evidence": [
+            "https://yandoo.pl/inwestycje-mieszkaniowe/warszawa/via-bielany"
+          ]
+        },
+        "DOM-0078": {
+          "price": 1365174,
+          "area": 90.06,
+          "states": "2011-",
+          "layout": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "garage": null,
+          "plus": [
+            "Pięć pokoi na 90,06 m², balkon 8,78 m²",
+            "SP nr 2 ok. 350 m według karty oferty",
+            "Park Hassów ok. 300–400 m, sklepy blisko, autobus ok. 100 m"
+          ],
+          "minus": [
+            "PKP/SKM Ursus Niedźwiadek ok. 0,9–1 km",
+            "Stan deweloperski; odbiór IV kw. 2028 według karty oferty"
+          ],
+          "check": "Potwierdź rzut, łazienki, metraż salonu, przypisane miejsce i komórkę oraz termin odbioru.",
+          "cost": "",
+          "source": "https://atalwarszawska21.pl/lokalizacja",
+          "evidence": [
+            "https://tabelaofert.pl/oferta/mieszkanie-pieciopokojowe-na-sprzedaz-warszawska-21-warszawa-ursus-niedzwiadek,10570496",
+            "https://atal.pl/warszawska-21-nowa-oferta-atal-na-stolecznym-ursusie/"
           ]
         }
       }
