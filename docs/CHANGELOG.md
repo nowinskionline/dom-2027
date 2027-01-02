@@ -1,4 +1,6 @@
 # Historia wersji
+## 2.14.0 — 02.01.2027 · UC-021 (#13)
+Top 10 Artura: osiem ręcznie wskazanych lokali w raporcie połączonym z aktualną bazą, zdjęcia gdzie dostępne, tabela i karty mobilne. Bez rankingu i zmian wyborów.
 ## 2.13.0 — 02.01.2027 · UC-020 (#12)
 Plan oglądania: trzy tygodnie i 12 wskazanych lokali, statyczne tabele z kartami na mobile; dane z dwóch istniejących JSON, bez prywatnych informacji i zmian ocen.
 ## 2.12.0 — 02.01.2027 · UC-019 (#11)

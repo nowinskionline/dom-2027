@@ -35,6 +35,12 @@ const plan=read('plan-ogladania.html');
 if(!plan.includes('<!-- PLAN_SECTIONS -->'))throw Error('Missing viewing plan section marker');
 fs.writeFileSync('site/plan-ogladania.html',plan.replace('<!-- PLAN_SECTIONS -->',renderPlan(snapshot.db,snapshot.choices)));
 
+// Build the manual report from the same offer data.
+const {renderTopArtur}=require('./top-artura.js');
+const artur=read('top-10-artura.html');
+if(!artur.includes('<!-- ARTUR_ROWS -->'))throw Error('Missing manual report marker');
+fs.writeFileSync('site/top-10-artura.html',artur.replace('<!-- ARTUR_ROWS -->',renderTopArtur(snapshot.db,snapshot.cfg.topArtur)));
+
 // Apply the same chrome to generated views and standalone historical reports.
 // Canonical HTML links are emitted at build time; old query URLs remain supported
 // by app.js. We never modify the original standalone report content on disk.

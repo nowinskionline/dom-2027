@@ -11,7 +11,7 @@
       ['dziennik-ogledzin','Dziennik oględzin','▤','dziennik-ogledzin.html']
     ]],
     ['Analizy',[
-      ['raporty','Raporty AI','▥','raporty.html'],
+      ['raporty','Raporty','▥','raporty.html'],
       ['porownania','Porównania i audyty','⇄','raporty.html#porownania']
     ]],
     ['Materiały',[
@@ -24,6 +24,7 @@
     ]]
   ];
   const leaves={
+    'top-10-artura':['raporty','Top 10 Artura'],
     'porownanie-01':['porownania','Porównanie 01'],
     'porownanie-ai':['porownania','Porównanie AI'],
     'audyty':['porownania','Audyty mieszkań'],

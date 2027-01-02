@@ -1,5 +1,5 @@
 {
-  "version": "2.13.0",
+  "version": "2.14.0",
   "criteria": {
     "min_area_m2": 90,
     "max_price_pln": 2200000,
@@ -2437,5 +2437,78 @@
       }
     }
   },
-  "areaModel": true
+  "areaModel": true,
+  "topArtur": {
+    "date": "2027-01-02",
+    "items": [
+      {
+        "offer_id": "DOM-0185",
+        "name": "Neo Nova Ochota – 5_3",
+        "url": "https://www.victoriadom.pl/warszawa/neo-nova-ochota-5/3/",
+        "features": [
+          "Rynek pierwotny",
+          "Cztery ogródki wg karty 5_3"
+        ],
+        "note": "Dane z karty 5_3 w bazie; zgodność z linkiem dewelopera do potwierdzenia."
+      },
+      {
+        "offer_id": "DOM-0055",
+        "name": "SGI – Łopuszańska 47",
+        "features": [
+          "Cesja",
+          "Taras 119,09 m²"
+        ],
+        "note": "Nagłówek 2,09 mln zł; opis 2,25 mln zł z dwoma miejscami i komórką. Cena do potwierdzenia."
+      },
+      {
+        "offer_id": "EXT-8f2311d0c1",
+        "name": "Aleje Jerozolimskie",
+        "features": [
+          "Winda",
+          "Garaż +35 tys. zł"
+        ]
+      },
+      {
+        "offer_id": "EXT-0f93e92760",
+        "name": "Apartamenty Literacka F71",
+        "features": [
+          "Rynek pierwotny",
+          "Salon 37,21 m², dwie łazienki",
+          "Termin II kw. 2028 wg karty"
+        ]
+      },
+      {
+        "offer_id": "GPT-4482c0dd-f166-42ef-a872-84ecf249ea44",
+        "name": "Ochota – Bohaterów Września",
+        "features": [
+          "Przy parku",
+          "Winda i dwa balkony"
+        ]
+      },
+      {
+        "offer_id": "GPT-4361e27d-6e08-45f3-9c70-507c23d73139",
+        "name": "Stare Włochy – Krańcowa 5",
+        "features": [
+          "Klimatyzacja i winda",
+          "Miejsce rodzinne +59 tys. zł wg opisu"
+        ]
+      },
+      {
+        "offer_id": "DOM-0014",
+        "name": "Stare Włochy – Przerwana",
+        "features": [
+          "Taras i winda",
+          "Dwa miejsca po 65 tys. zł"
+        ]
+      },
+      {
+        "offer_id": "EXT-e8515edb07",
+        "name": "Miasteczko Wilanów – Klimczaka",
+        "features": [
+          "Winda i balkon",
+          "Miejsca postojowe za dopłatą"
+        ]
+      }
+    ]
+  }
 }

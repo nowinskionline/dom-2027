@@ -193,7 +193,7 @@ function render(){
  if(v==='portal'){
    $('body').innerHTML='<ul class="docs">'+['statusdom','dokumentacja','wizja','wersje'].map(k=>'<li><a href="'+href(k)+'">'+cfg.views[k].title+'</a></li>').join('')+'<li><a href="architektura.html">Architektura</a></li><li><a href="reguly-biznesowe.html">Reguły biznesowe</a></li><li><a href="import.html">Import i kryteria</a></li><li><a href="DOM-oferty.json">Oferty JSON</a></li><li><a href="https://github.com/nowinskionline/dom-2027/issues">Backlog (GitHub Issues)</a></li></ul>';
  }else if(v==='raporty'){
-   $('body').innerHTML='<h2>Raporty AI</h2><div class="dom-catalog">'+links.join(' ')+'</div><h2 id="porownania">Porównania i audyty · archiwum</h2><ul class="docs"><li><a href="porownanie-01.html">Porównanie 01</a></li><li><a href="porownanie-ai.html">Porównanie AI</a></li><li><a href="audyty.html">Audyty</a></li></ul>';
+   $('body').innerHTML='<h2>Raporty ręczne</h2><div class="dom-catalog"><a class="chip" href="top-10-artura.html">Top 10 Artura</a></div><h2>Raporty AI</h2><div class="dom-catalog">'+links.join(' ')+'</div><h2 id="porownania">Porównania i audyty · archiwum</h2><ul class="docs"><li><a href="porownanie-01.html">Porównanie 01</a></li><li><a href="porownanie-ai.html">Porównanie AI</a></li><li><a href="audyty.html">Audyty</a></li></ul>';
  }else if(v==='wiedza'){
  if(snapshot){$('body').innerHTML=knowledgeHtml(snapshot.md);return}
  $('body').textContent='Wczytywanie wiedzy…';

@@ -189,3 +189,15 @@ for(const [area,score] of [[90,0],[95,3.5],[100,7],[110,14],[115,17],[120,20],[1
  assert.equal(v.coverage,35);
  assert.equal(v.raw,score/35);
 }
+
+// UC-021: manual report uses existing IDs and explicit source links, not AI scores.
+const {renderTopArtur}=require('../scripts/top-artura.js');
+const arturHtml=renderTopArtur({offers:reportOffers},calibration.topArtur);
+assert.equal((arturHtml.match(/data-offer-id=/g)||[]).length,8);
+assert.match(arturHtml,/victoriadom.pl\/warszawa\/neo-nova-ochota-5\/3\//);
+assert.match(arturHtml,/2,25 mln zł/);
+assert.match(arturHtml,/Zdjęcia w ogłoszeniu/);
+assert.equal(require('../portal/navigation.js').identify('top-10-artura',calibration).parent,'raporty');
+assert.match(fileText('app.js'),/href="top-10-artura\.html"/);
+assert.throws(()=>renderTopArtur({offers:[]},calibration.topArtur),/Unknown report offer/);
+console.log('OK: UC-021, 8 ofert, linki, rozbieżności, nawigacja i fallback zdjęć.');
